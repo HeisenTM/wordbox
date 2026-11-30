@@ -660,13 +660,25 @@ html.qwon.qwplay #qwo{display:inline-flex;align-items:center;gap:7px}
 @media(max-width:1000px){#ksb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#ksb{grid-template-columns:1fr}.ksc{padding:20px 18px 18px}.ksh{flex-direction:column;gap:6px}.ksf{padding-top:0}}
 @media(hover:none) and (pointer:coarse) and (max-width:820px){.ksrow{display:none}}
+html.spon #qwp,html.spon #qwo,html.spon #qwb{display:none!important}
 /* Speedrun opening words */
-.spawn{margin:0;color:var(--mut);font-size:13px;line-height:1.5}
-.spawl{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
-.spawl:empty{display:none}
-.spawl .qwc.dim{opacity:.4}
-.spawl .qww{cursor:default}.spawl .qww:hover{background:none}
+.spawnote{margin:0;color:var(--mut);font-size:13px;line-height:1.5}
+.spawl{display:grid;gap:10px}.spawl:empty{display:none}
+.spawgrp{display:grid;gap:6px}.spawgrp.dim{opacity:.45}
+.spawh{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.spawlist{display:grid;gap:6px}
+.spawr{display:flex;align-items:center;gap:8px;background:var(--a);border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 2px;user-select:none;transition:border-color .15s,box-shadow .15s}
+.spawr.drag{position:relative;z-index:3;border-color:var(--g);box-shadow:0 8px 24px rgba(0,0,0,.4);transition:none}
+.spawg{display:grid;place-items:center;width:28px;height:32px;flex:none;color:var(--mut);cursor:grab;touch-action:none}
+.spawg:hover{color:var(--text)}.spawr.drag .spawg{cursor:grabbing;color:var(--g)}
+.spawk{flex:none;min-width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:var(--mut);font-size:11px;font-weight:700}
+.spaww{flex:1;min-width:0;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.spawm{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:var(--mut);font-size:9px;transition:color .12s,border-color .12s}
+.spawm:hover:not(:disabled){color:var(--text);border-color:var(--bh)}.spawm:disabled{opacity:.28;cursor:default}
+.spawx{width:28px;height:28px;flex:none;border-radius:8px;color:var(--mut);font-size:18px;line-height:1;transition:color .12s}.spawx:hover{color:#ef7b7b}
+body.spdrag{cursor:grabbing;user-select:none}
 .spawa{display:flex;gap:8px;flex-wrap:wrap}.spawa .hbtn[hidden]{display:none}
+@media(pointer:coarse){.spawm,.spawx{width:34px;height:34px}.spawg{width:34px;height:38px}}
 @media(max-width:620px){.spaw .qwf input{font-size:16px}}
 /* Discord */
 a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
@@ -798,11 +810,11 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
       <div class="spr2"><span>Mode</span><div class="chips" id="spM"></div></div>
       <div class="spr2"><span>Word length</span><div class="chips" id="spL"></div></div>
       <div class="spr2 spaw"><span>Opening words</span>
-        <p class="spawn">Played for you at the start of every word, so your clock only starts after them. Up to 3 per word length. In Hard mode, a word that breaks the rules is skipped.</p>
+        <p class="spawnote">Played for you at the start of every word, from top to bottom, so your clock only starts after them. Up to 4 per word length. Drag the handle or use the arrows to change the order. In Hard mode, a word that breaks the rules is skipped.</p>
         <form id="spAwF" class="qwf" autocomplete="off"><input id="spAwI" type="text" maxlength="6" placeholder="Add an opening word" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Add an opening word"><button class="qwadd" type="submit" aria-label="Add opening word">+</button></form>
         <div id="spAwM" class="qwm" role="status" aria-live="polite"></div>
         <div id="spAwL" class="spawl"></div>
-        <div class="spawa"><button id="spAwQ" class="hbtn" type="button" hidden>Use my Quick Words</button><button id="spAwC" class="hbtn" type="button" hidden>Clear all</button></div>
+        <div class="spawa"><button id="spAwC" class="hbtn" type="button" hidden>Clear all</button></div>
       </div>
     </div>
     <div class="sppb" id="spPb"></div>
@@ -1260,6 +1272,8 @@ const QWMAX=30,QW={q:[],gid:null,sid:null,n:-1,l:0,tm:0};
 const qwE=id=>document.getElementById(id);
 const qwList=()=>Array.isArray(P.qwl)?[...new Set(P.qwl.filter(w=>typeof w=='string'&&/^[a-z]{4,6}$/.test(w)))]:[];
 const qwDrawer=()=>matchMedia('(max-width:1099px)').matches;
+// Quick Words works in the normal game only; during a speedrun only the automatic opening words are used
+const qwLive=()=>!!P.qw&&!(S&&S.cu&&S.cu.sp);
 function qwOk(w){const L=w.length;if(!lists[L]||!DICT[L])return false;if(lists[L].includes(w))return true;if(!dicts[L])dicts[L]=new Set(DICT[L].split(' '));return dicts[L].has(w)}
 function qwMsg(t,kind,undo){
   const m=qwE('qwm');clearTimeout(QW.tm);m.className='qwm'+(kind?' '+kind:'');m.textContent='';if(!t)return;
@@ -1288,33 +1302,34 @@ function qwBtns(){
 function qwPaint(anim){
   if(!S)return;
   document.querySelectorAll('#boards .tile.qg').forEach(t=>{const r=+t.parentNode.dataset.r;t.classList.remove('qg');if(r>S.gs.length)t.textContent=''});
-  if(!P.qw||QW.gid!==S||S.over||!QW.q.length)return;
+  if(!qwLive()||QW.gid!==S||S.over||!QW.q.length)return;
   const r0=S.gs.length;
   QW.q.forEach((w,i)=>{const r=r0+1+i;if(r>=S.G)return;
     act().forEach(b=>{for(let c=0;c<S.L;c++){const t=tile(b,r,c);t.textContent=w[c]||'';t.classList.add('qg');
       if(anim){const d=(i+1)*110+c*35;t.style.animation='pop .22s ease-out both';t.style.animationDelay=d+'ms';setTimeout(()=>{t.style.animation='';t.style.animationDelay=''},d+450)}}})})}
 function qwHook(){
   if(!S)return;
+  document.documentElement.classList.toggle('spon',!!(S.cu&&S.cu.sp));
   if(S.over&&QW.q.length)QW.q=[];
-  if(!P.qw){if(document.querySelector('#boards .tile.qg'))qwPaint();return}
+  if(!qwLive()){if(document.querySelector('#boards .tile.qg'))qwPaint();qwClose(true);return}
   if(QW.sid!==S||QW.n!==S.gs.length||QW.l!==S.L){QW.sid=S;QW.n=S.gs.length;QW.l=S.L;qwChips()}
   qwPaint();qwBtns()}
 // after a guess is submitted, the next lined-up word moves into the new current row
 function qwNext(){
-  if(!P.qw||QW.gid!==S||!QW.q.length||S.over)return;
+  if(!qwLive()||QW.gid!==S||!QW.q.length||S.over)return;
   let skip=0,w=null;
   while(QW.q.length){const c=QW.q.shift();if(S.gs.includes(c)||(S.mode=='h'&&hardErr(c))){skip++;continue}w=c;break}
   if(w){S.cur=w.split('');S.pos=S.L}
   if(skip)toast(skip+(skip>1?' lined-up words were':' lined-up word was')+' skipped'+(S.mode=='h'?' (not allowed in Hard mode)':' (already guessed)'),2600)}
 function qwPop(r){act().forEach(b=>{for(let c=0;c<S.L;c++){const t=tile(b,r,c);t.classList.remove('f');t.style.animationDelay=c*35+'ms';void t.offsetWidth;t.classList.add('f');setTimeout(()=>{t.style.animationDelay=''},700)}})}
 function qwPick(w){
-  if(!S||S.over||busy||w.length!==S.L)return;
+  if(!qwLive()||!S||S.over||busy||w.length!==S.L)return;
   if(S.gs.includes(w)){toast('You already guessed '+w.toUpperCase(),1800);return}
   S.cur=w.split('');S.pos=S.L;SFX.key();navigator.vibrate&&navigator.vibrate(8);
   showCur();qwPop(S.gs.length);
   if(qwDrawer()){qwClose(true);focusNk()}else qwMsg(w.toUpperCase()+' is in your guess. Press Enter to try it.','ok')}
 function qwFillAll(){
-  if(!S||S.over||busy)return;
+  if(!qwLive()||!S||S.over||busy)return;
   const ws=qwList().filter(w=>w.length==S.L&&!S.gs.includes(w)),rows=S.G-S.gs.length;
   if(!ws.length){qwMsg('No saved '+S.L+'-letter words to fill with yet.','err');return}
   const use=ws.slice(0,rows),extra=ws.length-use.length;
@@ -1341,7 +1356,7 @@ function qwRemove(w){
   P.qwl=list.filter(x=>x!=w);save();SFX.del();qwChips();
   qwMsg('Removed '+w.toUpperCase()+'.','',()=>{const l=qwList();if(l.includes(w))return;l.splice(Math.min(i,l.length),0,w);P.qwl=l;save();qwChips();qwPulse(w);qwMsg('Restored '+w.toUpperCase()+'.','ok')})}
 function qwClear(){QW.q=[];QW.gid=null;qwPaint();qwBtns()}
-function qwOpen(){if(!P.qw||!qwDrawer())return;const p=qwE('qwp');p.classList.add('open');p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');qwE('qwb').hidden=false;qwE('qwo').setAttribute('aria-expanded','true');p.focus({preventScroll:true})}
+function qwOpen(){if(!qwLive()||!qwDrawer())return;const p=qwE('qwp');p.classList.add('open');p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');qwE('qwb').hidden=false;qwE('qwo').setAttribute('aria-expanded','true');p.focus({preventScroll:true})}
 function qwClose(noFocus){const p=qwE('qwp');if(!p.classList.contains('open'))return;p.classList.remove('open');p.removeAttribute('role');p.removeAttribute('aria-modal');qwE('qwb').hidden=true;const o=qwE('qwo');o.setAttribute('aria-expanded','false');if(!noFocus)o.focus({preventScroll:true})}
 function qwApply(){document.documentElement.classList.toggle('qwon',!!P.qw);if(!P.qw){qwClose(true);QW.q=[];QW.gid=null;qwPaint()}qwChips()}
 qwE('qwi').addEventListener('keydown',e=>{if(e.key=='Escape')e.target.blur()});
@@ -1388,18 +1403,18 @@ function ksGreens(){
   toast(ch.length+' green letter'+(ch.length>1?'s':'')+' copied',1500);return true}
 function ksClearRow(){if(!S||S.over||busy||!S.cur.some(Boolean))return false;S.cur=Array(S.L).fill('');S.pos=0;SFX.del();showCur();return true}
 function ksQwPick(n){
-  if(!P.qw||!S||S.over||busy)return false;
+  if(!qwLive()||!S||S.over||busy)return false;
   const ws=qwList().filter(w=>w.length==S.L),w=ws[n-1];
   if(!w){toast(ws.length?'You only have '+ws.length+' saved word'+(ws.length>1?'s':'')+' for this length':'No saved '+S.L+'-letter words yet',1700);return true}
   QW.ci=n-1;qwPick(w);qwPulse(w,true);return true}
 function ksQwCycle(d){
-  if(!P.qw||!S||S.over||busy)return false;
+  if(!qwLive()||!S||S.over||busy)return false;
   const ws=qwList().filter(w=>w.length==S.L);
   if(!ws.length){toast('No saved '+S.L+'-letter words yet',1700);return true}
   let i=ws.indexOf(S.cur.join(''));if(i<0)i=QW.ci!=null?QW.ci:(d>0?-1:0);
   for(let t=0;t<ws.length;t++){i=(i+d+ws.length)%ws.length;if(!S.gs.includes(ws[i]))break}
   QW.ci=i;qwPick(ws[i]);qwPulse(ws[i],true);return true}
-function ksQwAdd(){if(!P.qw)return false;const f=()=>{try{qwE('qwi').focus()}catch{}};if(qwDrawer()){qwOpen();setTimeout(f,80)}else f();return true}
+function ksQwAdd(){if(!qwLive())return false;const f=()=>{try{qwE('qwi').focus()}catch{}};if(qwDrawer()){qwOpen();setTimeout(f,80)}else f();return true}
 function ksHint(){
   if(!S||S.over)return false;
   const b=document.querySelector('#hBtn');
@@ -1421,10 +1436,10 @@ ks('Basics',['\u2190','\u2192'],[],[],'Move between the boxes',null);
 ks('Basics',['Esc'],[],[],'Close a pop-up or cancel',null);
 // ---- Quick Words
 ks('Quick Words',['1\u20139'],['1','2','3','4','5','6','7','8','9'],PL,'Use saved word 1 to 9',e=>ksQwPick(+e.key),{need:'qw'});
-ks('Quick Words',['0'],'0',PL,'Fill all rows with saved words',()=>{if(!P.qw||!S||S.over||busy)return false;qwFillAll();return true},{need:'qw'});
+ks('Quick Words',['0'],'0',PL,'Fill all rows with saved words',()=>{if(!qwLive()||!S||S.over||busy)return false;qwFillAll();return true},{need:'qw'});
 ks('Quick Words',['\u2191','\u2193'],['ArrowUp','ArrowDown'],PL,'Step through saved words',e=>ksQwCycle(e.key=='ArrowDown'?1:-1),{need:'qw',rep:true});
 ks('Quick Words',['`'],'`',PL,'Add a word (opens the box)',ksQwAdd,{need:'qw'});
-ks('Quick Words',['+'],'+',PL,'Save the current guess',()=>{if(!P.qw||!S||S.over)return false;if(ksClick('#qwsv'))return true;toast('Type a full, valid word first, then press +',1800);return true},{need:'qw'});
+ks('Quick Words',['+'],'+',PL,'Save the current guess',()=>{if(!qwLive()||!S||S.over)return false;if(ksClick('#qwsv'))return true;toast('Type a full, valid word first, then press +',1800);return true},{need:'qw'});
 // ---- Anywhere
 ks('Anywhere',['PgUp','PgDn'],['PageUp','PageDown'],ALL,'Previous / next screen',e=>ksGo(e.key=='PageDown'?1:-1));
 ks('Anywhere',['Home'],'Home',ALL,'Back to Play',()=>{if(!$('#play').hidden)return false;$('#nP').click();return true});
@@ -2137,26 +2152,36 @@ function spWords(g){
     out.push(f[Math.random()*f.length|0])}
   return out}
 // ===== Speedrun opening words =====
-// Words you pick on the Speedrun screen are played for you at the start of every word of the run.
-// The clock for a word starts only after they are done, so they cost no time.
-const SPAW_MAX=3;
+// Words you pick on the Speedrun screen are played for you at the start of every word of the run, top to bottom.
+// The clock for a word starts only after they are done, so they cost no time. (Quick Words is off during a speedrun.)
+const SPAW_MAX=4;
 const spAwOk=w=>typeof w=='string'&&/^[a-z]{4,6}$/.test(w);
-const spAwAll=()=>{const g=P.sr.cfg;return Array.isArray(g.aw)?[...new Set(g.aw.filter(spAwOk))]:[]};
-const spAw=cfg=>{const a=Array.isArray(cfg.aw)?cfg.aw:[];return [...new Set(a.filter(w=>spAwOk(w)&&(cfg.L=='x'||w.length==+cfg.L)))]};
+// grouped by word length (4, 5, 6); inside a length the order is the order they are played in
+const spAwSort=a=>a.map((w,i)=>[w,i]).sort((x,y)=>x[0].length-y[0].length||x[1]-y[1]).map(x=>x[0]);
+const spAwAll=()=>{const g=P.sr.cfg;return Array.isArray(g.aw)?spAwSort([...new Set(g.aw.filter(spAwOk))]):[]};
+const spAw=cfg=>{const a=Array.isArray(cfg.aw)?cfg.aw:[];return spAwSort([...new Set(a.filter(w=>spAwOk(w)&&(cfg.L=='x'||w.length==+cfg.L)))])};
 const spAwTxt=g=>{const a=spAw(g);return a.length?' \u00b7 Opener '+a.map(w=>w.toUpperCase()).join(' \u2192 '):''};
-let spAwTm=0;
+let spAwTm=0,spDrag=null;
 function spAwMsg(t,kind){const m=$('#spAwM');clearTimeout(spAwTm);m.className='qwm'+(kind?' '+kind:'');m.textContent=t||'';if(t)spAwTm=setTimeout(()=>{m.textContent='';m.className='qwm'},5000)}
+const SPGRIP='<svg viewBox="0 0 10 16" width="10" height="16" fill="currentColor" aria-hidden="true"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg>';
 function spAwRender(){
-  const g=P.sr.cfg,all=spAwAll(),use=spAw(g),box=$('#spAwL');
-  box.textContent='';
-  [...all].sort((a,b)=>a.length-b.length).forEach(w=>{
-    const c=document.createElement('span');c.className='qwc'+(use.includes(w)?'':' dim');c.dataset.w=w;
-    if(!use.includes(w))c.title='Not used for '+srLn(g.L);
-    c.innerHTML='<span class="qww">'+w+'</span><button type="button" class="qwr" data-x="'+w+'" aria-label="Remove '+w.toUpperCase()+'">&times;</button>';
-    box.appendChild(c)});
-  $('#spAwC').hidden=!all.length;
-  $('#spAwQ').hidden=!(typeof qwList=='function'&&qwList().length);
-}
+  const g=P.sr.cfg,all=spAwAll(),box=$('#spAwL');box.textContent='';
+  [4,5,6].forEach(L=>{
+    const ws=all.filter(w=>w.length==L);if(!ws.length)return;
+    const on=g.L=='x'||+g.L==L,sec=document.createElement('div');sec.className='spawgrp'+(on?'':' dim');
+    const h=document.createElement('div');h.className='spawh';h.textContent=L+'-letter words'+(on?'':' (not used for '+srLn(g.L)+')');sec.appendChild(h);
+    const list=document.createElement('div');list.className='spawlist';
+    ws.forEach((w,i)=>{
+      const r=document.createElement('div');r.className='spawr';r.dataset.w=w;
+      r.innerHTML='<span class="spawg" title="Drag to change the order">'+SPGRIP+'</span><b class="spawk" title="Play order">'+(i+1)+'</b><span class="spaww">'+w+'</span>'
+        +'<button type="button" class="spawm" data-m="-1" aria-label="Play '+w.toUpperCase()+' earlier"'+(i==0?' disabled':'')+'>\u25B2</button>'
+        +'<button type="button" class="spawm" data-m="1" aria-label="Play '+w.toUpperCase()+' later"'+(i==ws.length-1?' disabled':'')+'>\u25BC</button>'
+        +'<button type="button" class="spawx" data-x="'+w+'" aria-label="Remove '+w.toUpperCase()+'">&times;</button>';
+      list.appendChild(r)});
+    sec.appendChild(list);box.appendChild(sec)});
+  $('#spAwC').hidden=!all.length}
+// read the order shown on screen back into the saved list
+function spAwCommit(){const out=[];document.querySelectorAll('#spAwL .spawr').forEach(r=>out.push(r.dataset.w));P.sr.cfg.aw=spAwSort(out);save()}
 function spAwAdd(raw){
   const w=String(raw||'').trim().toLowerCase(),inp=$('#spAwI');if(!w)return false;
   const no=t=>{spAwMsg(t,'err');inp.classList.remove('no');void inp.offsetWidth;inp.classList.add('no');try{inp.select()}catch{};return false};
@@ -2165,18 +2190,44 @@ function spAwAdd(raw){
   if(all.includes(w))return no(w.toUpperCase()+' is already an opening word.');
   if(all.filter(x=>x.length==w.length).length>=SPAW_MAX)return no('You can use up to '+SPAW_MAX+' opening words for '+w.length+'-letter words.');
   if(!qwOk(w))return no(w.toUpperCase()+' is not in the word list.');
-  all.push(w);P.sr.cfg.aw=all;save();SFX.hint();inp.value='';spAwRender();
-  const c=document.querySelector('#spAwL .qwc[data-w="'+w+'"]');if(c){c.classList.remove('new');void c.offsetWidth;c.classList.add('new')}
-  spAwMsg(spAw(P.sr.cfg).includes(w)?'Added '+w.toUpperCase()+'.':'Added '+w.toUpperCase()+'. It is used when you race '+w.length+'-letter words.','ok');return true}
+  all.push(w);P.sr.cfg.aw=spAwSort(all);save();SFX.hint();inp.value='';spAwRender();
+  spAwMsg(spAw(P.sr.cfg).includes(w)?'Added '+w.toUpperCase()+' to the end of your list.':'Added '+w.toUpperCase()+'. It is used when you race '+w.length+'-letter words.','ok');return true}
 $('#spAwF').addEventListener('submit',e=>{e.preventDefault();spAwAdd($('#spAwI').value)});
-$('#spAwL').addEventListener('click',e=>{const r=e.target.closest('.qwr');if(!r)return;P.sr.cfg.aw=spAwAll().filter(w=>w!=r.dataset.x);save();SFX.del();spAwRender();spAwMsg('Removed '+r.dataset.x.toUpperCase()+'.','')});
-$('#spAwC').addEventListener('click',()=>{P.sr.cfg.aw=[];save();spAwRender();spAwMsg('Cleared your opening words.','')});
-$('#spAwQ').addEventListener('click',()=>{
-  const all=spAwAll();let n=0,full=0;
-  qwList().forEach(w=>{if(all.includes(w))return;if(all.filter(x=>x.length==w.length).length>=SPAW_MAX){full++;return}all.push(w);n++});
-  P.sr.cfg.aw=all;save();spAwRender();
-  spAwMsg(n?'Added '+n+' word'+(n>1?'s':'')+' from Quick Words.'+(full?' ('+full+' did not fit the limit.)':''):(full?'Your limit of '+SPAW_MAX+' per word length is already full.':'Those words are already added.'),n?'ok':'err')});
 $('#spAwI').addEventListener('keydown',e=>{if(e.key=='Escape')e.target.blur()});
+$('#spAwC').addEventListener('click',()=>{P.sr.cfg.aw=[];save();spAwRender();spAwMsg('Cleared your opening words.','')});
+$('#spAwL').addEventListener('click',e=>{
+  const x=e.target.closest('.spawx');
+  if(x){P.sr.cfg.aw=spAwAll().filter(w=>w!=x.dataset.x);save();SFX.del();spAwRender();spAwMsg('Removed '+x.dataset.x.toUpperCase()+'.','');return}
+  const m=e.target.closest('.spawm');
+  if(m&&!m.disabled){
+    const r=m.closest('.spawr'),list=r.parentElement,d=+m.dataset.m,sib=d<0?r.previousElementSibling:r.nextElementSibling;if(!sib)return;
+    if(d<0)list.insertBefore(r,sib);else list.insertBefore(sib,r);
+    spAwCommit();SFX.key();spAwRender();
+    // keep the keyboard focus on the same word so the arrows can be pressed repeatedly
+    const nr=document.querySelector('#spAwL .spawr[data-w="'+r.dataset.w+'"]');let bt=nr&&nr.querySelector('.spawm[data-m="'+m.dataset.m+'"]');if(bt&&bt.disabled)bt=nr.querySelector('.spawm:not(:disabled)');if(bt)bt.focus()}});
+// drag to reorder (mouse and touch): the row follows the pointer, the others slide out of the way, the order is saved on drop
+$('#spAwL').addEventListener('pointerdown',e=>{
+  const gp=e.target.closest('.spawg');if(!gp||(e.pointerType=='mouse'&&e.button!==0))return;
+  const row=gp.closest('.spawr'),list=row.parentElement,rows=[...list.children];if(rows.length<2)return;
+  e.preventDefault();
+  const r0=rows[0].getBoundingClientRect(),r1=rows[1].getBoundingClientRect(),i0=rows.indexOf(row);
+  spDrag={row,list,rows,i0,to:i0,y0:e.clientY,pitch:r1.top-r0.top,id:e.pointerId};
+  row.classList.add('drag');rows.forEach(r=>{if(r!==row)r.style.transition='transform .14s'});document.body.classList.add('spdrag');
+  addEventListener('pointermove',spDragMove);addEventListener('pointerup',spDragEnd);addEventListener('pointercancel',spDragEnd)});
+function spDragMove(e){
+  const d=spDrag;if(!d||e.pointerId!==d.id)return;
+  const n=d.rows.length,dy=Math.max(-d.i0*d.pitch,Math.min((n-1-d.i0)*d.pitch,e.clientY-d.y0));
+  d.row.style.transform='translateY('+dy+'px) scale(1.02)';
+  d.to=Math.max(0,Math.min(n-1,Math.round(d.i0+dy/d.pitch)));
+  d.rows.forEach((r,i)=>{if(r===d.row)return;let t=0;if(d.to>d.i0&&i>d.i0&&i<=d.to)t=-d.pitch;else if(d.to<d.i0&&i<d.i0&&i>=d.to)t=d.pitch;r.style.transform=t?'translateY('+t+'px)':''})}
+function spDragEnd(e){
+  const d=spDrag;if(!d||e.pointerId!==d.id)return;spDrag=null;
+  removeEventListener('pointermove',spDragMove);removeEventListener('pointerup',spDragEnd);removeEventListener('pointercancel',spDragEnd);
+  document.body.classList.remove('spdrag');
+  const moved=e.type!='pointercancel'&&d.to!==d.i0;
+  if(moved){const order=d.rows.filter(r=>r!==d.row);order.splice(d.to,0,d.row);order.forEach(r=>d.list.appendChild(r))}
+  d.rows.forEach(r=>{r.style.transform='';r.style.transition=''});d.row.classList.remove('drag');
+  if(moved){spAwCommit();SFX.key();spAwRender()}}
 // plays the opening words into the board, one after another, with input locked; then the word's own clock starts
 async function spAutoPlay(c,sid){
   if(S!==sid||!S.cu||S.over){spAuto=false;return}
