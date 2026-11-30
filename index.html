@@ -660,6 +660,14 @@ html.qwon.qwplay #qwo{display:inline-flex;align-items:center;gap:7px}
 @media(max-width:1000px){#ksb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#ksb{grid-template-columns:1fr}.ksc{padding:20px 18px 18px}.ksh{flex-direction:column;gap:6px}.ksf{padding-top:0}}
 @media(hover:none) and (pointer:coarse) and (max-width:820px){.ksrow{display:none}}
+/* Speedrun opening words */
+.spawn{margin:0;color:var(--mut);font-size:13px;line-height:1.5}
+.spawl{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
+.spawl:empty{display:none}
+.spawl .qwc.dim{opacity:.4}
+.spawl .qww{cursor:default}.spawl .qww:hover{background:none}
+.spawa{display:flex;gap:8px;flex-wrap:wrap}.spawa .hbtn[hidden]{display:none}
+@media(max-width:620px){.spaw .qwf input{font-size:16px}}
 /* Discord */
 a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
 .wbdisc{display:none}
@@ -789,10 +797,17 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
       <div class="spr2"><span>Words</span><div class="spw"><div class="stp"><button data-sp="w-" type="button" aria-label="Fewer words">&minus;</button><b id="spW">10</b><button data-sp="w+" type="button" aria-label="More words">+</button></div><div class="chips" id="spN"></div></div></div>
       <div class="spr2"><span>Mode</span><div class="chips" id="spM"></div></div>
       <div class="spr2"><span>Word length</span><div class="chips" id="spL"></div></div>
+      <div class="spr2 spaw"><span>Opening words</span>
+        <p class="spawn">Played for you at the start of every word, so your clock only starts after them. Up to 3 per word length. In Hard mode, a word that breaks the rules is skipped.</p>
+        <form id="spAwF" class="qwf" autocomplete="off"><input id="spAwI" type="text" maxlength="6" placeholder="Add an opening word" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Add an opening word"><button class="qwadd" type="submit" aria-label="Add opening word">+</button></form>
+        <div id="spAwM" class="qwm" role="status" aria-live="polite"></div>
+        <div id="spAwL" class="spawl"></div>
+        <div class="spawa"><button id="spAwQ" class="hbtn" type="button" hidden>Use my Quick Words</button><button id="spAwC" class="hbtn" type="button" hidden>Clear all</button></div>
+      </div>
     </div>
     <div class="sppb" id="spPb"></div>
     <button class="btn" id="spGo" type="button">Start speedrun</button>
-    <p class="sprules">One clock runs from the first word to the last and never stops. Press Enter on your last guess and that word’s split is saved while the next word starts at once. Words you fail or skip count as unsolved, but their time still counts. Hints and animations are switched off for the run.</p>
+    <p class="sprules">One clock runs from the first word to the last and never stops. Press Enter on your last guess and that word’s split is saved while the next word starts at once. Words you fail or skip count as unsolved, but their time still counts. Hints and animations are switched off for the run. Opening words, if you add any, are played for you and are not timed.</p>
     <h3 class="sh" id="spRh" hidden>Recent runs</h3><div id="spRecent"></div>
     <div id="spLogW" hidden><h3 class="sh">Word log</h3><div id="spLog"></div><div id="spLogF"></div></div>
   </div></div>
@@ -947,7 +962,7 @@ P.sr=Object.assign({cfg:{},runs:[],pb:{},c:{},hist:[]},P.sr);
 P.sr.cfg=Object.assign({n:10,m:'n',L:'5'},P.sr.cfg);delete P.sr.cfg.t;P.sr.c=Object.assign({runs:0,words:0,perfect:0},P.sr.c);
 if(!P.sr.pb||typeof P.sr.pb!='object')P.sr.pb={};if(!Array.isArray(P.sr.runs))P.sr.runs=[];if(!Array.isArray(P.sr.hist))P.sr.hist=[];
 if(P.sr.fw!=null){P.fast=P.sr.fw?1:0;P.sr.fw=null}   // a speedrun was interrupted: give the player their own animation setting back
-let spCtx=null;
+let spCtx=null,spAuto=false;
 const spOk=f=>!!spCtx&&f(spCtx);
 const spKey=g=>g.n+'|'+g.L+'|'+g.m;
 const ACH=[
@@ -1213,7 +1228,7 @@ function showCur(){showCur0();qwHook()}
 function showCur0(){
   const r=S.gs.length;if(r>=S.G)return;
   act().forEach(b=>{for(let c=0;c<S.L;c++){const t=tile(b,r,c);const gh=!S.cur[c]&&S.hn>=1&&c==S.hp&&!S.over;t.textContent=S.cur[c]||(gh?S.hl:'');t.classList.toggle('gh',gh);t.classList.add('ed');t.classList.toggle('f',!!S.cur[c]);t.classList.toggle('sel',c==S.pos&&!S.over&&!hintPick);t.classList.toggle('pk',!!hintPick&&!S.cur[c]&&!S.over)}})}
-function setPos(p){if(busy||S.over)return;S.pos=Math.max(0,Math.min(S.L,p));showCur()}
+function setPos(p){if(busy||spAuto||S.over)return;S.pos=Math.max(0,Math.min(S.L,p));showCur()}
 
 function fit(){
   const el=$('#boards');if(!S)return;
@@ -1236,7 +1251,7 @@ function keys(){
 function stats(){const q=stM(P.mode,P.L),x=lvInfo(P.xp);$('#st').textContent=q.streak;$('#bs').textContent=q.best;$('#lvn').textContent='Lv '+x.L;$('#lvx').textContent=x.cur+' / '+x.next;$('#lvf').style.width=Math.round(x.pct*100)+'%';dsUi()}
 
 function toast(t,ms){const e=$('#toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),ms||1200)}
-function bad(msg){SFX.bad();toast(msg);navigator.vibrate&&navigator.vibrate(20);const r=S.gs.length;
+function bad(msg){if(spAuto)return;SFX.bad();toast(msg);navigator.vibrate&&navigator.vibrate(20);const r=S.gs.length;
   act().forEach(b=>{const row=boardEl(b).children[r];row.classList.remove('shake');void row.offsetWidth;row.classList.add('shake')})}
 
 // ===== Quick Words =====
@@ -1487,12 +1502,12 @@ $('#ksm').addEventListener('click',e=>{if(e.target.id=='ksm')closeKs()});
 $('#swKs').addEventListener('click',()=>{P.ksOff=P.ksOff?0:1;save();ksApply();toast(P.ksOff?'Keyboard shortcuts off':'Keyboard shortcuts on',1400)});
 
 function type(ch){
-  if(busy||S.over||S.pos>=S.L)return;
+  if(busy||spAuto||S.over||S.pos>=S.L)return;
   const c=S.pos,r=S.gs.length;if(S.cur[c]){P.cnt.edit++;save();ev2(null)}S.cur[c]=ch;SFX.key();navigator.vibrate&&navigator.vibrate(6);
   let n=c+1;while(n<S.L&&S.cur[n])n++;S.pos=n;showCur();
   act().forEach(b=>{const t=tile(b,r,c);t.classList.remove('f');void t.offsetWidth;t.classList.add('f')})}
 function del(){
-  if(busy||S.over)return;
+  if(busy||spAuto||S.over)return;
   let c=S.pos;if(!(c<S.L&&S.cur[c])){c--;if(c<0)return}
   S.cur[c]='';S.pos=c;SFX.del();showCur()}
 
@@ -1505,8 +1520,9 @@ function hardErr(g){
   for(let i=0;i<g.length;i++)if(pos[i]&&g[i]!=pos[i])return ORD[i]+' letter must be '+pos[i].toUpperCase();
   for(const k in need)if([...g].filter(x=>x==k).length<need[k])return 'Guess must contain '+k.toUpperCase();
   return null}
-async function submit(){
-  if(busy||S.over)return;
+async function submit(auto){
+  auto=auto===true;   // true only for a speedrun opening word played by the game itself
+  if((busy&&!auto)||S.over||(spAuto&&!auto))return;
   if(S.cur.some(x=>!x))return bad('Not enough letters');
   const g=S.cur.join('');
   if(S.mode=='h'){const he=hardErr(g);if(he)return bad(he)}
@@ -1518,7 +1534,7 @@ async function submit(){
   const r=S.gs.length,A=act();
   S.cur=Array(S.L).fill('');S.pos=0;S.gs.push(g);if(S.cu&&S.cu.sp)S.cu.tg=Date.now();
   A.forEach(b=>paint(b,r,g,true));
-  await sleep(P.fast?40:S.L*130+420);
+  await sleep(auto?0:(P.fast?40:S.L*130+420));
   keys();
   const won=S.ans.every(a=>S.gs.includes(a));
   if(won||S.gs.length>=S.G)await(S.cu?cuFinish(won):finish(won,g,A));else{persist();qwNext();showCur()}
@@ -2037,7 +2053,9 @@ function startWord(c){
   $('#end').hidden=true;$('#after').hidden=true;$('#kb').hidden=false;
   persist();view('play');render();
   const ro=(c.rounds&&c.rounds[c.i])||{},tg=[];if(ro.m&&ro.m!=c.rules.m)tg.push(MN[ro.m]+' mode');if(ro.t!=null&&ro.t!=c.rules.t)tg.push(ro.t?TLN[TLS.indexOf(ro.t)]+' limit':'No time limit');
-  if(tg.length)toast('Round '+(c.i+1)+': '+tg.join(' \u00b7 '));if(c.sp)spLive()}
+  if(tg.length)toast('Round '+(c.i+1)+': '+tg.join(' \u00b7 '));if(c.sp){spLive();
+    // opening words are played just after this call finishes (the previous guess may still be wrapping up)
+    if(spAw(c.cfg).some(w=>w.length==S.L)){spAuto=true;const sid=S;setTimeout(()=>spAutoPlay(c,sid),0)}else spAuto=false}}
 async function cuFinish(won,why){
   const c=S.cu,w0=S.ans[0];
   if(c.sp)return spFinish(c,w0,won,why);
@@ -2118,15 +2136,75 @@ function spWords(g){
     let f=pool.filter(w=>!out.includes(w)&&!rec.includes(w));if(f.length<5)f=pool.filter(w=>!out.includes(w));
     out.push(f[Math.random()*f.length|0])}
   return out}
+// ===== Speedrun opening words =====
+// Words you pick on the Speedrun screen are played for you at the start of every word of the run.
+// The clock for a word starts only after they are done, so they cost no time.
+const SPAW_MAX=3;
+const spAwOk=w=>typeof w=='string'&&/^[a-z]{4,6}$/.test(w);
+const spAwAll=()=>{const g=P.sr.cfg;return Array.isArray(g.aw)?[...new Set(g.aw.filter(spAwOk))]:[]};
+const spAw=cfg=>{const a=Array.isArray(cfg.aw)?cfg.aw:[];return [...new Set(a.filter(w=>spAwOk(w)&&(cfg.L=='x'||w.length==+cfg.L)))]};
+const spAwTxt=g=>{const a=spAw(g);return a.length?' \u00b7 Opener '+a.map(w=>w.toUpperCase()).join(' \u2192 '):''};
+let spAwTm=0;
+function spAwMsg(t,kind){const m=$('#spAwM');clearTimeout(spAwTm);m.className='qwm'+(kind?' '+kind:'');m.textContent=t||'';if(t)spAwTm=setTimeout(()=>{m.textContent='';m.className='qwm'},5000)}
+function spAwRender(){
+  const g=P.sr.cfg,all=spAwAll(),use=spAw(g),box=$('#spAwL');
+  box.textContent='';
+  [...all].sort((a,b)=>a.length-b.length).forEach(w=>{
+    const c=document.createElement('span');c.className='qwc'+(use.includes(w)?'':' dim');c.dataset.w=w;
+    if(!use.includes(w))c.title='Not used for '+srLn(g.L);
+    c.innerHTML='<span class="qww">'+w+'</span><button type="button" class="qwr" data-x="'+w+'" aria-label="Remove '+w.toUpperCase()+'">&times;</button>';
+    box.appendChild(c)});
+  $('#spAwC').hidden=!all.length;
+  $('#spAwQ').hidden=!(typeof qwList=='function'&&qwList().length);
+}
+function spAwAdd(raw){
+  const w=String(raw||'').trim().toLowerCase(),inp=$('#spAwI');if(!w)return false;
+  const no=t=>{spAwMsg(t,'err');inp.classList.remove('no');void inp.offsetWidth;inp.classList.add('no');try{inp.select()}catch{};return false};
+  if(!/^[a-z]{4,6}$/.test(w))return no('Use 4 to 6 letters, A to Z only.');
+  const all=spAwAll();
+  if(all.includes(w))return no(w.toUpperCase()+' is already an opening word.');
+  if(all.filter(x=>x.length==w.length).length>=SPAW_MAX)return no('You can use up to '+SPAW_MAX+' opening words for '+w.length+'-letter words.');
+  if(!qwOk(w))return no(w.toUpperCase()+' is not in the word list.');
+  all.push(w);P.sr.cfg.aw=all;save();SFX.hint();inp.value='';spAwRender();
+  const c=document.querySelector('#spAwL .qwc[data-w="'+w+'"]');if(c){c.classList.remove('new');void c.offsetWidth;c.classList.add('new')}
+  spAwMsg(spAw(P.sr.cfg).includes(w)?'Added '+w.toUpperCase()+'.':'Added '+w.toUpperCase()+'. It is used when you race '+w.length+'-letter words.','ok');return true}
+$('#spAwF').addEventListener('submit',e=>{e.preventDefault();spAwAdd($('#spAwI').value)});
+$('#spAwL').addEventListener('click',e=>{const r=e.target.closest('.qwr');if(!r)return;P.sr.cfg.aw=spAwAll().filter(w=>w!=r.dataset.x);save();SFX.del();spAwRender();spAwMsg('Removed '+r.dataset.x.toUpperCase()+'.','')});
+$('#spAwC').addEventListener('click',()=>{P.sr.cfg.aw=[];save();spAwRender();spAwMsg('Cleared your opening words.','')});
+$('#spAwQ').addEventListener('click',()=>{
+  const all=spAwAll();let n=0,full=0;
+  qwList().forEach(w=>{if(all.includes(w))return;if(all.filter(x=>x.length==w.length).length>=SPAW_MAX){full++;return}all.push(w);n++});
+  P.sr.cfg.aw=all;save();spAwRender();
+  spAwMsg(n?'Added '+n+' word'+(n>1?'s':'')+' from Quick Words.'+(full?' ('+full+' did not fit the limit.)':''):(full?'Your limit of '+SPAW_MAX+' per word length is already full.':'Those words are already added.'),n?'ok':'err')});
+$('#spAwI').addEventListener('keydown',e=>{if(e.key=='Escape')e.target.blur()});
+// plays the opening words into the board, one after another, with input locked; then the word's own clock starts
+async function spAutoPlay(c,sid){
+  if(S!==sid||!S.cu||S.over){spAuto=false;return}
+  const ws=spAw(c.cfg).filter(w=>w.length==S.L);
+  if(!ws.length){spAuto=false;return}
+  busy=true;
+  try{
+    for(const w of ws){
+      if(S!==sid||S.over||S.gs.length>=S.G-1)break;      // always leave the player at least one guess
+      S.cur=w.split('');S.pos=S.L;
+      const n0=S.gs.length;
+      await submit(true);
+      busy=true;                                         // stay locked between openers
+      if(S!==sid)break;
+      if(!S.over&&S.gs.length==n0){S.cur=Array(S.L).fill('');S.pos=0;showCur()}   // not accepted (e.g. Hard mode): skip it
+    }
+  }finally{
+    if(S===sid){busy=false;spAuto=false;if(!S.over){c.t0=Date.now();c.tg=0;showCur();focusNk()}}
+    else if(!S||!S.cu||!S.cu.sp)spAuto=false}}
 function renderSpeedrun(){
   const g=P.sr.cfg,pb=P.sr.pb[spKey(g)],on=(a,b)=>a==b?'on':'';
-  $('#spW').textContent=g.n;
+  $('#spW').textContent=g.n;spAwRender();
   $('#spN').innerHTML=SRN.map(n=>`<button type="button" data-sn="${n}" class="${on(g.n,n)}">${n}</button>`).join('');
   $('#spM').innerHTML=MODES.map(m=>`<button type="button" data-sm="${m}" class="${on(g.m,m)}">${MN[m]}</button>`).join('');
   $('#spL').innerHTML=SRL.map(([v,l])=>`<button type="button" data-sl="${v}" class="${on(g.L,v)}">${l}</button>`).join('');
   $('#spPb').textContent=pb!=null?'Your best for these settings: '+fmtSp(pb):'No record for these settings yet. Solve every word to set one.';
   const rs=P.sr.runs;$('#spRh').hidden=!rs.length;
-  $('#spRecent').innerHTML=rs.slice(0,6).map(r=>`<div class="cmi"><b>${fmtSp(r.tot)}</b><span>${r.s}/${r.n} \u00b7 ${r.L=='x'?'Mixed':r.L+' letters'} \u00b7 ${MN[r.m]||'Normal'}</span><span class="spd">${new Date(r.t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>`).join('');
+  $('#spRecent').innerHTML=rs.slice(0,6).map(r=>`<div class="cmi"><b>${fmtSp(r.tot)}</b><span>${r.s}/${r.n} \u00b7 ${r.L=='x'?'Mixed':r.L+' letters'} \u00b7 ${MN[r.m]||'Normal'}${Array.isArray(r.aw)&&r.aw.length?' \u00b7 Opener '+esc(r.aw.join(' \u2192 ').toUpperCase()):''}</span><span class="spd">${new Date(r.t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>`).join('');
   const h=P.sr.hist;$('#spLogW').hidden=!h.length;
   if(h.length){const ts=h.map(x=>x[1]),avg=ts.reduce((a,b)=>a+b,0)/ts.length,mx=Math.max(...ts);
     $('#spLog').innerHTML=h.map(x=>spRow(x[0].toUpperCase(),x[1],true,avg,mx)).join('');
@@ -2152,14 +2230,16 @@ async function spStart(cfg){
   if(spBusy)return;
   if(S&&S.cu&&!S.cu.fin){toast('Finish or quit your '+(S.cu.sp?'speedrun':'challenge')+' first');view('play');return}
   spBusy=true;
-  const c={sp:1,code:'',by:'',words:spWords(cfg),rules:{g:6,t:0,d:1,m:cfg.m},rounds:[],i:0,res:[],fin:false,paid:1,note:'',cfg:Object.assign({},cfg),tg:0,nextT0:0,rs:0};
+  const c={sp:1,code:'',by:'',words:spWords(cfg),rules:{g:6,t:0,d:1,m:cfg.m},rounds:[],i:0,res:[],fin:false,paid:1,note:'',cfg:Object.assign({},cfg,{aw:spAw(cfg)}),tg:0,nextT0:0,rs:0};
   $('#spr').hidden=true;spFastOn();
-  await spCountdown();spBusy=false;startWord(c)}
+  await spCountdown();spBusy=false;startWord(c);
+  if(c.cfg.aw.length)toast('Opener: '+c.cfg.aw.map(w=>w.toUpperCase()).join(' \u2192 '),1800)}
 // every word ends the moment Enter is pressed on its last guess; the next word starts at that same instant
 function spFinish(c,w0,won,why){
-  const end=(c.tg>c.t0&&!why)?c.tg:Date.now();
-  S.over=true;c.res.push({w:w0,won,n:S.gs.length,t:end-c.t0,gs:S.gs.slice(),why:why||''});
-  c.nextT0=end;
+  const auto=spAuto&&won&&!why;   // an opening word solved it: that word costs no time
+  const end=auto?c.t0:((c.tg>c.t0&&!why)?c.tg:Date.now());
+  S.over=true;c.res.push({w:w0,won,n:S.gs.length,t:end-c.t0,gs:S.gs.slice(),why:why||'',ao:auto?1:0});
+  c.nextT0=auto?Date.now():end;
   if(!won)toast('It was '+w0.toUpperCase());
   if(c.i+1>=c.words.length){c.end=end;persist();hintUi();SFX.win();return spResults(c)}
   c.i++;startWord(c)}
@@ -2170,7 +2250,7 @@ function spLive(){
   $('#spsp .spf').textContent=sv.length?'average '+spSec(ref)+' \u00b7 best '+spSec(Math.min(...sv.map(r=>r.t))):'';
   $('#spsl').innerHTML=rev.map(r=>`<span class="spc2" style="--c:${r.won?`hsl(${Math.round(spHue(r.t,ref))},62%,38%)`:'#8a3140'}"><b>${esc(r.w.toUpperCase())}</b>${r.won?'':'\u2715 '}${spSec(r.t)}</span>`).join('')||'<span class="spe">Splits appear here</span>'}
 function spStats(c){
-  const rs=c.res,sv=rs.filter(r=>r.won),tot=rs.reduce((a,r)=>a+r.t,0),ts=sv.map(r=>r.t);
+  const rs=c.res,sv=rs.filter(r=>r.won),tot=rs.reduce((a,r)=>a+r.t,0),ts=sv.filter(r=>!r.ao).map(r=>r.t);
   return{n:rs.length,solved:sv.length,tot,avg:rs.length?tot/rs.length:0,best:ts.length?Math.min(...ts):0,worst:ts.length?Math.max(...ts):0,
     gu:rs.reduce((a,r)=>a+r.n,0),avgG:sv.length?sv.reduce((a,r)=>a+r.n,0)/sv.length:99,perfect:sv.length==rs.length&&rs.length>0,cfg:c.cfg}}
 function spResults(c){
@@ -2180,13 +2260,13 @@ function spResults(c){
     st.prev=prev==null?null:prev;st.newPb=st.perfect&&prev!=null&&st.tot<prev;st.first=st.perfect&&prev==null;
     if(st.perfect&&(prev==null||st.tot<prev))P.sr.pb[key]=st.tot;
     const k=P.sr.c;k.runs++;k.words+=st.solved;if(st.perfect)k.perfect++;
-    P.sr.runs.unshift({t:Date.now(),n:st.n,L:c.cfg.L,m:c.cfg.m,s:st.solved,tot:st.tot});P.sr.runs=P.sr.runs.slice(0,12);
-    P.sr.hist=c.res.filter(r=>r.won).map(r=>[r.w,r.t]).reverse().concat(P.sr.hist).slice(0,100);
+    P.sr.runs.unshift(Object.assign({t:Date.now(),n:st.n,L:c.cfg.L,m:c.cfg.m,s:st.solved,tot:st.tot},spAw(c.cfg).length?{aw:spAw(c.cfg)}:{}));P.sr.runs=P.sr.runs.slice(0,12);
+    P.sr.hist=c.res.filter(r=>r.won&&!r.ao).map(r=>[r.w,r.t]).reverse().concat(P.sr.hist).slice(0,100);
     spCtx=st;let got=[];try{got=evalAch(null)}finally{spCtx=null}
     c.st=st;c.got=got.map(a=>a.id);save();stats();pushScore();persist()}
   const st=c.st,g=c.cfg,rs=c.res,mx=Math.max(1,...rs.map(r=>r.t)),ref=spRef(rs);
   $('#srT').textContent=st.perfect?'Speedrun complete':'Speedrun finished';
-  $('#srS').textContent=st.n+(st.n==1?' word':' words')+' \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m];
+  $('#srS').textContent=st.n+(st.n==1?' word':' words')+' \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m]+spAwTxt(g);
   $('#srTot').textContent=fmtSp(st.tot);
   const pb=$('#srPb');pb.className='srpb';
   if(st.newPb){pb.textContent='New personal best! '+fmtSp(st.prev-st.tot)+' faster than before';pb.classList.add('up')}
@@ -2203,7 +2283,7 @@ function spResults(c){
   if(got.length)setTimeout(()=>{SFX.ach()},400)}
 function spText(c){
   const st=c.st,g=c.cfg;let cum=0;
-  return 'wordbox speedrun\n'+st.n+' words \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m]+'\n'+st.solved+'/'+st.n+' solved \u00b7 total '+fmtSp(st.tot)+' \u00b7 avg '+fmtSp(st.avg)+(st.newPb?' \u00b7 new personal best':'')+'\n\n'
+  return 'wordbox speedrun\n'+st.n+' words \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m]+(spAw(g).length?'\nOpener: '+spAw(g).map(w=>w.toUpperCase()).join(' \u2192 '):'')+'\n'+st.solved+'/'+st.n+' solved \u00b7 total '+fmtSp(st.tot)+' \u00b7 avg '+fmtSp(st.avg)+(st.newPb?' \u00b7 new personal best':'')+'\n\n'
    +c.res.map((r,i)=>{cum+=r.t;return (i+1)+'. '+(r.won?spSec(r.t):'\u2715 '+spSec(r.t))+'  ('+fmtSp(cum)+')'}).join('\n')+'\n\n'+location.origin+location.pathname}
 $('#srC').onclick=()=>{if(!S||!S.cu||!S.cu.st)return;const c=S.cu;openShare({draw:()=>drawSpeedCard(c),text:()=>spText(c),file:'wordbox-speedrun.png',alt:'Your wordbox speedrun card'})};
 $('#srAgain').onclick=()=>{if(S&&S.cu&&S.cu.sp)spStart(Object.assign({},S.cu.cfg))};
@@ -2211,8 +2291,8 @@ $('#srDone').onclick=()=>{$('#spr').hidden=true;cuLeave()};
 // live clock: TOTAL never stops; WORD restarts at every split
 setInterval(()=>{
   if(!S||!S.cu||!S.cu.sp||S.over||S.cu.fin)return;
-  const c=S.cu,now=Date.now();
-  $('#spTot').textContent=fmtSl(now-c.rs);$('#spWrd').textContent=fmtSl(now-c.t0);$('#spN2').textContent=(c.i+1)+'/'+c.words.length},100);
+  const c=S.cu,now=Date.now(),cur=spAuto?0:Math.max(0,now-c.t0),done=c.res.reduce((a,r)=>a+r.t,0);
+  $('#spTot').textContent=fmtSl(done+cur);$('#spWrd').textContent=fmtSl(cur);$('#spN2').textContent=(c.i+1)+'/'+c.words.length},100);
 
 function mergeSr(r){
   if(!r||typeof r!='object')return;const fin=Number.isFinite;
@@ -2284,18 +2364,29 @@ $('#pSh').onclick=()=>{const s0=subj();openShare({draw:()=>drawProfileCard(s0),t
 async function drawSpeedCard(c){
   try{await document.fonts.load('700 40px Goldman')}catch{}
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  const st=c.st,g=c.cfg,rs=c.res,n=rs.length,pbx=st.newPb||st.first;
+  const st=c.st,g=c.cfg,rs=c.res,n=rs.length,pbx=st.newPb||st.first,aw=spAw(g),oy=aw.length?58:0;
   const {V,A}=cardBase(x,W,H,pbx?'#e0ad1f':(st.perfect?null:V0('--y')));
   x.textAlign='center';x.fillStyle=V('--mut');x.font='700 34px system-ui, sans-serif';x.fillText(st.perfect?'SPEEDRUN COMPLETE':'SPEEDRUN FINISHED',W/2,254);
   let fs=176;x.font=`700 ${fs}px Goldman, system-ui, sans-serif`;const tt=fmtSp(st.tot);while(x.measureText(tt).width>940&&fs>90){fs-=6;x.font=`700 ${fs}px Goldman, system-ui, sans-serif`}
   x.fillStyle=st.perfect?V('--g'):V('--text');x.fillText(tt,W/2,254+fs*.92);
   x.fillStyle=V('--mut');x.font='500 36px system-ui, sans-serif';x.fillText(n+(n==1?' word':' words')+' \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m],W/2,494);
-  if(pbx){const lab=st.newPb?'NEW PERSONAL BEST':'FIRST RECORD';x.font='800 26px system-ui, sans-serif';const w=x.measureText(lab).width+56;rr(x,(W-w)/2,516,w,48,24,'#e0ad1f');x.fillStyle='#1a1200';x.fillText(lab,W/2,550)}
+  if(aw.length){
+    const lab='OPENER',words=aw.map(w=>w.toUpperCase()).join('  \u2192  '),mono2='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';let fz=30;
+    x.font='800 22px system-ui, sans-serif';const lw=x.measureText(lab).width;
+    const wd=()=>{x.font=`700 ${fz}px ${mono2}`;return x.measureText(words).width};
+    while(wd()>800-lw&&fz>16)fz-=2;
+    const tw=wd(),pw=lw+tw+72,px=(W-pw)/2;
+    rr(x,px,518,pw,48,24,V('--panel'));x.strokeStyle=V('--line');x.lineWidth=2;x.stroke();
+    x.textAlign='left';x.textBaseline='middle';
+    x.fillStyle=V('--g');x.font='800 22px system-ui, sans-serif';x.fillText(lab,px+24,543);
+    x.fillStyle=V('--text');x.font=`700 ${fz}px ${mono2}`;x.fillText(words,px+24+lw+24,543);
+    x.textBaseline='alphabetic';x.textAlign='center'}
+  if(pbx){const lab=st.newPb?'NEW PERSONAL BEST':'FIRST RECORD';x.font='800 26px system-ui, sans-serif';const w=x.measureText(lab).width+56;rr(x,(W-w)/2,516+oy,w,48,24,'#e0ad1f');x.fillStyle='#1a1200';x.fillText(lab,W/2,550+oy)}
   const chips=[['Solved',st.solved+'/'+n],['Average',spSec(st.avg)],['Fastest',st.solved?spSec(st.best):'-'],['Slowest',st.solved?spSec(st.worst):'-']],cw=230,cg=20,cx=(W-(4*cw+3*cg))/2;
-  chips.forEach(([l,v],i)=>{const a0=cx+i*(cw+cg);rr(x,a0,596,cw,108,22,V('--panel'));x.strokeStyle=V('--line');x.lineWidth=2;x.stroke();
-    x.fillStyle=V('--text');x.font='700 44px Goldman, system-ui, sans-serif';x.fillText(v,a0+cw/2,652);x.fillStyle=V('--mut');x.font='500 24px system-ui, sans-serif';x.fillText(l,a0+cw/2,688)});
+  chips.forEach(([l,v],i)=>{const a0=cx+i*(cw+cg);rr(x,a0,596+oy,cw,108,22,V('--panel'));x.strokeStyle=V('--line');x.lineWidth=2;x.stroke();
+    x.fillStyle=V('--text');x.font='700 44px Goldman, system-ui, sans-serif';x.fillText(v,a0+cw/2,652+oy);x.fillStyle=V('--mut');x.font='500 24px system-ui, sans-serif';x.fillText(l,a0+cw/2,688+oy)});
   // splits, drawn like the in-game word log
-  const ref=spRef(rs),mx=Math.max(1,...rs.map(r=>r.t)),two=n>12,per=two?Math.ceil(n/2):n,area=520,rh=Math.min(58,Math.floor(area/per)),y0=738,mono='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  const ref=spRef(rs),mx=Math.max(1,...rs.map(r=>r.t)),two=n>12,per=two?Math.ceil(n/2):n,area=520-oy,rh=Math.min(58,Math.floor(area/per)),y0=738+oy,mono='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
   let cum=0;
   rs.forEach((r,i)=>{
     cum+=r.t;const colI=two?(i<per?0:1):0,row=two?(i%per):i,x0=two?(colI?556:64):64,y=y0+row*rh,bh=Math.round(rh*.74),fz=Math.max(16,Math.round(rh*.48));
