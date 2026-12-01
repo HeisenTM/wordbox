@@ -680,6 +680,24 @@ body.spdrag{cursor:grabbing;user-select:none}
 .spawa{display:flex;gap:8px;flex-wrap:wrap}.spawa .hbtn[hidden]{display:none}
 @media(pointer:coarse){.spawm,.spawx{width:34px;height:34px}.spawg{width:34px;height:38px}}
 @media(max-width:620px){.spaw .qwf input{font-size:16px}}
+/* achievement XP collecting */
+.pdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-left:6px;vertical-align:middle}
+#ptabs [data-p=ach][data-n]::after{content:attr(data-n);display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:999px;background:var(--g);color:var(--og);font-size:11px;font-weight:800;vertical-align:1px}
+.acp{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--panel);border:1px solid var(--g);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.acp b{display:block;font-size:14.5px}.acp span{color:var(--mut);font-size:13px}
+.acp .btn{flex:none;padding:10px 16px;font-size:14px}
+.ac{position:relative}
+.ac.pend{opacity:1;border-color:var(--g)}
+.ac.pend .ai{background:var(--g)}
+.acb{background:var(--g);color:var(--og);font-weight:800;font-size:13px;padding:8px 13px;border-radius:999px;white-space:nowrap;transition:filter .15s,transform .08s}
+.acb:hover{filter:brightness(1.1)}.acb:active{transform:scale(.94)}
+.ac em.got{color:var(--mut);font-weight:600}
+.ac.flash{animation:acflash 1s ease-out}
+@keyframes acflash{0%{box-shadow:0 0 0 0 var(--g);transform:scale(1.015)}100%{box-shadow:0 0 0 14px transparent;transform:none}}
+.xpf{position:absolute;right:14px;top:6px;color:var(--g);font-weight:800;font-size:15px;pointer-events:none;animation:xpfly 1.3s ease-out forwards}
+@keyframes xpfly{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.alink{display:block;width:100%;margin-top:10px;text-align:center;color:var(--g);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.acp{flex-direction:column;align-items:stretch;text-align:left}.ac{gap:10px}.acb{padding:8px 11px}}
 /* Discord */
 a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
 .wbdisc{display:none}
@@ -933,6 +951,8 @@ const $=s=>document.querySelector(s), sleep=ms=>new Promise(r=>setTimeout(r,ms))
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const lists={};for(const l in WORDS)lists[l]=[...new Set(WORDS[l].split(' ').filter(w=>w.length==l&&/^[a-z]+$/.test(w)))];
 let P=Object.assign({rc:0,L:5,N:1,name:'',xp:0,ach:{},mode:'n'},LS.get('wb_p',{}));
+// Achievement XP is collected on the Achievements page. Everything unlocked before this existed already paid its XP, so it counts as collected.
+if(!P.axc||typeof P.axc!='object'){P.axc={};Object.keys(P.ach||{}).forEach(k=>{P.axc[k]=1})}
 P.cnt=Object.assign({inv:0,edit:0,shares:0,spins:0,jack:0,made:0,cdone:0,last:'',seq:[],clean:0,cleanBest:0,fast:0,fastBest:0,nh:0,dw:null,dwBest:0},P.cnt);
 const LENS=[4,5,6];
 if(!P.st&&!P.sm){ // first run with per-length stats: earlier games count as 5-letter
@@ -1066,13 +1086,35 @@ const ACH=[
  {id:'sr_200',c:'Speedrun',n:'Speed Reader',d:'Solve 200 words in speedruns',x:0,r:1,t:()=>P.sr.c.words>=200,p:()=>[Math.min(P.sr.c.words,200),200]},
  {id:'master',c:'Grandmaster',n:'Grandmaster',d:'Unlock every other achievement. Earns a golden crown on your name',x:3000,r:1,t:()=>ACH.every(a=>a.id=='master'||P.ach[a.id]),p:()=>[achN(),ACH.length-1]}
 ];
-function evalAch(ctx){const got=[];let ch=true;while(ch){ch=false;for(const a of ACH)if(!P.ach[a.id]&&a.t(ctx)){P.ach[a.id]=Date.now();P.xp+=a.x;got.push(a);ch=true}}return got}
-function ev2(ctx){const got=evalAch(ctx);if(!got.length)return;save();stats();pushScore();got.forEach((a,i)=>setTimeout(()=>{toast('Achievement: '+a.n+(a.x?' +'+a.x+' XP':''));SFX.ach()},i*1400))}
+function evalAch(ctx){const got=[];let ch=true;while(ch){ch=false;for(const a of ACH)if(!P.ach[a.id]&&a.t(ctx)){P.ach[a.id]=Date.now();got.push(a);ch=true}}return got}
+function ev2(ctx){const got=evalAch(ctx);if(!got.length)return;save();stats();pushScore();got.forEach((a,i)=>setTimeout(()=>{toast('Achievement unlocked: '+a.n+(a.x?' \u00b7 collect +'+a.x+' XP in your Profile':''),a.x?2600:1800);SFX.ach()},i*1400))}
+// ===== Achievement XP is collected on the Achievements page =====
+const achPending=()=>ACH.filter(a=>a.x>0&&P.ach[a.id]&&!P.axc[a.id]);
+function achDot(){const n=$('#nPr');if(!n)return;const d=n.querySelector('.pdot'),has=achPending().length>0;
+  if(has&&!d)n.insertAdjacentHTML('beforeend','<i class="pdot" title="Achievement XP is ready to collect"></i>');else if(!has&&d)d.remove()}
+function achCollect(id){
+  const list=id=='all'?achPending():achPending().filter(a=>a.id==id);if(!list.length)return;
+  const lv0=lvInfo(P.xp).L,total=list.reduce((t,a)=>t+a.x,0);
+  list.forEach(a=>{P.axc[a.id]=1;P.xp+=a.x});
+  const lv1=lvInfo(P.xp).L,th=themeCheck();
+  save();stats();pushScore();
+  SFX.ach();navigator.vibrate&&navigator.vibrate(12);
+  if(list.some(a=>a.id=='master')&&!P.fast){confetti();setTimeout(confetti,450)}
+  if(lv1>lv0)setTimeout(SFX.level,350);
+  toast('+'+total+' XP collected'+(lv1>lv0?' \u00b7 Level up! You reached level '+lv1:'')+(th.length?' \u00b7 New theme unlocked':''),lv1>lv0||th.length?3400:1800);
+  renderProfile();
+  list.forEach(a=>{const r=document.querySelector('#pAch .ac[data-id="'+a.id+'"]');if(!r)return;r.classList.add('flash');const f=document.createElement('span');f.className='xpf';f.textContent='+'+a.x+' XP';r.appendChild(f);setTimeout(()=>f.remove(),1400)})}
+function goAch(){$('#end').hidden=true;$('#spr').hidden=true;pTab='ach';goProfile();setTimeout(()=>{const t=$('#ptabs');if(t)t.scrollIntoView({block:'start'})},60)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.acb');if(b){achCollect(b.dataset.c);return}
+  if(e.target.closest('#acAll')){achCollect('all');return}
+  if(e.target.closest('[data-go="ach"]'))goAch()});
 function achRows(got){
-  const row=a=>a.id=='master'?`<div class="au gm"><span>${CROWN(15)}Grandmaster unlocked</span><b>+${a.x} XP</b></div>`:`<div class="au"><span>${a.n}${a.r?'<i class="rare">RARE</i>':''}</span><b>${a.x?'+'+a.x+' XP':'Badge'}</b></div>`;
-  if(got.length<=3)return got.map(row).join('');
+  const link=got.some(a=>a.x>0)?'<button type="button" class="alink" data-go="ach">Collect your XP on the Achievements page \u2192</button>':'';
+  const row=a=>a.id=='master'?`<div class="au gm"><span>${CROWN(15)}Grandmaster unlocked</span><b>Collect +${a.x} XP</b></div>`:`<div class="au"><span>${a.n}${a.r?'<i class="rare">RARE</i>':''}</span><b>${a.x?'Collect +'+a.x+' XP':'Badge'}</b></div>`;
+  if(got.length<=3)return got.map(row).join('')+link;
   const m=got.find(a=>a.id=='master'),oth=got.filter(a=>a!==m).sort((a,b)=>b.x-a.x),top=oth.slice(0,m?2:3),rest=oth.slice(top.length);
-  return (m?row(m):'')+top.map(row).join('')+(rest.length?`<div class="au"><span>+${rest.length} more achievement${rest.length>1?'s':''}</span><b>${rest.reduce((s,a)=>s+a.x,0)?'+'+rest.reduce((s,a)=>s+a.x,0)+' XP':'Badges'}</b></div>`:'')}
+  return (m?row(m):'')+top.map(row).join('')+(rest.length?`<div class="au"><span>+${rest.length} more achievement${rest.length>1?'s':''}</span><b>${rest.reduce((s,a)=>s+a.x,0)?'Collect +'+rest.reduce((s,a)=>s+a.x,0)+' XP':'Badges'}</b></div>`:'')+link}
 function countUp(el,to){if(P.fast){el.textContent='+'+to+' XP';return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700);el.textContent='+'+Math.round(to*(1-Math.pow(1-k,3)))+' XP';if(k<1)requestAnimationFrame(f)})(t0)}
 let sortBy='best',lbLen='all',lbMode='all';
 let S=null,busy=false,dict=null;
@@ -1260,7 +1302,7 @@ function keys(){
   const m={},rank={a:0,y:1,g:2};
   act().forEach(b=>S.gs.forEach(g=>evaluate(g,S.ans[b]).forEach((s,i)=>{const k=g[i];if(!(k in m)||rank[s]>rank[m[k]])m[k]=s})));
   document.querySelectorAll('.k[data-k]').forEach(k=>{k.classList.remove('g','y','a');const s=m[k.dataset.k];if(s)k.classList.add(s)})}
-function stats(){const q=stM(P.mode,P.L),x=lvInfo(P.xp);$('#st').textContent=q.streak;$('#bs').textContent=q.best;$('#lvn').textContent='Lv '+x.L;$('#lvx').textContent=x.cur+' / '+x.next;$('#lvf').style.width=Math.round(x.pct*100)+'%';dsUi()}
+function stats(){achDot();const q=stM(P.mode,P.L),x=lvInfo(P.xp);$('#st').textContent=q.streak;$('#bs').textContent=q.best;$('#lvn').textContent='Lv '+x.L;$('#lvx').textContent=x.cur+' / '+x.next;$('#lvf').style.width=Math.round(x.pct*100)+'%';dsUi()}
 
 function toast(t,ms){const e=$('#toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),ms||1200)}
 function bad(msg){if(spAuto)return;SFX.bad();toast(msg);navigator.vibrate&&navigator.vibrate(20);const r=S.gs.length;
@@ -1463,6 +1505,7 @@ ks('Leaderboard',['[',']'],['[',']'],'lb','Word length filter',e=>ksStep('#ltabs
 ks('Leaderboard',['-','='],['-','='],'lb','Mode filter',e=>ksStep('#mtabs',e.key=='-'?-1:1));
 // ---- Profile
 ks('Profile',['1\u20134'],['1','2','3','4'],'prof','Stats, achievements, themes, account',e=>ksNth('#ptabs',+e.key));
+ks('Profile',['Enter'],'Enter','prof','Collect all achievement XP',()=>{if(ksOnBtn()||pTab!='ach'||!achPending().length)return false;achCollect('all');return true});
 // ---- Speedrun
 ks('Speedrun',['Enter'],'Enter','spd','Start the speedrun',()=>{if(ksOnBtn())return false;return ksClick('#spGo')});
 ks('Speedrun',['-','='],['-','='],'spd','Fewer / more words',e=>ksClick(e.key=='-'?'[data-sp="w-"]':'[data-sp="w+"]'));
@@ -2587,7 +2630,7 @@ function pushScore(){
   LENS.forEach(L=>{const b=bL(L);o['b'+L]=b;o['w'+L]=Math.max(wL(L),b)});
   MODES.forEach(m=>{let bm=0,wm=0;LENS.forEach(L=>{const q=stM(m,L),w=Math.max(q.w,q.best);o['b'+m+L]=q.best;o['w'+m+L]=w;bm=Math.max(bm,q.best);wm+=w});o['b'+m]=bm;o['w'+m]=wm});
   fetch(`${DB}/scores/${k}.json`,{method:'PUT',body:JSON.stringify(o)}).catch(()=>{});
-  fetch(`${DB}/profiles/${k}.json`,{method:'PUT',body:JSON.stringify({name:P.name,xp:P.xp,sm:P.sm,ach:P.ach,ds:P.ds,th:P.th||'classic',sr:{pb:P.sr.pb,c:P.sr.c,runs:P.sr.runs,hist:P.sr.hist},pg:{cnt:P.cnt,cd:P.cd||{},ch:P.ch||[],tu:P.tu,spin:P.spin||''},t:Date.now()})}).catch(()=>{});
+  fetch(`${DB}/profiles/${k}.json`,{method:'PUT',body:JSON.stringify({name:P.name,xp:P.xp,sm:P.sm,ach:P.ach,ds:P.ds,th:P.th||'classic',sr:{pb:P.sr.pb,c:P.sr.c,runs:P.sr.runs,hist:P.sr.hist},pg:{cnt:P.cnt,cd:P.cd||{},ch:P.ch||[],tu:P.tu,spin:P.spin||'',ax:P.axc,axv:1},t:Date.now()})}).catch(()=>{});
 }
 function mergeRemote(s,pr){
   s=s||{};pr=pr||{};
@@ -2597,6 +2640,9 @@ function mergeRemote(s,pr){
   MODES.forEach(m=>LENS.forEach(L=>{const l=stM(m,L);l.w=Math.max(l.w,l.best);l.g=Math.max(l.g,l.w)}));
   P.xp=Math.max(P.xp,pr.xp||s.xp||0);
   Object.entries(pr.ach||{}).forEach(([k,v])=>{if(!P.ach[k])P.ach[k]=v});
+  // XP already collected on another device. A profile saved before collecting existed (no marker) paid every achievement automatically.
+  {const g=pr.pg,ax=(g&&typeof g=='object'&&g.axv)?((g.ax&&typeof g.ax=='object')?g.ax:{}):null;
+   Object.keys(pr.ach||{}).forEach(k=>{if(ACH.some(a=>a.id==k)&&(ax===null||ax[k]))P.axc[k]=1})}
   mergeDs(pr,true);mergeExtra(pr);evalAch(null)}
 const mkCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return [...crypto.getRandomValues(new Uint8Array(12))].map(x=>a[x%32]).join('')};
 const normCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -2610,7 +2656,7 @@ $('#mk').onclick=async()=>{const m=$('#msg');m.className='note';m.textContent=''
   try{if(await saveCode())renderProfile();else{m.className='note err';m.textContent='Could not create a code. Check the database rules.'}}catch{m.className='note err';m.textContent='Could not reach the board. Try again.'}};
 $('#rl').onclick=()=>{$('#rf').hidden=!$('#rf').hidden};
 let pTab='stats',pLen='5',pMode='all',PV=null;
-const navLabel=()=>{const n=$('#nPr');n.textContent=P.name||'Profile';if(P.name&&P.ach.master)n.insertAdjacentHTML('beforeend',CROWN(13))};
+const navLabel=()=>{const n=$('#nPr');n.textContent=P.name||'Profile';if(P.name&&P.ach.master)n.insertAdjacentHTML('beforeend',CROWN(13));achDot()};
 function subj(){
   if(!PV)return{own:true,xp:P.xp,sm:P.sm,ach:P.ach};
   const d=PV.data||{};return{own:false,name:PV.name,xp:d.xp||0,sm:d.sm||(d.st?{n:d.st}:null),ach:d.ach||{},loading:PV.loading,fail:PV.fail}}
@@ -2630,13 +2676,16 @@ function statsHtml(s0){
 function achHtml(s0){
   const cats=[...new Set(ACH.map(a=>a.c))],got=ACH.filter(a=>s0.ach[a.id]).length,gm=!!s0.ach.master;
   const oth=ACH.filter(a=>a.id!='master'&&s0.ach[a.id]).length,tot=ACH.length-1;
+  const np=s0.own?achPending():[],nx=np.reduce((t,a)=>t+a.x,0);
   let h=gm?`<div class="gmc on">${CROWN(28)}<div><b>Grandmaster</b><span>${s0.own?'You have':'This player has'} unlocked every achievement.</span></div></div>`
     :`<div class="gmc">${CROWN(28)}<div><b>Road to Grandmaster</b><span>Unlock every achievement to earn a golden crown next to your name.</span><span class="xbar sm"><i style="width:${Math.round(oth/tot*100)}%"></i></span><small>${oth} / ${tot}</small></div></div>`;
+  if(np.length)h=`<div class="acp"><div><b>${np.length} ${np.length>1?'achievements':'achievement'} ready to collect</b><span>+${nx} XP is waiting for you</span></div><button type="button" class="btn" id="acAll">Collect all</button></div>`+h;
   h+=`<p class="note" style="margin-top:14px">${got} / ${ACH.length} unlocked</p>`;
   cats.forEach(c=>{h+=`<h3 class="sh">${c}</h3>`;ACH.filter(a=>a.c==c).forEach(a=>{
     const u=!!s0.ach[a.id],sec=!!a.s&&!u;let pr='';
     if(s0.own&&!u&&a.p&&!sec){const[cu,t]=a.p();pr=`<span class="xbar sm"><i style="width:${Math.min(100,cu/t*100)}%"></i></span><small>${Math.min(cu,t)} / ${t}</small>`}
-    h+=`<div class="ac ${u?'on':''}${a.id=='master'?' gmk':''}"><span class="ai">${u?'&#10003;':''}</span><div><b>${sec?'Secret achievement':a.n}${a.r?'<i class="rare">RARE</i>':''}</b><span>${sec?'Keep playing to discover this one.':a.d}</span>${pr}</div><em>${a.x?'+'+a.x+' XP':'Badge'}</em></div>`})});
+    const pend=s0.own&&u&&a.x>0&&!P.axc[a.id],done=s0.own&&u&&a.x>0&&!pend;
+    h+=`<div class="ac ${u?'on':''}${pend?' pend':''}${a.id=='master'?' gmk':''}" data-id="${a.id}"><span class="ai">${u?'&#10003;':''}</span><div><b>${sec?'Secret achievement':a.n}${a.r?'<i class="rare">RARE</i>':''}</b><span>${sec?'Keep playing to discover this one.':a.d}</span>${pr}</div>${pend?`<button type="button" class="acb" data-c="${a.id}">Collect +${a.x} XP</button>`:`<em${done?' class="got"':''}>${done?'Collected':(a.x?'+'+a.x+' XP':'Badge')}</em>`}</div>`})});
   return h}
 function renderProfile(){
   const s0=subj(),own=s0.own,j=!!P.name,acc=own&&j,busy2=!own&&(s0.loading||s0.fail);navLabel();
@@ -2648,7 +2697,7 @@ function renderProfile(){
   $('#jf').hidden=!form;$('#rcl').hidden=!form;$('#rl').hidden=!form||!DB;if(!form)$('#rf').hidden=true;
   $('#pX').hidden=busy2;
   $('#pX').innerHTML=`<div class="xlv"><b>Level ${xi.L}</b><span>${xi.cur} / ${xi.next} XP</span></div><div class="xbar"><i style="width:${Math.round(xi.pct*100)}%"></i></div>`;
-  $('#ptabs').hidden=busy2;$('#ptabs [data-p=acc]').hidden=!acc;
+  $('#ptabs').hidden=busy2;$('#ptabs [data-p=acc]').hidden=!acc;{const ab=$('#ptabs [data-p=ach]'),n=own?achPending().length:0;if(n)ab.dataset.n=n;else delete ab.dataset.n}
   if(pTab=='th'&&!own)pTab='stats';if(pTab=='acc'&&!acc)pTab='stats';$('#ptabs [data-p=th]').hidden=!own;
   document.querySelectorAll('#ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.p==pTab));
   $('#pStats').hidden=pTab!='stats';$('#pAch').hidden=pTab!='ach';$('#pAcc').hidden=!(acc&&pTab=='acc');$('#pTh').hidden=pTab!='th';
