@@ -1278,17 +1278,17 @@ function achCollect(id){
   toast('+'+total+' XP collected'+(lv1>lv0?' \u00b7 Level up! You reached level '+lv1:'')+(th.length?' \u00b7 New theme unlocked':''),lv1>lv0||th.length?3400:1800);
   renderProfile();
   list.forEach(a=>{const r=document.querySelector('#pAch .ac[data-id="'+a.id+'"]');if(!r)return;r.classList.add('flash');const f=document.createElement('span');f.className='xpf';f.textContent='+'+a.x+' XP';r.appendChild(f);setTimeout(()=>f.remove(),1400)})}
-function goAch(){$('#end').hidden=true;$('#spr').hidden=true;pTab='ach';goProfile();setTimeout(()=>{const t=$('#ptabs');if(t)t.scrollIntoView({block:'start'})},60)}
+function goAch(){if(!$('#end').hidden)viewBoard();$('#spr').hidden=true;pTab='ach';goProfile();setTimeout(()=>{const t=$('#ptabs');if(t)t.scrollIntoView({block:'start'})},60)}
 document.addEventListener('click',e=>{
   const b=e.target.closest('.acb');if(b){achCollect(b.dataset.c);return}
   if(e.target.closest('#acAll')){achCollect('all');return}
   if(e.target.closest('[data-go="ach"]'))goAch()});
 function achRows(got){
-  const link=got.some(a=>a.x>0)?'<button type="button" class="alink" data-go="ach">Collect your XP on the Achievements page \u2192</button>':'';
-  const row=a=>a.id=='master'?`<div class="au gm"><span>${CROWN(15)}Grandmaster unlocked</span><b>Collect +${a.x} XP</b></div>`:`<div class="au"><span>${a.n}${a.r?'<i class="rare">RARE</i>':''}</span><b>${a.x?'Collect +'+a.x+' XP':'Badge'}</b></div>`;
+  const link=got.some(a=>a.x>0&&!P.axc[a.id])?'<button type="button" class="alink" data-go="ach">Collect your XP on the Achievements page \u2192</button>':'';
+  const row=a=>a.id=='master'?`<div class="au gm"><span>${CROWN(15)}Grandmaster unlocked</span><b>${P.axc[a.id]?'+'+a.x+' XP collected':'Collect +'+a.x+' XP'}</b></div>`:`<div class="au"><span>${a.n}${a.r?'<i class="rare">RARE</i>':''}</span><b>${a.x?(P.axc[a.id]?'+'+a.x+' XP collected':'Collect +'+a.x+' XP'):'Badge'}</b></div>`;
   if(got.length<=3)return got.map(row).join('')+link;
   const m=got.find(a=>a.id=='master'),oth=got.filter(a=>a!==m).sort((a,b)=>b.x-a.x),top=oth.slice(0,m?2:3),rest=oth.slice(top.length);
-  return (m?row(m):'')+top.map(row).join('')+(rest.length?`<div class="au"><span>+${rest.length} more achievement${rest.length>1?'s':''}</span><b>${rest.reduce((s,a)=>s+a.x,0)?'Collect +'+rest.reduce((s,a)=>s+a.x,0)+' XP':'Badges'}</b></div>`:'')+link}
+  return (m?row(m):'')+top.map(row).join('')+(rest.length?`<div class="au"><span>+${rest.length} more achievement${rest.length>1?'s':''}</span><b>${rest.some(a=>a.x>0&&!P.axc[a.id])?'Collect +'+rest.filter(a=>a.x>0&&!P.axc[a.id]).reduce((s,a)=>s+a.x,0)+' XP':(rest.some(a=>a.x>0)?'XP collected':'Badges')}</b></div>`:'')+link}
 function countUp(el,to){if(P.fast){el.textContent='+'+to+' XP';return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700);el.textContent='+'+Math.round(to*(1-Math.pow(1-k,3)))+' XP';if(k<1)requestAnimationFrame(f)})(t0)}
 let sortBy='best',lbLen='all',lbMode='all';
 let S=null,busy=false,dict=null;
@@ -2531,7 +2531,7 @@ function spStats(c){
   const rs=c.res,sv=rs.filter(r=>r.won),tot=rs.reduce((a,r)=>a+r.t,0),ts=sv.filter(r=>!r.ao).map(r=>r.t);
   return{n:rs.length,solved:sv.length,tot,avg:rs.length?tot/rs.length:0,best:ts.length?Math.min(...ts):0,worst:ts.length?Math.max(...ts):0,
     gu:rs.reduce((a,r)=>a+r.n,0),avgG:sv.length?sv.reduce((a,r)=>a+r.n,0)/sv.length:99,perfect:sv.length==rs.length&&rs.length>0,cfg:c.cfg}}
-function spResults(c){
+function spResults(c,re){
   c.fin=true;
   if(!c.done){
     c.done=1;const st=spStats(c),key=spKey(c.cfg),prev=P.sr.pb[key];
@@ -2557,8 +2557,8 @@ function spResults(c){
   const got=(c.got||[]).map(id=>ACH.find(a=>a.id==id)).filter(Boolean);
   $('#srA').innerHTML=got.length?'<h3 class="sh">Unlocked</h3>'+achRows(got):'';
   $('#end').hidden=true;$('#spr').hidden=false;$('#spr .card').scrollTop=0;
-  if(st.perfect)confetti();
-  if(got.length)setTimeout(()=>{SFX.ach()},400)}
+  if(st.perfect&&!re)confetti();
+  if(got.length&&!re)setTimeout(()=>{SFX.ach()},400)}
 function spText(c){
   const st=c.st,g=c.cfg;let cum=0;
   return 'wordbox speedrun\n'+st.n+' words \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m]+(spAw(g).length?'\nOpener: '+spAw(g).map(w=>w.toUpperCase()).join(' \u2192 '):'')+'\n'+st.solved+'/'+st.n+' solved \u00b7 total '+fmtSp(st.tot)+' \u00b7 avg '+fmtSp(st.avg)+(st.newPb?' \u00b7 new personal best':'')+'\n\n'
@@ -2797,7 +2797,7 @@ function view(v){
   $('#rc').hidden=true;
   for(const k in pg)$(pg[k]).hidden=k!=v;
   $('#nP').classList.toggle('on',v=='play');$('#nL').classList.toggle('on',v=='leaderboard');$('#nCu').classList.toggle('on',v=='custom');$('#nPr').classList.toggle('on',v=='profile');$('#nSp').classList.toggle('on',v=='speedrun');
-  if(v=='leaderboard')loadLB();else if(v=='profile')renderProfile();else if(v=='custom')renderCustom();else if(v=='speedrun')renderSpeedrun();else fit();
+  if(v=='leaderboard')loadLB();else if(v=='profile')renderProfile();else if(v=='custom')renderCustom();else if(v=='speedrun')renderSpeedrun();else{fit();if(v=='play'&&S&&S.cu&&S.cu.sp&&S.cu.fin&&S.cu.st)spResults(S.cu,true)}
 }
 $('#nP').onclick=()=>{location.hash='';view('play')};
 $('#nL').onclick=()=>{location.hash='leaderboard';view('leaderboard')};
