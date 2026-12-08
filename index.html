@@ -878,7 +878,7 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
 @media(min-width:1366px){
   /* sits in the free space beside the game, 12px off the game column (same as the page side padding), bottom-aligned with the footer; colours follow the theme accent.
      Same footprint as before at 1366px; grows wider (up to 250px) on larger screens where there is room */
-  .wbdisc{--dw:min(250px,max(176px,calc((100vw - 980px)/2 - 20px)));display:flex;align-items:center;gap:10px;position:fixed;right:max(8px,calc((100vw - 980px)/2 - var(--dw) - 12px));bottom:20px;width:var(--dw);box-sizing:border-box;padding:10px 12px;text-decoration:none;color:var(--text);
+  .wbdisc{--dw:256px;display:flex;align-items:center;gap:10px;position:fixed;right:var(--pad,20px);bottom:44px;width:var(--dw);box-sizing:border-box;padding:10px 12px;text-decoration:none;color:var(--text);
     background:var(--panel);border:1px solid var(--line);border-radius:14px;z-index:5;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
   @supports (background:color-mix(in srgb,red 10%,blue)){
     .wbdisc{background:color-mix(in srgb,var(--g) 7%,var(--panel));border-color:color-mix(in srgb,var(--g) 45%,var(--line));box-shadow:0 0 16px color-mix(in srgb,var(--g) 14%,transparent)}
@@ -893,10 +893,30 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
   .wbdisc:hover{border-color:var(--g);transform:translateY(-2px)}
   .wbdisc:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 }
-@media(min-width:1600px){
+@media(min-width:1366px){
   .wbdisc .wdv{display:block;flex:none;width:1px;height:28px;background:var(--line)}
   .wbdisc .wdc{display:block;flex:none;width:7px;height:7px;margin-right:4px;border-top:2px solid var(--mut);border-right:2px solid var(--mut);transform:rotate(45deg);transition:transform .15s,border-color .15s}
   .wbdisc:hover .wdc{transform:translateX(3px) rotate(45deg);border-color:var(--g)}
+}
+/* ===== wide screens (1100px+): full-width header, controls in one row, bigger board. Below 1100px nothing changes ===== */
+.wtop{display:contents}
+@media(min-width:1100px){
+  :root{--pad:clamp(20px,3vw,56px);--side:248px}
+  #app{max-width:none;padding-left:var(--pad);padding-right:var(--pad)}
+  #lbs,#cus,#spd,#prs{width:100%;max-width:956px;margin-left:auto;margin-right:auto}
+  header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0 calc(-1*var(--pad));padding:9px var(--pad)}
+  .logo{justify-self:start}
+  nav{margin:0;justify-self:center;gap:14px}
+  nav button{padding:6px 15px;font-size:14px}
+  .tools{margin:0;justify-self:end}
+  .bar{padding:12px 0 8px}
+  #boards{width:100%;max-width:calc(100% - 2*(var(--side) + 24px));margin-left:auto;margin-right:auto}
+  html.qwon.qwplay #qwp{left:var(--pad);top:132px;width:var(--side);max-height:calc(100dvh - 160px)}
+  #spsp:not([hidden]){left:auto;right:var(--pad);top:132px;width:var(--side);max-height:calc(100dvh - 260px)}
+}
+@media(min-width:1100px) and (max-height:700px){header{padding-top:7px;padding-bottom:7px}.bar{padding:8px 0 4px}}
+@media(min-width:1100px) and (min-height:820px){
+  .k{max-width:56px;height:58px;font-size:16px}.k.w{max-width:84px}.kr{gap:6px}#kb{gap:7px}
 }
 /* ===== mobile layout: compact the chrome so the board gets the space (phones), bigger keys (tablets) ===== */
 .fts{display:none}
@@ -978,6 +998,7 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
 </header>
 
 <section id="play">
+  <div class="wtop">
   <div class="bar">
     <button class="lvc" id="lvc" type="button" aria-label="Open profile"><span class="lvt"><b id="lvn">Lv 1</b><em id="lvx">0 / 80</em></span><span class="xbar"><i id="lvf"></i></span></button>
     <div class="seg"><div id="sL" role="group" aria-label="Word length"></div></div>
@@ -985,6 +1006,7 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
   </div>
   <div class="mrow" id="mr"><div class="mseg" id="sM"></div></div>
   <div class="hrow" id="hr"><button class="hbtn" id="hBtn" type="button" title="A letter first, then the meaning. Each hint costs 25% of the XP for a win.">Hint</button><button class="hbtn" id="sBtn" type="button" title="Counts as a loss: no XP and your streak resets.">Skip</button><button class="hbtn" id="qwo" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="qwp">Quick Words<b id="qwn"></b></button><button class="hbtn" id="qBtn" type="button" hidden>Quit challenge</button></div>
+  </div>
   <div class="hb" id="cub" hidden></div>
   <div class="clue" id="clue" hidden></div>
   <div class="spbar" id="spbar" hidden><div class="spt"><div><small>TOTAL</small><b id="spTot">0:00.0</b></div><div><small>WORD</small><b id="spWrd">0:00.0</b></div><div><small>PROGRESS</small><b id="spN2">1/10</b></div></div><div class="spsl" id="spsl"></div></div>
@@ -1506,7 +1528,7 @@ function fit(){
   const W=el.clientWidth,H=el.clientHeight,{N,L,G}=S;
   const cols=N==1?1:N==2?2:N==3?(W>620?3:2):(W>840?4:2),rows=Math.ceil(N/cols);
   const t1=((W-(cols-1)*14)/cols-(L-1)*4)/L,t2=((H-8-(rows-1)*14)/rows-(G-1)*4)/G;
-  let t=Math.max(14,Math.floor(Math.min(P.nk?76:(innerWidth<=620?64:matchMedia('(pointer:coarse)').matches?72:58),t1,t2)));
+  let t=Math.max(14,Math.floor(Math.min(P.nk?76:(innerWidth<=620?64:matchMedia('(pointer:coarse)').matches?72:(innerWidth>=1100?96:58)),t1,t2)));
   el.style.setProperty('--t',t+'px');el.style.setProperty('--L',L);
   el.style.gridTemplateColumns=`repeat(${cols},auto)`;
   while(t>14&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)){t-=2;el.style.setProperty('--t',t+'px')}
