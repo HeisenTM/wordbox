@@ -541,6 +541,10 @@ html[data-theme="paper"] .gmn{background-image:linear-gradient(100deg,#9a6a08 0%
 #qhp p{margin:0}#qhp p+p{margin-top:8px}
 #qhp b{display:inline;font-weight:800;color:var(--g)}
 #qhp[hidden]{display:none}
+#stm{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:var(--ov)}
+#stm[hidden]{display:none}
+#stm .card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 32px);overflow:auto}
+#stm .srg{grid-template-columns:1fr 1fr;margin:14px 0}
 .spsl{display:flex;gap:6px;margin-top:4px;overflow-x:auto;min-height:26px;align-items:center;scrollbar-width:none}
 .spsl::-webkit-scrollbar{display:none}
 .spc2{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--c,var(--a));color:#fff;border-radius:7px;padding:4px 9px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -1668,6 +1672,40 @@ matchMedia('(max-width:1099px)').addEventListener('change',()=>qwClose(true));
 const qwPlay=()=>{const on=!$('#play').hidden;document.documentElement.classList.toggle('qwplay',on);if(!on)qwClose(true)};
 new MutationObserver(qwPlay).observe($('#play'),{attributes:true,attributeFilter:['hidden']});qwPlay();
 
+// ===== Visitor counter =====
+// Anonymous: a random id kept in this browser. It is written once per day (visitors today) and refreshed every minute
+// while the tab is open and visible (online now). No names, no IP addresses. Open the site with #stats on the end to see the numbers.
+const VID=(()=>{let v=LS.get('wb_vid','');if(!/^[a-z0-9]{12,20}$/.test(v)){v=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>(b%36).toString(36)).join('');LS.set('wb_vid',v)}return v})();
+const utcDay=t=>new Date(t==null?Date.now():t).toISOString().slice(0,10);
+function trackVisit(){const d=utcDay();if(LS.get('wb_vd','')===d)return;fetch(`${DB}/visits/${d}/${VID}.json`,{method:'PUT',body:'1'}).then(r=>{if(r.ok)LS.set('wb_vd',d)}).catch(()=>{})}
+function trackBeat(){if(document.visibilityState!='visible')return;fetch(`${DB}/online/${VID}.json`,{method:'PUT',body:JSON.stringify({'.sv':'timestamp'})}).catch(()=>{})}
+try{trackVisit();trackBeat();setInterval(trackBeat,60000);document.addEventListener('visibilitychange',trackBeat)}catch{}
+const STM=document.createElement('div');STM.id='stm';STM.hidden=true;
+STM.innerHTML='<div class="card"><h2>Site stats</h2><div class="srg" id="stG"></div><h3 class="sh">Last 7 days</h3><div id="stWk"></div><p class="note" id="stNote"></p><div class="btns" style="margin-top:14px"><button class="btn alt" id="stRf" type="button">Refresh</button><button class="btn" id="stDone" type="button">Done</button></div></div>';
+document.body.appendChild(STM);
+let stT=0;
+async function stLoad(){
+  const days=[...Array(7)].map((_,i)=>utcDay(Date.now()-i*864e5)),note=$('#stNote');
+  try{
+    const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+    const [on,...ds]=await Promise.all([get(`${DB}/online.json`),...days.map(d=>get(`${DB}/visits/${d}.json?shallow=true`))]);
+    const now=Date.now(),o=on&&typeof on=='object'?on:{};let n=0;const stale=[];
+    for(const k in o){if(typeof o[k]!='number')continue;const a=now-o[k];if(a<=12e4)n++;else if(a>6e5)stale.push(k)}
+    const cnt=ds.map(x=>x&&typeof x=='object'?Object.keys(x).length:0),mx=Math.max(1,...cnt);
+    const since=new Date(utcDay()+'T00:00:00Z').toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    $('#stG').innerHTML='<div><b>'+n+'</b><span>Online now</span></div><div><b>'+cnt[0]+'</b><span>Visitors today</span></div>';
+    $('#stWk').innerHTML=days.map((d,i)=>'<div class="cmi"><b>'+cnt[i]+'</b><span>'+new Date(d+'T00:00:00Z').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})+(i==0?' (today)':'')+'</span></div>').join('');
+    note.textContent='Each day starts at '+since+' your time (it follows UTC). Online means active in the last 2 minutes. Updates every 30 seconds.';
+    stale.slice(0,25).forEach(k=>fetch(`${DB}/online/${k}.json`,{method:'DELETE'}).catch(()=>{}))}
+  catch{note.textContent='Could not load the stats. Check your Firebase rules for visits and online.'}}
+function stOpen(){STM.hidden=false;stLoad();clearInterval(stT);stT=setInterval(stLoad,30000)}
+function stClose(){STM.hidden=true;clearInterval(stT);if(location.hash=='#stats'){try{history.replaceState(null,'',location.pathname)}catch{}}}
+$('#stDone').onclick=stClose;$('#stRf').onclick=stLoad;
+STM.addEventListener('click',e=>{if(e.target===STM)stClose()});
+addEventListener('keydown',e=>{if(STM.hidden)return;e.stopImmediatePropagation();if(e.key=='Escape'||e.key=='Enter'){e.preventDefault();stClose()}},true);
+addEventListener('hashchange',()=>{if(location.hash=='#stats')stOpen()});
+if(location.hash=='#stats')stOpen();
+
 // ===== "?" help bubbles: long explanations live behind a small ? button =====
 const qhP=document.createElement('div');qhP.id='qhp';qhP.setAttribute('role','tooltip');qhP.hidden=true;document.body.appendChild(qhP);
 let qhB=null,qhPin=false;
@@ -1785,7 +1823,7 @@ ks('Speedrun',['1','2','3'],['1','2','3'],'spd','Normal / Hard / Blind',e=>ksNth
 ks('Custom games',['+'],'+','cus','Add a word',()=>ksClick('#cuAdd'));
 ks('Custom games',['Enter'],'Enter','cus','Create the game',()=>{if(ksOnBtn())return false;return ksClick('#cuMk')});
 function ksCtxs(){
-  if(['#cfm','#cres','#cint','#csh','#dcm','#how','#hhm','#spr','#ksm','#set','#spk'].some(ksVis))return null;
+  if(['#cfm','#cres','#cint','#csh','#dcm','#how','#hhm','#spr','#ksm','#set','#spk','#stm'].some(ksVis))return null;
   if(ksVis('#shr'))return['shr'];if(ksVis('#spn'))return['spn'];if(ksVis('#end'))return['end'];
   const m={'#play':'play','#lbs':'lb','#cus':'cus','#spd':'spd','#prs':'prof'};
   for(const q in m)if(!$(q).hidden)return(q=='#play'&&ksVis('#after'))?['after','play']:[m[q]];
