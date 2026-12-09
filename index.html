@@ -527,6 +527,20 @@ html[data-theme="paper"] .gmn{background-image:linear-gradient(100deg,#9a6a08 0%
 .spt small{display:block;font-size:10px;font-weight:800;letter-spacing:.09em;color:var(--mut)}
 .spt b{display:block;font:700 22px/1.15 Goldman,system-ui,sans-serif;color:var(--text);white-space:nowrap}
 .spt>div:first-child b{color:var(--g)}
+.spt.roll b{font-size:19px}.spt.roll>div:nth-child(1){order:1}.spt.roll #spC4{order:2}.spt.roll>div:nth-child(3){order:3}.spt.roll>div:nth-child(2){order:4}
+@media(max-width:480px){.spt.roll{gap:5px}.spt.roll>div{padding:6px 3px}.spt.roll b{font-size:15px}.spt.roll small{font-size:9px;letter-spacing:.05em}}
+.spr2>span .lb{font:inherit}
+.spr2>span,#sp h1,#spr .sh{display:flex;align-items:center;gap:8px}
+.qh{flex:none;display:inline-grid;place-items:center;width:17px;height:17px;margin:0 0 0 7px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--mut);font:700 10.5px/1 system-ui,sans-serif;text-transform:none;letter-spacing:0;cursor:pointer;vertical-align:middle;transition:color .15s,border-color .15s,background .15s}
+.spr2>span .qh,#sp h1 .qh,#spr .sh .qh{margin-left:0}
+.spr2>span .qh{transform:translateY(-1px)}
+.qh:hover,.qh:focus-visible,.qh[aria-expanded=true]{color:var(--g);border-color:var(--g)}
+@supports (background:color-mix(in srgb,red 10%,blue)){.qh:hover,.qh:focus-visible,.qh[aria-expanded=true]{background:color-mix(in srgb,var(--g) 14%,var(--panel))}}
+.qh:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+#qhp{position:fixed;z-index:90;width:max-content;max-width:min(290px,calc(100vw - 16px));padding:11px 14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;font:500 13.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-transform:none;letter-spacing:0;text-align:left;box-shadow:0 10px 28px rgba(0,0,0,.35);pointer-events:none}
+#qhp p{margin:0}#qhp p+p{margin-top:8px}
+#qhp b{display:inline;font-weight:800;color:var(--g)}
+#qhp[hidden]{display:none}
 .spsl{display:flex;gap:6px;margin-top:6px;overflow-x:auto;min-height:30px;align-items:center;scrollbar-width:none}
 .spsl::-webkit-scrollbar{display:none}
 .spc2{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--c,var(--a));color:#fff;border-radius:7px;padding:4px 9px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -1006,11 +1020,11 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
     <div class="stats"><div class="stat" id="stc"><b id="st">0</b><span>Streak</span></div><div class="stat"><b id="bs">0</b><span>Best</span></div></div>
   </div>
   <div class="mrow" id="mr"><div class="mseg" id="sM"></div></div>
-  <div class="hrow" id="hr"><button class="hbtn" id="hBtn" type="button" title="A letter first, then the meaning. Each hint costs 25% of the XP for a win.">Hint</button><button class="hbtn" id="sBtn" type="button" title="Counts as a loss: no XP and your streak resets.">Skip</button><button class="hbtn" id="qwo" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="qwp">Quick Words<b id="qwn"></b></button><button class="hbtn" id="qBtn" type="button" hidden>Quit challenge</button></div>
+  <div class="hrow" id="hr"><button class="hbtn" id="hBtn" type="button" title="A letter first, then the meaning. Each hint costs 25% of the XP for a win.">Hint</button><button class="hbtn" id="sBtn" type="button" title="Counts as a loss: no XP and your streak resets.">Skip</button><button class="hbtn" id="qwo" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="qwp">Quick Words<b id="qwn"></b></button><button class="hbtn" id="spFin" type="button" hidden>Finish run</button><button class="hbtn" id="qBtn" type="button" hidden>Quit challenge</button></div>
   </div>
   <div class="hb" id="cub" hidden></div>
   <div class="clue" id="clue" hidden></div>
-  <div class="spbar" id="spbar" hidden><div class="spt"><div><small>TOTAL</small><b id="spTot">0:00.0</b></div><div><small>WORD</small><b id="spWrd">0:00.0</b></div><div><small>PROGRESS</small><b id="spN2">1/10</b></div></div><div class="spsl" id="spsl"></div></div>
+  <div class="spbar" id="spbar" hidden><div class="spt"><div><small id="spL1">TOTAL</small><b id="spTot">0:00.0</b></div><div><small>WORD</small><b id="spWrd">0:00.0</b></div><div><small id="spL3">PROGRESS</small><b id="spN2">1/10</b></div><div id="spC4" hidden><small id="spL4">LAST</small><b id="spLst">&mdash;</b></div></div><div class="spsl" id="spsl"></div></div>
   <aside id="spsp" hidden><h3>Splits</h3><div class="spl"></div><div class="spf"></div></aside>
   <div class="hb" id="hb" hidden></div>
   <div id="boards"></div>
@@ -1051,14 +1065,14 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
 </section>
 <section id="spd" hidden>
   <div id="sp"><div class="lbw">
-    <h1>Speedrun</h1>
-    <p class="note">Race the clock on random words. This one is just for you: no XP, only records and badges.</p>
+    <h1>Speedrun <button class="qh" type="button" data-h="One clock runs for the whole run.&#10;Splits:: press Enter on your last guess and the next word starts at once.&#10;Failed or skipped:: counts as unsolved, but its time still counts.&#10;Opening words:: played for you, not timed.&#10;Hints and animations are off during a run." aria-label="What is this?" aria-expanded="false">?</button></h1>
+    <p class="note">Race the clock on random words. Just for you: no XP, only records and badges.</p>
     <div class="spc">
-      <div class="spr2"><span>Words</span><div class="spw"><div class="stp"><button data-sp="w-" type="button" aria-label="Fewer words">&minus;</button><b id="spW">10</b><button data-sp="w+" type="button" aria-label="More words">+</button></div><div class="chips" id="spN"></div></div></div>
-      <div class="spr2"><span>Mode</span><div class="chips" id="spM"></div></div>
-      <div class="spr2"><span>Word length</span><div class="chips" id="spL"></div></div>
-      <div class="spr2 spaw"><span>Opening words</span>
-        <p class="spawnote">Played for you at the start of every word, from top to bottom, so your clock only starts after them. Up to 4 per word length. Drag the handle or use the arrows to change the order. In Hard mode, a word that breaks the rules is skipped.</p>
+      <div class="spr2"><span>Run type <button class="qh" type="button" data-h="Fixed:: a set number of words on one clock. Solve them all to set a record.&#10;Rolling:: no end. Your best time for that many solved words in a row is tracked, timed from your first key.&#10;A failed or skipped word starts a new stretch, so you never have to restart.&#10;Press Finish run when you are done. Tab skips the current word." aria-label="What is this?" aria-expanded="false">?</button></span><div class="chips" id="spT"></div></div>
+      <div class="spr2"><span><b class="lb" id="spWl">Words</b><button class="qh" id="spWh" type="button" data-h="How many words are in one run." aria-label="What is this?" aria-expanded="false">?</button></span><div class="spw"><div class="stp"><button data-sp="w-" type="button" aria-label="Fewer words">&minus;</button><b id="spW">10</b><button data-sp="w+" type="button" aria-label="More words">+</button></div><div class="chips" id="spN"></div></div></div>
+      <div class="spr2"><span>Mode <button class="qh" type="button" data-h="Normal:: no extra rules.&#10;Hard:: you must reuse revealed hints.&#10;Blind:: past letters are hidden, only the colors stay." aria-label="What is this?" aria-expanded="false">?</button></span><div class="chips" id="spM"></div></div>
+      <div class="spr2"><span>Word length <button class="qh" type="button" data-h="Mixed:: picks 4, 5 or 6 letters at random for every word." aria-label="What is this?" aria-expanded="false">?</button></span><div class="chips" id="spL"></div></div>
+      <div class="spr2 spaw"><span>Opening words <button class="qh" type="button" data-h="Played for you at the start of every word, top to bottom.&#10;Your clock starts after them, so they cost no time.&#10;Up to 4 per word length.&#10;Reorder:: drag the handle or use the arrows.&#10;Hard mode:: a word that breaks the rules is skipped." aria-label="What is this?" aria-expanded="false">?</button></span>
         <form id="spAwF" class="qwf" autocomplete="off"><input id="spAwI" type="text" maxlength="6" placeholder="Add an opening word" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Add an opening word"><button class="qwadd" type="submit" aria-label="Add opening word">+</button></form>
         <div id="spAwM" class="qwm" role="status" aria-live="polite"></div>
         <div id="spAwL" class="spawl"></div>
@@ -1067,7 +1081,6 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
     </div>
     <div class="sppb" id="spPb"></div>
     <button class="btn" id="spGo" type="button">Start speedrun</button>
-    <p class="sprules">One clock runs from the first word to the last and never stops. Press Enter on your last guess and that word’s split is saved while the next word starts at once. Words you fail or skip count as unsolved, but their time still counts. Hints and animations are switched off for the run. Opening words, if you add any, are played for you and are not timed.</p>
     <h3 class="sh" id="spRh" hidden>Recent runs</h3><div id="spRecent"></div>
     <div id="spLogW" hidden><h3 class="sh">Word log</h3><div id="spLog"></div><div id="spLogF"></div></div>
   </div></div>
@@ -1158,7 +1171,7 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
 <div id="csh" hidden><div class="card csc"><h2>Share with friends</h2><p>Anyone with this link can play your challenge.</p><input id="cshL" readonly aria-label="Challenge link"><div class="btns"><button class="btn alt" id="cshS" type="button" hidden>Share</button><button class="btn" id="cshC" type="button">Copy</button></div><button class="lnk" id="cshX" type="button">Close</button></div></div>
 <div id="cres" hidden><div class="card crc"><h2 id="crT"></h2><p id="crS"></p><p id="crX" hidden></p><div id="crL"></div><div id="crH" class="hh"></div><div class="btns" style="margin-top:18px"><button class="btn alt" id="crC" type="button">Copy result</button><button class="btn" id="crD" type="button">Done</button></div></div></div>
 <div id="spk" hidden><div id="spkN">3</div></div>
-<div id="spr" hidden><div class="card src"><h2 id="srT">Speedrun</h2><p id="srS"></p><div id="srTot"></div><div class="srpb" id="srPb"></div><div class="srg" id="srG"></div><h3 class="sh">Word by word</h3><div id="srL"></div><p class="srn">Each bar is that word’s split. Green is quicker than your average and red is slower. The grey time on the right is your running total.</p><div id="srA"></div><div class="btns" style="margin-top:18px"><button class="btn alt" id="srC" type="button">Share</button><button class="btn alt" id="srAgain" type="button">Run again</button><button class="btn" id="srDone" type="button">Done</button></div></div></div>
+<div id="spr" hidden><div class="card src"><h2 id="srT">Speedrun</h2><p id="srS"></p><div id="srTot"></div><div class="srpb" id="srPb"></div><div class="srg" id="srG"></div><h3 class="sh"><span id="srWT">Word by word</span> <button class="qh" id="srH" type="button" data-h="Each bar is that word’s split.&#10;Green:: quicker than your average.&#10;Red:: slower.&#10;Grey time:: your running total." aria-label="What is this?" aria-expanded="false">?</button></h3><div id="srL"></div><div id="srA"></div><div class="btns" style="margin-top:18px"><button class="btn alt" id="srC" type="button">Share</button><button class="btn alt" id="srAgain" type="button">Run again</button><button class="btn" id="srDone" type="button">Done</button></div></div></div>
 <div id="hhm" hidden><div class="card crc hhc"><button class="x" id="hhX" type="button" aria-label="Close">&times;</button><h2 id="hhT">Results</h2><div id="hhB" class="hh"></div></div></div>
 <canvas id="cf"></canvas>
 
@@ -1221,8 +1234,8 @@ const achN=()=>ACH.filter(a=>a.id!='master'&&P.ach[a.id]).length;
 const SRL=[['4','4 letters'],['5','5 letters'],['6','6 letters'],['x','Mixed']];
 const SRN=[5,10,15,20];
 P.sr=Object.assign({cfg:{},runs:[],pb:{},c:{},hist:[]},P.sr);
-P.sr.cfg=Object.assign({n:10,m:'n',L:'5'},P.sr.cfg);delete P.sr.cfg.t;P.sr.c=Object.assign({runs:0,words:0,perfect:0},P.sr.c);
-if(!P.sr.pb||typeof P.sr.pb!='object')P.sr.pb={};if(!Array.isArray(P.sr.runs))P.sr.runs=[];if(!Array.isArray(P.sr.hist))P.sr.hist=[];
+P.sr.cfg=Object.assign({n:10,m:'n',L:'5',roll:0},P.sr.cfg);delete P.sr.cfg.t;P.sr.c=Object.assign({runs:0,words:0,perfect:0},P.sr.c);
+if(!P.sr.pb||typeof P.sr.pb!='object')P.sr.pb={};if(!P.sr.rb||typeof P.sr.rb!='object')P.sr.rb={};if(!Array.isArray(P.sr.runs))P.sr.runs=[];if(!Array.isArray(P.sr.hist))P.sr.hist=[];
 if(P.sr.fw!=null){P.fast=P.sr.fw?1:0;P.sr.fw=null}   // a speedrun was interrupted: give the player their own animation setting back
 let spCtx=null,spAuto=false;
 const spOk=f=>!!spCtx&&f(spCtx);
@@ -1655,6 +1668,22 @@ matchMedia('(max-width:1099px)').addEventListener('change',()=>qwClose(true));
 const qwPlay=()=>{const on=!$('#play').hidden;document.documentElement.classList.toggle('qwplay',on);if(!on)qwClose(true)};
 new MutationObserver(qwPlay).observe($('#play'),{attributes:true,attributeFilter:['hidden']});qwPlay();
 
+// ===== "?" help bubbles: long explanations live behind a small ? button =====
+const qhP=document.createElement('div');qhP.id='qhp';qhP.setAttribute('role','tooltip');qhP.hidden=true;document.body.appendChild(qhP);
+let qhB=null,qhPin=false;
+function qhShow(b){
+  if(!b||!b.dataset.h)return;qhB=b;qhP.textContent='';b.dataset.h.split('\n').forEach(l=>{const p=document.createElement('p'),i=l.indexOf('::');if(i>0){const t=document.createElement('b');t.textContent=l.slice(0,i)+':';p.append(t,' '+l.slice(i+2).trim())}else p.textContent=l;qhP.appendChild(p)});qhP.hidden=false;qhP.style.left='0px';qhP.style.top='0px';
+  const r=b.getBoundingClientRect(),w=qhP.offsetWidth,h=qhP.offsetHeight;
+  let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+  qhP.style.left=x+'px';qhP.style.top=y+'px';b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','qhp')}
+function qhHide(){if(qhB){qhB.setAttribute('aria-expanded','false');qhB.removeAttribute('aria-describedby')}qhB=null;qhPin=false;qhP.hidden=true}
+const qhOf=e=>e.target&&e.target.closest?e.target.closest('.qh'):null;
+document.addEventListener('click',e=>{const b=qhOf(e);if(b){e.preventDefault();e.stopPropagation();if(qhB===b&&qhPin)qhHide();else{qhShow(b);qhPin=true}return}if(qhB)qhHide()},true);
+document.addEventListener('mouseover',e=>{const b=qhOf(e);if(b&&!qhPin&&matchMedia('(hover:hover)').matches)qhShow(b)});
+document.addEventListener('mouseout',e=>{const b=qhOf(e);if(b&&!qhPin&&qhB===b)qhHide()});
+addEventListener('scroll',()=>{if(qhB)qhHide()},true);addEventListener('resize',()=>{if(qhB)qhHide()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&qhB){e.preventDefault();e.stopImmediatePropagation();qhHide()}},true);
+
 // ===== Keyboard shortcuts =====
 // Every shortcut is a NON-letter key (digits, punctuation, arrows, Home/End/Page keys) so it never clashes with typing a guess.
 // Each one presses the real on-screen button where there is one, so it behaves exactly like a click.
@@ -1750,6 +1779,7 @@ ks('Profile',['Enter'],'Enter','prof','Collect all achievement XP',()=>{if(ksOnB
 ks('Speedrun',['Enter'],'Enter','spd','Start the speedrun',()=>{if(ksOnBtn())return false;return ksClick('#spGo')});
 ks('Speedrun',['-','='],['-','='],'spd','Fewer / more words',e=>ksClick(e.key=='-'?'[data-sp="w-"]':'[data-sp="w+"]'));
 ks('Speedrun',['[',']'],['[',']'],'spd','Word length',e=>ksStep('#spL',e.key=='['?-1:1));
+ks('Speedrun',['Tab'],'Tab','play','Skip the current word (during a run)',e=>{if(e.shiftKey||!S||S.over||!S.cu||!S.cu.sp)return false;return ksClick('#sBtn')});
 ks('Speedrun',['1','2','3'],['1','2','3'],'spd','Normal / Hard / Blind',e=>ksNth('#spM',+e.key));
 // ---- Custom games
 ks('Custom games',['+'],'+','cus','Add a word',()=>ksClick('#cuAdd'));
@@ -1801,6 +1831,7 @@ $('#swKs').addEventListener('click',()=>{P.ksOff=P.ksOff?0:1;save();ksApply();to
 
 function type(ch){
   if(busy||spAuto||S.over||S.pos>=S.L)return;
+  if(S.cu&&S.cu.sp&&S.cu.roll&&!S.cu.fk)S.cu.fk=Date.now();   // rolling runs time a word from its first key
   const c=S.pos,r=S.gs.length;if(S.cur[c]){P.cnt.edit++;save();ev2(null)}S.cur[c]=ch;SFX.key();navigator.vibrate&&navigator.vibrate(6);
   let n=c+1;while(n<S.L&&S.cur[n])n++;S.pos=n;showCur();
   act().forEach(b=>{const t=tile(b,r,c);t.classList.remove('f');void t.offsetWidth;t.classList.add('f')})}
@@ -2247,6 +2278,8 @@ function hintUi(){
   cl.hidden=!clt;
   const sb=$('#spbar'),sbw=!sb.hidden,spOn=cu&&!!S.cu.sp&&!S.over;sb.hidden=!spOn;$('#spsp').hidden=!spOn;
   $('#qBtn').textContent=cu&&S.cu.sp?'Quit run':'Quit challenge';
+  $('#spFin').hidden=!(cu&&S.cu.sp&&S.cu.roll&&!S.over);
+  $('#sBtn').textContent=cu&&S.cu.sp&&!P.ksOff&&!matchMedia('(pointer:coarse)').matches?'Skip (Tab)':'Skip';
   const h=S.hn||0,on=!S.over;
   $('#hr').hidden=!on;
   const hb=$('#hBtn');hb.disabled=h>=2;
@@ -2448,7 +2481,7 @@ $('#ciX').onclick=closeInt;$('#cint').addEventListener('click',e=>{if(e.target.i
 $('#ciP').onclick=()=>{if(CHI){const ch=CHI;closeInt();startCustom(ch)}};
 function startCustom(ch){startWord({code:ch.code,by:ch.by,words:ch.words,rules:{g:ch.g,t:ch.t,d:ch.d,m:ch.m},rounds:ch.rounds||[],i:0,res:[],fin:false,paid:0,note:''})}
 function startWord(c){
-  const w=c.words[c.i],rd=cuRd(c);c.t0=c.sp&&c.nextT0?c.nextT0:Date.now();c.nextT0=0;c.tg=0;if(c.sp&&!c.rs)c.rs=c.t0;c.dl=rd.t?c.t0+rd.t*1000:0;
+  const w=c.words[c.i],rd=cuRd(c);c.t0=c.sp&&c.nextT0?c.nextT0:Date.now();c.nextT0=0;c.tg=0;c.fk=0;if(c.sp&&!c.rs)c.rs=c.t0;c.dl=rd.t?c.t0+rd.t*1000:0;
   S={L:w.length,N:1,G:c.sp?w.length+1:c.rules.g,mode:rd.m,ans:[w],gs:[],cur:Array(w.length).fill(''),pos:0,over:false,hn:0,hf:false,hp:-1,hl:'',hd:null,cu:c};
   $('#end').hidden=true;$('#after').hidden=true;$('#kb').hidden=false;
   persist();view('play');render();
@@ -2630,17 +2663,21 @@ async function spAutoPlay(c,sid){
       if(!S.over&&S.gs.length==n0){S.cur=Array(S.L).fill('');S.pos=0;showCur()}   // not accepted (e.g. Hard mode): skip it
     }
   }finally{
-    if(S===sid){busy=false;spAuto=false;if(!S.over){c.t0=Date.now();c.tg=0;showCur();focusNk()}}
+    if(S===sid){busy=false;spAuto=false;if(!S.over){c.t0=Date.now();c.tg=0;c.fk=0;showCur();focusNk()}}
     else if(!S||!S.cu||!S.cu.sp)spAuto=false}}
 function renderSpeedrun(){
   const g=P.sr.cfg,pb=P.sr.pb[spKey(g)],on=(a,b)=>a==b?'on':'';
   $('#spW').textContent=g.n;spAwRender();
+  $('#spT').innerHTML=[[0,'Fixed'],[1,'Rolling']].map(([v,l])=>`<button type="button" data-sr="${v}" class="${on(g.roll?1:0,v)}">${l}</button>`).join('');
+  $('#spWl').textContent=g.roll?'Best of':'Words';
+  $('#spWh').dataset.h=g.roll?'The streak your best time is tracked for.\nExample:: 10 = your fastest time for 10 solved words in a row.':'How many words are in one run.';
   $('#spN').innerHTML=SRN.map(n=>`<button type="button" data-sn="${n}" class="${on(g.n,n)}">${n}</button>`).join('');
   $('#spM').innerHTML=MODES.map(m=>`<button type="button" data-sm="${m}" class="${on(g.m,m)}">${MN[m]}</button>`).join('');
   $('#spL').innerHTML=SRL.map(([v,l])=>`<button type="button" data-sl="${v}" class="${on(g.L,v)}">${l}</button>`).join('');
-  $('#spPb').textContent=pb!=null?'Your best for these settings: '+fmtSp(pb):'No record for these settings yet. Solve every word to set one.';
+  if(g.roll){const rb=P.sr.rb[spKey(g)];$('#spPb').textContent=rb!=null?'Your best '+g.n+' in a row for these settings: '+fmtSp(rb):'No record for these settings yet. Solve '+g.n+' words in a row to set one.'}
+  else $('#spPb').textContent=pb!=null?'Your best for these settings: '+fmtSp(pb):'No record for these settings yet. Solve every word to set one.';
   const rs=P.sr.runs;$('#spRh').hidden=!rs.length;
-  $('#spRecent').innerHTML=rs.slice(0,6).map(r=>`<div class="cmi"><b>${fmtSp(r.tot)}</b><span>${r.s}/${r.n} \u00b7 ${r.L=='x'?'Mixed':r.L+' letters'} \u00b7 ${MN[r.m]||'Normal'}${Array.isArray(r.aw)&&r.aw.length?' \u00b7 Opener '+esc(r.aw.join(' \u2192 ').toUpperCase()):''}</span><span class="spd">${new Date(r.t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>`).join('');
+  $('#spRecent').innerHTML=rs.slice(0,6).map(r=>`<div class="cmi"><b>${r.r?(r.tot?fmtSp(r.tot):'\u2014'):fmtSp(r.tot)}</b><span>${r.r?'Rolling \u00b7 best '+r.n+' in a row \u00b7 '+r.s+'/'+(r.w||r.s)+' solved':r.s+'/'+r.n} \u00b7 ${r.L=='x'?'Mixed':r.L+' letters'} \u00b7 ${MN[r.m]||'Normal'}${Array.isArray(r.aw)&&r.aw.length?' \u00b7 Opener '+esc(r.aw.join(' \u2192 ').toUpperCase()):''}</span><span class="spd">${new Date(r.t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>`).join('');
   const h=P.sr.hist;$('#spLogW').hidden=!h.length;
   if(h.length){const ts=h.map(x=>x[1]),avg=ts.reduce((a,b)=>a+b,0)/ts.length,mx=Math.max(...ts);
     $('#spLog').innerHTML=h.map(x=>spRow(x[0].toUpperCase(),x[1],true,avg,mx)).join('');
@@ -2652,6 +2689,7 @@ $('#sp').addEventListener('click',e=>{
   else if(q('[data-sn]'))g.n=+q('[data-sn]').dataset.sn;
   else if(q('[data-sm]'))g.m=q('[data-sm]').dataset.sm;
   else if(q('[data-sl]'))g.L=q('[data-sl]').dataset.sl;
+  else if(q('[data-sr]'))g.roll=+q('[data-sr]').dataset.sr;
   else ch=false;
   if(ch){save();renderSpeedrun()}});
 $('#spGo').onclick=()=>spStart(Object.assign({},P.sr.cfg));
@@ -2666,7 +2704,7 @@ async function spStart(cfg){
   if(spBusy)return;
   if(S&&S.cu&&!S.cu.fin){toast('Finish or quit your '+(S.cu.sp?'speedrun':'challenge')+' first');view('play');return}
   spBusy=true;
-  const c={sp:1,code:'',by:'',words:spWords(cfg),rules:{g:6,t:0,d:1,m:cfg.m},rounds:[],i:0,res:[],fin:false,paid:1,note:'',cfg:Object.assign({},cfg,{aw:spAw(cfg)}),tg:0,nextT0:0,rs:0};
+  const c={sp:1,code:'',by:'',words:spWords(cfg.roll?Object.assign({},cfg,{n:30}):cfg),roll:cfg.roll?1:0,rules:{g:6,t:0,d:1,m:cfg.m},rounds:[],i:0,res:[],fin:false,paid:1,note:'',cfg:Object.assign({},cfg,{aw:spAw(cfg)}),tg:0,nextT0:0,rs:0};
   $('#spr').hidden=true;spFastOn();
   await spCountdown();spBusy=false;startWord(c);
   if(c.cfg.aw.length)toast('Opener: '+c.cfg.aw.map(w=>w.toUpperCase()).join(' \u2192 '),1800)}
@@ -2674,17 +2712,43 @@ async function spStart(cfg){
 function spFinish(c,w0,won,why){
   const auto=spAuto&&won&&!why;   // an opening word solved it: that word costs no time
   const end=auto?c.t0:((c.tg>c.t0&&!why)?c.tg:Date.now());
-  S.over=true;c.res.push({w:w0,won,n:S.gs.length,t:end-c.t0,gs:S.gs.slice(),why:why||'',ao:auto?1:0});
+  S.over=true;
+  const rk=c.roll?((auto||!c.fk||c.fk>end)?end:c.fk):0;   // rolling: first key of this word (or its end if no key was pressed)
+  c.res.push(Object.assign({w:w0,won,n:S.gs.length,t:end-(c.roll?rk:c.t0),gs:S.gs.slice(),why:why||'',ao:auto?1:0},c.roll?{k:rk,e:end}:{}));
   c.nextT0=auto?Date.now():end;
   if(!won)toast('It was '+w0.toUpperCase());
+  if(c.roll&&c.i+5>=c.words.length)c.words.push(...spMore(c));   // rolling runs never run out of words
   if(c.i+1>=c.words.length){c.end=end;persist();hintUi();SFX.win();return spResults(c)}
   c.i++;startWord(c)}
+// ===== Speedrun: rolling runs =====
+// A rolling run never ends by itself. Keep solving: the best time for N solved words IN A ROW is tracked, measured from the
+// FIRST KEY of the first word in that stretch to the Enter that solves the last one. A failed or skipped word starts a new stretch.
+const spMore=c=>spWords(Object.assign({},c.cfg,{n:30})).filter(w=>!c.words.slice(-80).includes(w));
+function spBest(rs,N){let b=null,run=0;for(let j=0;j<rs.length;j++){run=rs[j].won?run+1:0;if(run>=N){const t=rs[j].e-rs[j-N+1].k;if(b==null||t<b.t)b={t,i:j-N+1}}}return b}
+function spStreak(rs){let n=0;for(let j=rs.length-1;j>=0&&rs[j].won;j--)n++;return n}
+function spLongest(rs){let b=0,r=0;rs.forEach(x=>{r=x.won?r+1:0;if(r>b)b=r});return b}
+function spView(c,st){const N=c.cfg.n;return st.bw?c.res.slice(st.bw.i,st.bw.i+N):c.res.slice(-N)}
+// what the share image / text shows for a rolling run: just the best stretch
+function spShareC(c){
+  if(!c.roll)return c;const st=c.st,rv=spView(c,st),sv=rv.filter(r=>r.won),ts=sv.filter(r=>!r.ao).map(r=>r.t),tt=rv.reduce((a,r)=>a+r.t,0);
+  return Object.assign({},c,{res:rv,st:Object.assign({},st,{n:rv.length,solved:sv.length,tot:st.bw?st.bw.t:tt,avg:rv.length?tt/rv.length:0,best:ts.length?Math.min(...ts):0,worst:ts.length?Math.max(...ts):0,perfect:!!st.bw,newPb:st.rollPb,first:st.rollFirst})})}
+$('#spFin').onclick=e=>{
+  e.currentTarget.blur();const c=S&&S.cu;if(!c||!c.sp||!c.roll||c.fin||S.over||busy)return;
+  if(!c.res.length){toast('Finish a word first, or use Quit run',1800);return}
+  S.over=true;c.end=Date.now();persist();hintUi();SFX.win();spResults(c)};
 function spLive(){
   const c=S&&S.cu;if(!c||!c.sp)return;
-  const rs=c.res,ref=spRef(rs),mx=Math.max(1,...rs.map(r=>r.t)),rev=rs.slice().reverse(),sv=rs.filter(r=>r.won);
+  document.querySelector('.spt').classList.toggle('roll',!!c.roll);$('#spC4').hidden=!c.roll;
+  if(c.roll){
+    const N=c.cfg.n,sk=spStreak(c.res),bw=spBest(c.res,N),pr=P.sr.rb[spKey(c.cfg)],bt=[bw&&bw.t,pr].filter(v=>v!=null);
+    $('#spL1').textContent='BEST '+N;$('#spTot').textContent=bt.length?fmtSp(Math.min(...bt)):'\u2014';
+    $('#spL4').textContent='LAST '+N;$('#spLst').textContent=sk>=N?fmtSp(c.res[c.res.length-1].e-c.res[c.res.length-N].k):'\u2014';
+    $('#spL3').textContent='STREAK';$('#spN2').textContent=sk<N?sk+'/'+N:String(sk)}
+  else{$('#spL1').textContent='TOTAL';$('#spL3').textContent='PROGRESS'}
+  const rs=c.res,ref=spRef(rs),mx=Math.max(1,...rs.map(r=>r.t)),rev=(c.roll?rs.slice(-30):rs).slice().reverse(),sv=rs.filter(r=>r.won);
   $('#spsp .spl').innerHTML=rev.map(r=>spRow(r.w.toUpperCase(),r.t,r.won,ref,mx)).join('')||'<p class="spe">Your splits show up here as you finish each word.</p>';
   $('#spsp .spf').textContent=sv.length?'average '+spSec(ref)+' \u00b7 best '+spSec(Math.min(...sv.map(r=>r.t))):'';
-  $('#spsl').innerHTML=rev.map(r=>`<span class="spc2" style="--c:${r.won?`hsl(${Math.round(spHue(r.t,ref))},62%,38%)`:'#8a3140'}"><b>${esc(r.w.toUpperCase())}</b>${r.won?'':'\u2715 '}${spSec(r.t)}</span>`).join('')||'<span class="spe">Splits appear here</span>'}
+  $('#spsl').innerHTML=rev.slice(0,c.roll?12:rev.length).map(r=>`<span class="spc2" style="--c:${r.won?`hsl(${Math.round(spHue(r.t,ref))},62%,38%)`:'#8a3140'}"><b>${esc(r.w.toUpperCase())}</b>${r.won?'':'\u2715 '}${spSec(r.t)}</span>`).join('')||'<span class="spe">Splits appear here</span>'}
 function spStats(c){
   const rs=c.res,sv=rs.filter(r=>r.won),tot=rs.reduce((a,r)=>a+r.t,0),ts=sv.filter(r=>!r.ao).map(r=>r.t);
   return{n:rs.length,solved:sv.length,tot,avg:rs.length?tot/rs.length:0,best:ts.length?Math.min(...ts):0,worst:ts.length?Math.max(...ts):0,
@@ -2692,26 +2756,38 @@ function spStats(c){
 function spResults(c,re){
   c.fin=true;
   if(!c.done){
-    c.done=1;const st=spStats(c),key=spKey(c.cfg),prev=P.sr.pb[key];
+    c.done=1;const st=spStats(c),key=spKey(c.cfg),prev=c.roll?P.sr.rb[key]:P.sr.pb[key];
+    if(c.roll){   // rolling: records go to their own list and never count as a normal run record or a single-word badge
+      const bw=spBest(c.res,c.cfg.n);
+      Object.assign(st,{roll:1,N:c.cfg.n,bw,fw:st.best,sw:st.worst,best:0,worst:0,perfect:false,ls:spLongest(c.res),prev:prev==null?null:prev,rollPb:!!bw&&prev!=null&&bw.t<prev,rollFirst:!!bw&&prev==null});
+      if(bw&&(prev==null||bw.t<prev))P.sr.rb[key]=Math.round(bw.t)}
+    else{
     st.prev=prev==null?null:prev;st.newPb=st.perfect&&prev!=null&&st.tot<prev;st.first=st.perfect&&prev==null;
-    if(st.perfect&&(prev==null||st.tot<prev))P.sr.pb[key]=st.tot;
+    if(st.perfect&&(prev==null||st.tot<prev))P.sr.pb[key]=st.tot}
     const k=P.sr.c;k.runs++;k.words+=st.solved;if(st.perfect)k.perfect++;
-    P.sr.runs.unshift(Object.assign({t:Date.now(),n:st.n,L:c.cfg.L,m:c.cfg.m,s:st.solved,tot:st.tot},spAw(c.cfg).length?{aw:spAw(c.cfg)}:{}));P.sr.runs=P.sr.runs.slice(0,12);
-    P.sr.hist=c.res.filter(r=>r.won&&!r.ao).map(r=>[r.w,r.t]).reverse().concat(P.sr.hist).slice(0,100);
+    P.sr.runs.unshift(Object.assign(c.roll?{t:Date.now(),r:1,n:c.cfg.n,w:st.n,L:c.cfg.L,m:c.cfg.m,s:st.solved,tot:st.bw?Math.round(st.bw.t):0}:{t:Date.now(),n:st.n,L:c.cfg.L,m:c.cfg.m,s:st.solved,tot:st.tot},spAw(c.cfg).length?{aw:spAw(c.cfg)}:{}));P.sr.runs=P.sr.runs.slice(0,12);
+    if(!c.roll)P.sr.hist=c.res.filter(r=>r.won&&!r.ao).map(r=>[r.w,r.t]).reverse().concat(P.sr.hist).slice(0,100);
     spCtx=st;let got=[];try{got=evalAch(null)}finally{spCtx=null}
     c.st=st;c.got=got.map(a=>a.id);save();stats();pushScore();persist()}
-  const st=c.st,g=c.cfg,rs=c.res,mx=Math.max(1,...rs.map(r=>r.t)),ref=spRef(rs);
-  $('#srT').textContent=st.perfect?'Speedrun complete':'Speedrun finished';
-  $('#srS').textContent=st.n+(st.n==1?' word':' words')+' \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m]+spAwTxt(g);
-  $('#srTot').textContent=fmtSp(st.tot);
+  const st=c.st,g=c.cfg,rs=c.roll?spView(c,st):c.res,mx=Math.max(1,...rs.map(r=>r.t)),ref=spRef(rs);
+  $('#srT').textContent=c.roll?'Rolling run finished':(st.perfect?'Speedrun complete':'Speedrun finished');
+  $('#srS').textContent=c.roll?(st.n+(st.n==1?' word':' words')+' played \u00b7 best '+g.n+' in a row \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m]+spAwTxt(g)):st.n+(st.n==1?' word':' words')+' \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m]+spAwTxt(g);
+  $('#srTot').textContent=c.roll?(st.bw?fmtSp(st.bw.t):'\u2014'):fmtSp(st.tot);
   const pb=$('#srPb');pb.className='srpb';
-  if(st.newPb){pb.textContent='New personal best! '+fmtSp(st.prev-st.tot)+' faster than before';pb.classList.add('up')}
+  if(c.roll){
+    if(st.rollPb){pb.textContent='New personal best! '+fmtSp(st.prev-st.bw.t)+' faster than before';pb.classList.add('up')}
+    else if(st.rollFirst){pb.textContent='First record for these settings';pb.classList.add('up')}
+    else if(st.bw)pb.textContent='Your best is '+fmtSp(st.prev)+' ('+fmtSp(st.bw.t-st.prev)+' slower)';
+    else pb.textContent='Solve '+g.n+' words in a row to set a record'}
+  else if(st.newPb){pb.textContent='New personal best! '+fmtSp(st.prev-st.tot)+' faster than before';pb.classList.add('up')}
   else if(st.first){pb.textContent='First record for these settings';pb.classList.add('up')}
   else if(st.perfect&&st.prev!=null)pb.textContent='Your best is '+fmtSp(st.prev)+' ('+fmtSp(st.tot-st.prev)+' slower)';
   else pb.textContent='Solve every word to set a record for these settings';
   const T=(k,v)=>`<div><b>${v}</b><span>${k}</span></div>`;
-  $('#srG').innerHTML=T('Solved',st.solved+' / '+st.n)+T('Average',fmtSp(st.avg))+T('Fastest',st.solved?fmtSp(st.best):'-')+T('Slowest',st.solved?fmtSp(st.worst):'-')+T('Guesses',st.gu)+T('Avg guesses',st.solved?st.avgG.toFixed(1):'-');
-  let cum=0;$('#srL').innerHTML=rs.map((r,i)=>{cum+=r.t;return spRow(r.w.toUpperCase(),r.t,r.won,ref,mx,i+1,cum)}).join('');
+  $('#srG').innerHTML=c.roll?(T('Solved',st.solved+' / '+st.n)+T('Best '+st.N,st.bw?fmtSp(st.bw.t):'-')+T('Longest streak',st.ls)+T('Fastest word',st.solved?fmtSp(st.fw):'-')+T('Average',fmtSp(st.avg))+T('Avg guesses',st.solved?st.avgG.toFixed(1):'-')):T('Solved',st.solved+' / '+st.n)+T('Average',fmtSp(st.avg))+T('Fastest',st.solved?fmtSp(st.best):'-')+T('Slowest',st.solved?fmtSp(st.worst):'-')+T('Guesses',st.gu)+T('Avg guesses',st.solved?st.avgG.toFixed(1):'-');
+  let cum=0;$('#srL').innerHTML=rs.map((r,i)=>{cum=c.roll&&r.e!=null?r.e-rs[0].k:cum+r.t;return spRow(r.w.toUpperCase(),r.t,r.won,ref,mx,i+1,cum)}).join('');
+  $('#srWT').textContent=c.roll?(st.bw?'Best '+g.n+' in a row':'Last '+rs.length+(rs.length==1?' word':' words')):'Word by word';
+  $('#srH').dataset.h=c.roll?'Each bar is that word\u2019s time, from your first key.\nGrey time:: time since the first key of this stretch.':'Each bar is that word\u2019s split.\nGreen:: quicker than your average.\nRed:: slower.\nGrey time:: your running total.';
   const got=(c.got||[]).map(id=>ACH.find(a=>a.id==id)).filter(Boolean);
   $('#srA').innerHTML=got.length?'<h3 class="sh">Unlocked</h3>'+achRows(got):'';
   $('#end').hidden=true;$('#spr').hidden=false;$('#spr .card').scrollTop=0;
@@ -2719,20 +2795,23 @@ function spResults(c,re){
   if(got.length&&!re)setTimeout(()=>{SFX.ach()},400)}
 function spText(c){
   const st=c.st,g=c.cfg;let cum=0;
-  return 'wordbox speedrun\n'+st.n+' words \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m]+(spAw(g).length?'\nOpener: '+spAw(g).map(w=>w.toUpperCase()).join(' \u2192 '):'')+'\n'+st.solved+'/'+st.n+' solved \u00b7 total '+fmtSp(st.tot)+' \u00b7 avg '+fmtSp(st.avg)+(st.newPb?' \u00b7 new personal best':'')+'\n\n'
-   +c.res.map((r,i)=>{cum+=r.t;return (i+1)+'. '+(r.won?spSec(r.t):'\u2715 '+spSec(r.t))+'  ('+fmtSp(cum)+')'}).join('\n')+'\n\n'+location.origin+location.pathname}
-$('#srC').onclick=()=>{if(!S||!S.cu||!S.cu.st)return;const c=S.cu;openShare({draw:()=>drawSpeedCard(c),text:()=>spText(c),file:'wordbox-speedrun.png',alt:'Your wordbox speedrun card'})};
+  return 'wordbox speedrun'+(st.roll?' (rolling, best '+st.N+' in a row)':'')+'\n'+st.n+' words \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m]+(spAw(g).length?'\nOpener: '+spAw(g).map(w=>w.toUpperCase()).join(' \u2192 '):'')+'\n'+st.solved+'/'+st.n+' solved \u00b7 total '+fmtSp(st.tot)+' \u00b7 avg '+fmtSp(st.avg)+(st.newPb?' \u00b7 new personal best':'')+'\n\n'
+   +c.res.map((r,i)=>{cum=st.roll&&r.e!=null?r.e-c.res[0].k:cum+r.t;return (i+1)+'. '+(r.won?spSec(r.t):'\u2715 '+spSec(r.t))+'  ('+fmtSp(cum)+')'}).join('\n')+'\n\n'+location.origin+location.pathname}
+$('#srC').onclick=()=>{if(!S||!S.cu||!S.cu.st)return;const c=spShareC(S.cu);openShare({draw:()=>drawSpeedCard(c),text:()=>spText(c),file:'wordbox-speedrun.png',alt:'Your wordbox speedrun card'})};
 $('#srAgain').onclick=()=>{if(S&&S.cu&&S.cu.sp)spStart(Object.assign({},S.cu.cfg))};
 $('#srDone').onclick=()=>{$('#spr').hidden=true;cuLeave()};
 // live clock: TOTAL never stops; WORD restarts at every split
 setInterval(()=>{
   if(!S||!S.cu||!S.cu.sp||S.over||S.cu.fin)return;
-  const c=S.cu,now=Date.now(),cur=spAuto?0:Math.max(0,now-c.t0),done=c.res.reduce((a,r)=>a+r.t,0);
+  const c=S.cu,now=Date.now();
+  if(c.roll){$('#spWrd').textContent=fmtSl(spAuto||!c.fk?0:Math.max(0,now-c.fk));return}
+  const cur=spAuto?0:Math.max(0,now-c.t0),done=c.res.reduce((a,r)=>a+r.t,0);
   $('#spTot').textContent=fmtSl(done+cur);$('#spWrd').textContent=fmtSl(cur);$('#spN2').textContent=(c.i+1)+'/'+c.words.length},100);
 
 function mergeSr(r){
   if(!r||typeof r!='object')return;const fin=Number.isFinite;
   if(r.pb&&typeof r.pb=='object')Object.entries(r.pb).slice(0,80).forEach(([k,v])=>{if(/^\d{1,2}\|[4-6x]\|[nhb]$/.test(k)&&fin(v)&&v>0&&v<36e6&&(P.sr.pb[k]==null||v<P.sr.pb[k]))P.sr.pb[k]=Math.round(v)});
+  if(r.rb&&typeof r.rb=='object')Object.entries(r.rb).slice(0,80).forEach(([k,v])=>{if(/^\d{1,2}\|[4-6x]\|[nhb]$/.test(k)&&fin(v)&&v>0&&v<36e6&&(P.sr.rb[k]==null||v<P.sr.rb[k]))P.sr.rb[k]=Math.round(v)});
   const c=r.c;if(c&&typeof c=='object')['runs','words','perfect'].forEach(k=>{if(fin(c[k]))P.sr.c[k]=Math.max(P.sr.c[k]||0,Math.min(1e6,Math.floor(c[k])))})}
 $('#nSp').onclick=()=>{location.hash='speedrun';view('speedrun')};
 
@@ -2802,7 +2881,7 @@ async function drawSpeedCard(c){
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   const st=c.st,g=c.cfg,rs=c.res,n=rs.length,pbx=st.newPb||st.first,aw=spAw(g),oy=aw.length?58:0;
   const {V,A}=cardBase(x,W,H,pbx?'#e0ad1f':(st.perfect?null:V0('--y')));
-  x.textAlign='center';x.fillStyle=V('--mut');x.font='700 34px system-ui, sans-serif';x.fillText(st.perfect?'SPEEDRUN COMPLETE':'SPEEDRUN FINISHED',W/2,254);
+  x.textAlign='center';x.fillStyle=V('--mut');x.font='700 34px system-ui, sans-serif';x.fillText(st.roll?'ROLLING RUN \u00b7 BEST '+st.N+' IN A ROW':(st.perfect?'SPEEDRUN COMPLETE':'SPEEDRUN FINISHED'),W/2,254);
   let fs=176;x.font=`700 ${fs}px Goldman, system-ui, sans-serif`;const tt=fmtSp(st.tot);while(x.measureText(tt).width>940&&fs>90){fs-=6;x.font=`700 ${fs}px Goldman, system-ui, sans-serif`}
   x.fillStyle=st.perfect?V('--g'):V('--text');x.fillText(tt,W/2,254+fs*.92);
   x.fillStyle=V('--mut');x.font='500 36px system-ui, sans-serif';x.fillText(n+(n==1?' word':' words')+' \u00b7 '+srLn(g.L)+' \u00b7 '+MN[g.m],W/2,494);
@@ -2849,7 +2928,7 @@ function mergeExtra(pr){
     if(typeof g.spin=='string'&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(g.spin)){const n=s=>{const a=s.split('-').map(Number);return a[0]*10000+a[1]*100+a[2]};if(!P.spin||n(g.spin)>n(P.spin))P.spin=g.spin}}
   const r=pr.sr;
   if(r&&typeof r=='object'){
-    if(Array.isArray(r.runs)){const have=new Set(P.sr.runs.map(x=>x.t));P.sr.runs=P.sr.runs.concat(r.runs.filter(x=>x&&fin(+x.t)&&!have.has(+x.t)&&fin(+x.tot)&&fin(+x.n)).map(x=>({t:+x.t,n:cap(x.n,25),L:String(x.L||'5').slice(0,1),m:MODES.includes(x.m)?x.m:'n',s:cap(x.s,25),tot:cap(x.tot,36e6)}))).sort((a,b)=>b.t-a.t).slice(0,12)}
+    if(Array.isArray(r.runs)){const have=new Set(P.sr.runs.map(x=>x.t));P.sr.runs=P.sr.runs.concat(r.runs.filter(x=>x&&fin(+x.t)&&!have.has(+x.t)&&fin(+x.tot)&&fin(+x.n)).map(x=>({t:+x.t,n:cap(x.n,25),L:String(x.L||'5').slice(0,1),m:MODES.includes(x.m)?x.m:'n',s:cap(x.s,x.r?1000:25),tot:cap(x.tot,36e6)},x.r?{r:1,w:cap(x.w,1000)}:{}))).sort((a,b)=>b.t-a.t).slice(0,12)}
     if(Array.isArray(r.hist)){const have=new Set(P.sr.hist.map(x=>x[0]+'|'+x[1]));P.sr.hist=P.sr.hist.concat(r.hist.filter(x=>Array.isArray(x)&&typeof x[0]=='string'&&/^[a-z]{4,6}$/.test(x[0])&&fin(+x[1])&&!have.has(x[0]+'|'+x[1])).map(x=>[x[0],cap(x[1],36e6)])).slice(0,100)}}}
 async function doRestore(n,c){
   if(!DB)return{err:'The online board is not connected yet.'};
@@ -2972,7 +3051,7 @@ function pushScore(){
   LENS.forEach(L=>{const b=bL(L);o['b'+L]=b;o['w'+L]=Math.max(wL(L),b)});
   MODES.forEach(m=>{let bm=0,wm=0;LENS.forEach(L=>{const q=stM(m,L),w=Math.max(q.w,q.best);o['b'+m+L]=q.best;o['w'+m+L]=w;bm=Math.max(bm,q.best);wm+=w});o['b'+m]=bm;o['w'+m]=wm});
   fetch(`${DB}/scores/${k}.json`,{method:'PUT',body:JSON.stringify(o)}).catch(()=>{});
-  fetch(`${DB}/profiles/${k}.json`,{method:'PUT',body:JSON.stringify({name:P.name,xp:P.xp,sm:P.sm,ach:P.ach,ds:P.ds,th:P.th||'classic',sr:{pb:P.sr.pb,c:P.sr.c,runs:P.sr.runs,hist:P.sr.hist},pg:{cnt:P.cnt,cd:P.cd||{},ch:P.ch||[],tu:P.tu,spin:P.spin||'',ax:P.axc,axv:1},t:Date.now()})}).catch(()=>{});
+  fetch(`${DB}/profiles/${k}.json`,{method:'PUT',body:JSON.stringify({name:P.name,xp:P.xp,sm:P.sm,ach:P.ach,ds:P.ds,th:P.th||'classic',sr:{pb:P.sr.pb,rb:P.sr.rb,c:P.sr.c,runs:P.sr.runs,hist:P.sr.hist},pg:{cnt:P.cnt,cd:P.cd||{},ch:P.ch||[],tu:P.tu,spin:P.spin||'',ax:P.axc,axv:1},t:Date.now()})}).catch(()=>{});
 }
 function mergeRemote(s,pr){
   s=s||{};pr=pr||{};
