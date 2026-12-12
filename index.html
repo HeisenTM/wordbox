@@ -2057,9 +2057,25 @@ function renderDef(w,d){
   $('#dM').innerHTML=d.none?'No definition found.':(d.pos?'<i>'+esc(d.pos)+'</i> ':'')+esc(d.m);
   const b=$('#dA');b.dataset.a=d.a||'';b.hidden=!(d.a||window.speechSynthesis)}
 $('#dA').onclick=()=>{const w=$('#dW').textContent,u=$('#dA').dataset.a;if(u){const a=new Audio(u);a.play().catch(()=>say(w))}else say(w)};
-const BARC=['#f2c14e','#c5d24a','#8fcf55','#35b777','#2a9d68','#228657','#1b7048'];
+// ===== theme-aware colours for the stats bars and the daily wheel =====
+// Built from the active theme (its accent, gold, panel, line, text and background), so they match every theme.
+const cvx=document.createElement('canvas').getContext('2d');
+function cparse(v,fb){try{cvx.fillStyle='#000';cvx.fillStyle=(v||'').trim()||fb;const n=cvx.fillStyle;if(n[0]=='#'){const h=n.slice(1);return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}const m=n.match(/[\d.]+/g);return m?m.slice(0,3).map(Number):[0,0,0]}catch{return[0,0,0]}}
+const chex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const cmix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const clum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const onCol=hex=>clum(cparse(hex))>.18?'#0e0f12':'#fff';   // readable text on a coloured bar or slice
+let ramPal=null,ramKey=null;
+function ramp(){
+  const k=document.documentElement.getAttribute('data-theme')||'';
+  if(ramPal&&ramKey===k)return ramPal;
+  const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n),
+    g=cparse(v('--g'),'#35b777'),y=cparse(v('--y'),'#e0ad1f'),bg=cparse(v('--bg'),'#161819'),pn=cparse(v('--panel'),'#1f2122'),ln=cparse(v('--line'),'#303233'),tx=cparse(v('--text'),'#eaeced'),W=[255,255,255],K=[0,0,0];
+  ramPal={bars:[y,cmix(g,W,.38),cmix(g,W,.2),g,cmix(g,K,.2),cmix(g,K,.38),cmix(g,K,.54)].map(chex),
+    wheel:[cmix(pn,tx,.14),cmix(pn,tx,.22),cmix(g,K,.5),cmix(g,K,.34),cmix(g,K,.17),g,cmix(g,y,.55),y].map(chex),
+    rim:chex(ln),bg:chex(bg),tx:chex(tx)};ramKey=k;return ramPal}
 function showDist(q,n,G){
-  const C=$('#eC'),mx=Math.max(1,...Object.values(q.dist)),bc=i=>BARC[Math.min(i,7)-1];
+  const C=$('#eC'),mx=Math.max(1,...Object.values(q.dist)),bc=i=>ramp().bars[Math.min(i,7)-1];
   const fmt=c=>c>=1e3?(c/1e3).toFixed(c>=1e5?0:1).replace(/\.0$/,'')+'k':String(c),hh=c=>'calc(var(--bm) * '+(c/mx).toFixed(3)+')';
   let h='<div class="dh2">Guesses per win</div><div class="dc" style="--n:'+G+'">';
   for(let i=1;i<=G;i++){const c=q.dist[i]||0,o=i==n?c-1:c;
@@ -3121,7 +3137,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P.name&&D
 
 // ---- daily spin ----
 const SPINS=[{x:10,w:30},{x:20,w:25},{x:30,w:18},{x:50,w:12},{x:75,w:8},{x:100,w:4},{x:200,w:2},{x:500,w:1}];
-const SCOL=['#2b3039','#323843','#1b7048','#228657','#2a9d68','#35b777','#c5d24a','#f2c14e'];
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const canSpin=()=>P.spin!==todayStr();
 let spinning=false,spRot=0;
@@ -3131,15 +3146,15 @@ function drawWheel(rot){
   const c=$('#spc'),dpr=window.devicePixelRatio||1,Z=280;
   if(c.width!=Z*dpr){c.width=Z*dpr;c.height=Z*dpr}
   const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,Z,Z);
-  const cx=Z/2,cy=Z/2+8,R=124,a=Math.PI*2/SPINS.length;
+  const cx=Z/2,cy=Z/2+8,R=124,a=Math.PI*2/SPINS.length,WP=ramp();
   x.save();x.translate(cx,cy);x.rotate(rot);
   SPINS.forEach((s,i)=>{const a0=-Math.PI/2+i*a;
-    x.beginPath();x.moveTo(0,0);x.arc(0,0,R,a0,a0+a);x.closePath();x.fillStyle=SCOL[i];x.fill();x.strokeStyle='#161819';x.lineWidth=2;x.stroke();
-    x.save();x.rotate(a0+a/2);x.textAlign='right';x.textBaseline='middle';x.fillStyle=i>=5?'#0e0f12':'#fff';x.font='700 19px Goldman, system-ui, sans-serif';x.fillText(String(s.x),R-16,0);x.restore()});
+    x.beginPath();x.moveTo(0,0);x.arc(0,0,R,a0,a0+a);x.closePath();x.fillStyle=WP.wheel[i];x.fill();x.strokeStyle=WP.bg;x.lineWidth=2;x.stroke();
+    x.save();x.rotate(a0+a/2);x.textAlign='right';x.textBaseline='middle';x.fillStyle=onCol(WP.wheel[i]);x.font='700 19px Goldman, system-ui, sans-serif';x.fillText(String(s.x),R-16,0);x.restore()});
   x.restore();
-  x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.strokeStyle='#303233';x.lineWidth=4;x.stroke();
-  x.beginPath();x.arc(cx,cy,24,0,Math.PI*2);x.fillStyle='#161819';x.fill();x.strokeStyle='#303233';x.lineWidth=3;x.stroke();
-  x.beginPath();x.moveTo(cx-11,cy-R-12);x.lineTo(cx+11,cy-R-12);x.lineTo(cx,cy-R+10);x.closePath();x.fillStyle='#eaeced';x.fill()}
+  x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.strokeStyle=WP.rim;x.lineWidth=4;x.stroke();
+  x.beginPath();x.arc(cx,cy,24,0,Math.PI*2);x.fillStyle=WP.bg;x.fill();x.strokeStyle=WP.rim;x.lineWidth=3;x.stroke();
+  x.beginPath();x.moveTo(cx-11,cy-R-12);x.lineTo(cx+11,cy-R-12);x.lineTo(cx,cy-R+10);x.closePath();x.fillStyle=WP.tx;x.fill()}
 function spinWheel(i){
   return new Promise(res=>{
     const TAU=Math.PI*2,a=TAU/SPINS.length,jit=(Math.random()-.5)*a*.6;
@@ -3229,10 +3244,10 @@ function statsHtml(s0){
   const a=aggr(s0.sm,pLen,pMode),rate=a.g?Math.round(a.w/a.g*100)+'%':'0%';
   const cards=s0.own?[[a.g,'Games'],[a.w,'Wins'],[rate,'Win rate'],[a.sk,'Streak'],[a.b,'Best']]:[[a.g,'Games'],[a.w,'Wins'],[rate,'Win rate'],[a.b,'Best streak']];
   const top=Math.max(pLen=='all'?7:+pLen+1,...Object.keys(a.d).map(Number)),mx=Math.max(1,...Object.values(a.d));
-  const BC=['#f2c14e','#c5d24a','#8fcf55','#35b777','#2a9d68','#228657','#1b7048'];
+  const BC=ramp().bars;
   let h='<div class="lrow"><span>Mode</span><div class="tabs" id="pmode">'+['all','n','h','b'].map(m=>`<button data-pm="${m}" class="${m==pMode?'on':''}">${m=='all'?'All':MN[m]}</button>`).join('')+'</div></div><div class="lrow"><span>Word length</span><div class="tabs" id="plen">'+['all',4,5,6].map(l=>`<button data-pl="${l}" class="${l==pLen?'on':''}">${l=='all'?'All':l}</button>`).join('')+'</div></div>';
   h+='<div class="sg">'+cards.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')+'</div><h3 class="sh">Guesses per win</h3>';
-  for(let i=1;i<=top;i++){const n=a.d[i]||0;h+=`<div class="db"><span>${i}</span><i class="${n?'on':''}" style="width:${n?Math.max(10,n/mx*100):6}%${n?';background:'+BC[i-1]+';color:'+(i>=6?'#fff':'#0e0f12'):''}">${n||''}</i></div>`}
+  for(let i=1;i<=top;i++){const n=a.d[i]||0;h+=`<div class="db"><span>${i}</span><i class="${n?'on':''}" style="width:${n?Math.max(10,n/mx*100):6}%${n?';background:'+BC[Math.min(i,7)-1]+';color:'+onCol(BC[Math.min(i,7)-1]):''}">${n||''}</i></div>`}
   return h}
 function achHtml(s0){
   const cats=[...new Set(ACH.map(a=>a.c))],got=ACH.filter(a=>s0.ach[a.id]).length,gm=!!s0.ach.master;
