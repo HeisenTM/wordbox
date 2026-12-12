@@ -1281,6 +1281,8 @@ const lists={};for(const l in WORDS)lists[l]=[...new Set(WORDS[l].split(' ').fil
 let P=Object.assign({rc:0,L:5,N:1,name:'',xp:0,ach:{},mode:'n'},LS.get('wb_p',{}));
 // Achievement XP is collected on the Achievements page. Everything unlocked before this existed already paid its XP, so it counts as collected.
 if(!P.axc||typeof P.axc!='object'){P.axc={};Object.keys(P.ach||{}).forEach(k=>{P.axc[k]=1})}
+// Removed achievements: if one was unlocked but its XP was never collected, credit that XP once so nothing earned is lost.
+{const GONE={owl:100,early:100,ds_100:2000};let ch=false;Object.keys(GONE).forEach(k=>{if(P.ach&&P.ach[k]&&!P.axc[k]){P.xp=(P.xp||0)+GONE[k];P.axc[k]=1;ch=true}});if(ch)LS.set('wb_p',P)}
 P.cnt=Object.assign({inv:0,edit:0,shares:0,spins:0,jack:0,made:0,cdone:0,last:'',seq:[],clean:0,cleanBest:0,fast:0,fastBest:0,nh:0,dw:null,dwBest:0},P.cnt);
 const LENS=[4,5,6];
 if(!P.st&&!P.sm){ // first run with per-length stats: earlier games count as 5-letter
@@ -1383,11 +1385,8 @@ const ACH=[
  {id:'ds_3',c:'Daily',n:'Back Again',d:'Reach a 3-day daily streak',x:60,t:()=>P.ds.best>=3,p:()=>[Math.min(P.ds.best,3),3]},
  {id:'ds_7',c:'Daily',n:'Weekly Ritual',d:'Reach a 7-day daily streak',x:150,t:()=>P.ds.best>=7,p:()=>[Math.min(P.ds.best,7),7]},
  {id:'ds_30',c:'Daily',n:'Monthly Master',d:'Reach a 30-day daily streak',x:600,r:1,t:()=>P.ds.best>=30,p:()=>[Math.min(P.ds.best,30),30]},
- {id:'ds_100',c:'Daily',n:'Hundred Days',d:'Reach a 100-day daily streak',x:2000,r:1,t:()=>P.ds.best>=100,p:()=>[Math.min(P.ds.best,100),100]},
  {id:'day_10',c:'Daily',n:'Marathon',d:'Win 10 games in a single day',x:150,t:()=>(P.cnt.dwBest||0)>=10,p:()=>[Math.min(P.cnt.dwBest||0,10),10]},
  {id:'day_25',c:'Daily',n:'Ultramarathon',d:'Win 25 games in a single day',x:600,r:1,t:()=>(P.cnt.dwBest||0)>=25,p:()=>[Math.min(P.cnt.dwBest||0,25),25]},
- {id:'owl',c:'Rare finds',n:'Night Owl',d:'Win a game between midnight and 4 am',x:100,s:1,t:c=>!!c&&c.won&&c.hr<4},
- {id:'early',c:'Rare finds',n:'Early Bird',d:'Win a game between 5 and 7 am',x:100,s:1,t:c=>!!c&&c.won&&c.hr>=5&&c.hr<7},
  {id:'wins_500',c:'Rare finds',n:'Word Wizard',d:'Win 500 games',x:1500,t:()=>sum('w')>=500,p:()=>[sum('w'),500]},
  {id:'wins_1000',c:'Rare finds',n:'Living Lexicon',d:'Win 1000 games',x:3000,r:1,t:()=>sum('w')>=1000,p:()=>[sum('w'),1000]},
  {id:'streak_100',c:'Rare finds',n:'Eternal',d:'Reach a 100-win streak',x:3000,r:1,t:()=>maxBest()>=100,p:()=>[maxBest(),100]},
@@ -1399,19 +1398,17 @@ const ACH=[
  {id:'sr_first',c:'Speedrun',n:'Off the Blocks',d:'Finish a speedrun',x:0,t:()=>P.sr.c.runs>=1},
  {id:'sr_clean',c:'Speedrun',n:'Clean Sheet',d:'Solve every word in a speedrun of 5 or more words',x:0,t:()=>spOk(s=>s.perfect&&s.n>=5)},
  {id:'sr_ten',c:'Speedrun',n:'Ten Out of Ten',d:'Solve every word in a speedrun of 10 or more words',x:0,t:()=>spOk(s=>s.perfect&&s.n>=10)},
- {id:'sr_twenty',c:'Speedrun',n:'Twenty Strong',d:'Solve every word in a speedrun of 20 or more words',x:0,r:1,t:()=>spOk(s=>s.perfect&&s.n>=20)},
- {id:'sr_avg15',c:'Speedrun',n:'Quick Hands',d:'Solve every word in a 5+ word speedrun, averaging under 15 seconds a word',x:0,t:()=>spOk(s=>s.perfect&&s.n>=5&&s.avg<15000)},
- {id:'sr_avg8',c:'Speedrun',n:'Blur',d:'Solve every word in a 5+ word speedrun, averaging under 8 seconds a word',x:0,r:1,t:()=>spOk(s=>s.perfect&&s.n>=5&&s.avg<8000)},
- {id:'sr_blink',c:'Speedrun',n:'Blink',d:'Solve a single word in under 5 seconds',x:0,t:()=>spOk(s=>s.best>0&&s.best<5000)},
- {id:'sr_flash',c:'Speedrun',n:'Flash',d:'Solve a single word in under 3 seconds',x:0,s:1,r:1,t:()=>spOk(s=>s.best>0&&s.best<3000)},
+ {id:'sr_twenty',c:'Speedrun',n:'Fifteen Strong',d:'Solve every word in a speedrun of 15 or more words',x:0,t:()=>spOk(s=>s.perfect&&s.n>=15)},
+ {id:'sr_avg15',c:'Speedrun',n:'Quick Hands',d:'Solve every word in a 5+ word speedrun, averaging under 20 seconds a word',x:0,t:()=>spOk(s=>s.perfect&&s.n>=5&&s.avg<20000)},
+ {id:'sr_avg8',c:'Speedrun',n:'Blur',d:'Solve every word in a 5+ word speedrun, averaging under 10 seconds a word',x:0,r:1,t:()=>spOk(s=>s.perfect&&s.n>=5&&s.avg<10000)},
+ {id:'sr_blink',c:'Speedrun',n:'Blink',d:'Solve a single word in under 6 seconds',x:0,t:()=>spOk(s=>s.best>0&&s.best<6000)},
  {id:'sr_hard',c:'Speedrun',n:'Hard Sprint',d:'Solve every word in a Hard speedrun of 5 or more words',x:0,t:()=>spOk(s=>s.perfect&&s.n>=5&&s.cfg.m=='h')},
- {id:'sr_blind',c:'Speedrun',n:'Blind Sprint',d:'Solve every word in a Blind speedrun of 5 or more words',x:0,r:1,t:()=>spOk(s=>s.perfect&&s.n>=5&&s.cfg.m=='b')},
- {id:'sr_mixed',c:'Speedrun',n:'All Lengths',d:'Solve every word in a Mixed-letters speedrun of 10 or more words',x:0,r:1,t:()=>spOk(s=>s.perfect&&s.n>=10&&s.cfg.L=='x')},
- {id:'sr_steady',c:'Speedrun',n:'Steady Hands',d:'Solve every word in a 5+ word speedrun with no split slower than 10 seconds',x:0,r:1,t:()=>spOk(s=>s.perfect&&s.n>=5&&s.worst<=10000)},
- {id:'sr_sharp',c:'Speedrun',n:'Sharpshooter',d:'Solve every word in a 10+ word speedrun using 3 guesses or fewer on average',x:0,r:1,t:()=>spOk(s=>s.perfect&&s.n>=10&&s.avgG<=3)},
+ {id:'sr_blind',c:'Speedrun',n:'Blind Sprint',d:'Solve every word in a Blind speedrun of 3 or more words',x:0,t:()=>spOk(s=>s.perfect&&s.n>=3&&s.cfg.m=='b')},
+ {id:'sr_mixed',c:'Speedrun',n:'All Lengths',d:'Solve every word in a Mixed-letters speedrun of 6 or more words',x:0,t:()=>spOk(s=>s.perfect&&s.n>=6&&s.cfg.L=='x')},
+ {id:'sr_steady',c:'Speedrun',n:'Steady Hands',d:'Solve every word in a 5+ word speedrun with no split slower than 15 seconds',x:0,t:()=>spOk(s=>s.perfect&&s.n>=5&&s.worst<=15000)},
  {id:'sr_pb',c:'Speedrun',n:'Personal Best',d:'Beat your own record for a speedrun setup',x:0,t:()=>spOk(s=>s.newPb)},
- {id:'sr_25',c:'Speedrun',n:'Regular Runner',d:'Finish 25 speedruns',x:0,t:()=>P.sr.c.runs>=25,p:()=>[Math.min(P.sr.c.runs,25),25]},
- {id:'sr_200',c:'Speedrun',n:'Speed Reader',d:'Solve 200 words in speedruns',x:0,r:1,t:()=>P.sr.c.words>=200,p:()=>[Math.min(P.sr.c.words,200),200]},
+ {id:'sr_25',c:'Speedrun',n:'Regular Runner',d:'Finish 15 speedruns',x:0,t:()=>P.sr.c.runs>=15,p:()=>[Math.min(P.sr.c.runs,15),15]},
+ {id:'sr_200',c:'Speedrun',n:'Speed Reader',d:'Solve 100 words in speedruns',x:0,t:()=>P.sr.c.words>=100,p:()=>[Math.min(P.sr.c.words,100),100]},
  {id:'master',c:'Grandmaster',n:'Grandmaster',d:'Unlock every other achievement. Earns a golden crown on your name',x:3000,r:1,t:()=>ACH.every(a=>a.id=='master'||P.ach[a.id]),p:()=>[achN(),ACH.length-1]}
 ];
 function evalAch(ctx){const got=[];let ch=true;while(ch){ch=false;for(const a of ACH)if(!P.ach[a.id]&&a.t(ctx)){P.ach[a.id]=Date.now();got.push(a);ch=true}}return got}
