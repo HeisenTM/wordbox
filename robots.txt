@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heisentm.github.io/wordbox/sitemap.xml
