@@ -429,9 +429,35 @@ html[data-theme="gold"] .tile{border-radius:4px}
 .swi{display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,var(--bg) 0 50%,var(--g) 50% 100%);box-shadow:0 0 0 1px rgba(128,128,128,.5)}
 
 /* ===== v5: rare achievements + grandmaster badge ===== */
-[data-theme="royal"]{--bg:#110c1d;--panel:#1a1329;--line:#47356a;--text:#f7eeff;--mut:#ab97cf;--g:#f2c14e;--y:#b388ff;--a:#241a37;--key:#2e2244;--og:#1a1200;--tg:#1a1200;--bf:#7a5fb0;--bt:#a58be0;--bs:#f2c14e;--bh:#56427f;--kp:#46336a;--ka:#0d0916;--kat:#5e4d86;--ghc:#5e4d86;--ov:rgba(8,5,16,.84)}
-html[data-theme="royal"] .tile.g{box-shadow:0 0 16px rgba(242,193,78,.45)}
-html[data-theme="royal"] .tile.y{box-shadow:0 0 14px rgba(179,136,255,.35)}
+[data-theme="royal"]{--bg:#12040a;--panel:#1f0912;--line:#5e2035;--text:#fff3dc;--mut:#c9a2a8;--g:#e9b64a;--y:#ffd978;--a:#2a0d18;--key:#3b1424;--og:#2a1600;--tg:#2a1600;--bf:#8f3b55;--bt:#cf8199;--bs:#f4cf73;--bh:#6c2b40;--kp:#5a2036;--ka:#14050b;--kat:#74404f;--ghc:#74404f;--ov:rgba(12,2,6,.86)}
+/* Royal Crown: a crimson-velvet throne room. Gold dust, a crown watermark, gilded tiles and jewel tones. */
+html[data-theme="royal"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 0L44 22L22 44L0 22Z' fill='none' stroke='%23f2c14e' stroke-opacity='.06'/%3E%3Ccircle cx='22' cy='22' r='1.4' fill='%23f2c14e' fill-opacity='.08'/%3E%3C/svg%3E") 0 0/44px 44px,radial-gradient(900px 560px at 50% -6%,#4a1228 0%,transparent 70%),linear-gradient(#12040a,#1a0610 55%,#0c0206)}
+html[data-theme="royal"] body{background:transparent}
+html[data-theme="royal"] body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(100% + 540px);z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='540'%3E%3Ccircle cx='40' cy='60' r='1.4' fill='%23ffd978' fill-opacity='0.45'/%3E%3Ccircle cx='120' cy='30' r='1' fill='%23ffd978' fill-opacity='0.3'/%3E%3Ccircle cx='210' cy='90' r='2' fill='%23ffd978' fill-opacity='0.5'/%3E%3Ccircle cx='300' cy='50' r='1.2' fill='%23ffd978' fill-opacity='0.35'/%3E%3Ccircle cx='70' cy='150' r='1.8' fill='%23ffd978' fill-opacity='0.4'/%3E%3Ccircle cx='170' cy='170' r='1' fill='%23ffd978' fill-opacity='0.28'/%3E%3Ccircle cx='260' cy='140' r='1.5' fill='%23ffd978' fill-opacity='0.42'/%3E%3Ccircle cx='335' cy='190' r='1' fill='%23ffd978' fill-opacity='0.3'/%3E%3Ccircle cx='25' cy='250' r='1.2' fill='%23ffd978' fill-opacity='0.33'/%3E%3Ccircle cx='110' cy='290' r='2.1' fill='%23ffd978' fill-opacity='0.5'/%3E%3Ccircle cx='205' cy='260' r='1.1' fill='%23ffd978' fill-opacity='0.3'/%3E%3Ccircle cx='290' cy='320' r='1.7' fill='%23ffd978' fill-opacity='0.45'/%3E%3Ccircle cx='60' cy='380' r='1.3' fill='%23ffd978' fill-opacity='0.36'/%3E%3Ccircle cx='150' cy='400' r='1' fill='%23ffd978' fill-opacity='0.28'/%3E%3Ccircle cx='235' cy='370' r='1.9' fill='%23ffd978' fill-opacity='0.48'/%3E%3Ccircle cx='330' cy='430' r='1.2' fill='%23ffd978' fill-opacity='0.34'/%3E%3Ccircle cx='45' cy='480' r='1.6' fill='%23ffd978' fill-opacity='0.42'/%3E%3Ccircle cx='130' cy='500' r='1.1' fill='%23ffd978' fill-opacity='0.3'/%3E%3Ccircle cx='220' cy='470' r='1.4' fill='%23ffd978' fill-opacity='0.4'/%3E%3Ccircle cx='310' cy='505' r='1' fill='%23ffd978' fill-opacity='0.28'/%3E%3Cpath d='M90 210L92.2 215L90 220L87.8 215Z' fill='%23fff1b8' fill-opacity='.55'/%3E%3Cpath d='M250 35L252.2 40L250 45L247.8 40Z' fill='%23fff1b8' fill-opacity='.55'/%3E%3Cpath d='M185 325L187.2 330L185 335L182.8 330Z' fill='%23fff1b8' fill-opacity='.55'/%3E%3Cpath d='M320 260L322.2 265L320 270L317.8 265Z' fill='%23fff1b8' fill-opacity='.55'/%3E%3Cpath d='M30 415L32.2 420L30 425L27.8 420Z' fill='%23fff1b8' fill-opacity='.55'/%3E%3C/svg%3E") 0 0/360px 540px;animation:thm-rise 52s linear infinite}
+html[data-theme="royal"] body::after{content:"";position:fixed;left:0;right:0;top:0;height:46%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 100% at 50% -12%,rgba(255,206,110,.30),rgba(255,170,60,.10) 45%,transparent 72%);animation:thm-glow 6s ease-in-out infinite alternate}
+html[data-theme="royal"] header{position:relative}
+html[data-theme="royal"] header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(233,182,74,.7) 20%,#ffe39a 50%,rgba(233,182,74,.7) 80%,transparent)}
+html[data-theme="royal"] header::before{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,#fff1b8,#e9b64a);box-shadow:0 0 12px rgba(255,214,120,.8);pointer-events:none;z-index:1}
+html[data-theme="royal"] .logo{background:linear-gradient(100deg,#fff1b8 0%,#f2c14e 38%,#c98f2b 58%,#fff1b8 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:royal-shimmer 7s linear infinite}
+html[data-theme="royal"] .logo i{width:1em;height:.88em;border-radius:0;background:linear-gradient(150deg,#fff1b8,#f2c14e 50%,#c98f2b);clip-path:polygon(0 88%,0 22%,24% 52%,50% 4%,76% 52%,100% 22%,100% 88%)}
+html[data-theme="royal"] .logo i:after{display:none}
+html[data-theme="royal"] nav button.on{color:#ffe39a;background:rgba(233,182,74,.13);box-shadow:inset 0 -2px 0 #e9b64a}
+html[data-theme="royal"] .stat,html[data-theme="royal"] .lvc,html[data-theme="royal"] .card,html[data-theme="royal"] #qwp,html[data-theme="royal"] #tpw,html[data-theme="royal"] #spsp,html[data-theme="royal"] .seg div,html[data-theme="royal"] .mseg,html[data-theme="royal"] .wbdisc{border-color:rgba(233,182,74,.3);box-shadow:inset 0 1px 0 rgba(255,225,160,.08)}
+html[data-theme="royal"] .seg button.on{background:linear-gradient(160deg,#fff1b8,#e9b64a 45%,#c98f2b);color:#2a1600}
+html[data-theme="royal"] .mseg button.on{background:rgba(233,182,74,.17);color:#ffe39a}
+html[data-theme="royal"] .tile{border-radius:7px;border-color:#5e2035;background:rgba(0,0,0,.24);font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-weight:700}
+html[data-theme="royal"] .tile.f{border-color:#d4a24a}
+html[data-theme="royal"] .tile.g{position:relative;overflow:hidden;background:linear-gradient(150deg,#fff1b8 0%,#f2c14e 32%,#c98f2b 68%,#f1c75b 100%);border-color:#ffe39a;text-shadow:0 1px 0 rgba(255,255,255,.4);box-shadow:0 0 18px rgba(242,193,78,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(120,70,0,.35)}
+html[data-theme="royal"] .tile.g::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:royal-sheen 5.5s ease-in-out infinite;pointer-events:none}
+html[data-theme="royal"] .tile.g:nth-child(2n)::after{animation-delay:1.1s}
+html[data-theme="royal"] .tile.g:nth-child(3n)::after{animation-delay:2.3s}
+html[data-theme="royal"] .tile.y,html[data-theme="royal"] .ex i.y,html[data-theme="royal"] .how .ex i.y,[data-theme="royal"] .tpv i.y{background:linear-gradient(150deg,#9db8ff 0%,#4d7bff 40%,#2c4fc8 100%);color:#fff}
+html[data-theme="royal"] .tile.y{border-color:#b9ccff;box-shadow:0 0 16px rgba(77,123,255,.5),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(10,20,90,.4)}
+html[data-theme="royal"] .tile.a{background:#2a0d18 linear-gradient(135deg,rgba(255,255,255,.06),transparent 55%);border-color:#2a0d18}
+html[data-theme="royal"] .k{border-radius:8px;font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;background:linear-gradient(180deg,#4a1a2c,#34101f);border:1px solid #7a2d45;color:var(--text);box-shadow:0 2px 0 #12040a,inset 0 1px 0 rgba(255,220,150,.16)}
+html[data-theme="royal"] .k.g{background:linear-gradient(160deg,#fff1b8,#f2c14e 40%,#c98f2b);border-color:#ffe39a;color:#2a1600;box-shadow:0 0 10px rgba(242,193,78,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-theme="royal"] .k.y{background:linear-gradient(160deg,#9db8ff,#4d7bff 45%,#2c4fc8);border-color:#b9ccff;color:#fff}
+html[data-theme="royal"] .k.a{background:#14050b;border-color:#2a0d18;color:var(--kat);box-shadow:none}
 .rare{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#1a1200;background:linear-gradient(135deg,#f6d57a,#e0ad1f);border-radius:5px;padding:1px 5px;margin-left:7px;vertical-align:middle}
 .crn{color:#f2c14e;vertical-align:-3px;margin-left:5px;filter:drop-shadow(0 0 5px rgba(242,193,78,.45));flex:none}
 .gmn{font-weight:800;background:linear-gradient(100deg,#e0ad1f 0%,#fff0b8 35%,#e0ad1f 55%,#c98a12 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gmsh 5s linear infinite}
@@ -724,6 +750,8 @@ body.spdrag{cursor:grabbing;user-select:none}
 @keyframes thm-fall2{0%{transform:translate(0,0)}25%{transform:translate(-18px,85px)}50%{transform:translate(0,170px)}75%{transform:translate(18px,255px)}100%{transform:translate(0,340px)}}
 @keyframes thm-grid{to{background-position:0 80px,0 0}}
 @keyframes thm-ember{from{transform:translateY(0)}to{transform:translateY(-520px)}}
+@keyframes royal-sheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes royal-shimmer{to{background-position:-220% 0}}
 @keyframes thm-glow{from{opacity:.55}to{opacity:1}}
 @keyframes thm-aurora{from{transform:translate3d(-4%,0,0) scale(1)}to{transform:translate3d(5%,3%,0) scale(1.14)}}
 @keyframes thm-twinkle{from{opacity:.55}to{opacity:1}}
@@ -1084,7 +1112,7 @@ html:not([data-theme]) .cmi{border-radius:8px}
 .swi[data-theme="lava"]{background:linear-gradient(165deg,#120605 0%,#8a1f0a 38%,#ff6a00 72%,#ffd23f 100%)}
 .swi[data-theme="aurora"]{background:linear-gradient(145deg,#050a18 0%,#35d9a5 48%,#8f67f0 100%)}
 .swi[data-theme="gold"]{background:linear-gradient(145deg,#1a1608 0%,#b8922a 55%,#f6e08a 100%)}
-.swi[data-theme="royal"]{background:linear-gradient(145deg,#1a1329 0%,#6a4bc0 48%,#f2c14e 100%)}
+.swi[data-theme="royal"]{background:linear-gradient(145deg,#2a0a14 0%,#8a1f43 48%,#f2c14e 100%)}
 
 </style>
 </head>
@@ -1202,7 +1230,7 @@ html:not([data-theme]) .cmi{border-radius:8px}
 <div id="how" hidden><div class="card how"><h2>How to play</h2>
 <p class="hs">Guess the hidden word. After every guess, each tile changes color:</p>
 <div class="hx"><div class="ex"><i class="g">C</i><i>R</i><i>A</i><i>N</i><i>E</i></div><p><b id="hwG" style="color:var(--g)">Green</b>: the letter is in the word and in the right spot.</p></div>
-<div class="hx"><div class="ex"><i>C</i><i class="y">R</i><i>A</i><i>N</i><i>E</i></div><p><b style="color:var(--y)">Yellow</b>: the letter is in the word, but in the wrong spot.</p></div>
+<div class="hx"><div class="ex"><i>C</i><i class="y">R</i><i>A</i><i>N</i><i>E</i></div><p><b id="hwY" style="color:var(--y)">Yellow</b>: the letter is in the word, but in the wrong spot.</p></div>
 <div class="hx"><div class="ex"><i>C</i><i>R</i><i>A</i><i>N</i><i>E</i></div><p><b style="color:var(--text)">Gray</b>: the letter is not in the word.</p></div>
 <h3 class="sh">Good to know</h3>
 <ul><li>You get <b>letters + 1</b> tries, with 4, 5 or 6 letters. Every guess must be a real word.</li><li>Click a box in your row to fix just that letter.</li><li>Wins earn XP, and faster wins earn more. Your streak grows with every win.</li><li><b>Hint</b> shows a letter, then the meaning, for 25% less XP each. <b>Skip</b> counts as a loss.</li><li><b>Hard</b> mode makes you reuse revealed hints. <b>Blind</b> mode hides past letters, so only colors stay. Both earn more XP.</li><li>Try <b>Speedrun</b> for timed runs on random words. No XP, just records and badges.</li><li>Solve at least one word a day to build a <b>daily streak</b> and unlock board <b>themes</b>.</li><li>Join the <b>Leaderboard</b> with a unique name to compete.</li></ul>
@@ -1473,7 +1501,7 @@ const THEMES=[
   {id:'lava',n:'Lava',d:'Embers rising from glowing molten rock.',r:{k:'ach',v:'hard_streak'}},
   {id:'aurora',n:'Aurora',d:'Northern lights drifting over a starry night.',r:{k:'ach',v:'streak_25'}},
   {id:'gold',n:'Gold Leaf',d:'Black and gold. The big flex.',r:{k:'ds',v:30}},
-  {id:'royal',n:'Royal Crown',d:'Gold and violet. Grandmasters only.',r:{k:'gm'}}];
+  {id:'royal',n:'Royal Crown',d:'Crimson velvet, gold and jewels. Grandmasters only.',r:{k:'gm'}}];
 const thAch=x=>ACH.find(a=>a.id==x.r.v)||{n:x.r.v,d:''};
 const thOk=x=>!x.r||(x.r.k=='gm'?!!P.ach.master:x.r.k=='ach'?!!P.ach[x.r.v]:x.r.k=='ds'?P.ds.best>=x.r.v:lvInfo(P.xp).L>=x.r.v);
 const thProg=x=>x.r.k=='gm'?[achN(),ACH.length-1]:x.r.k=='ach'?(()=>{const a=thAch(x),q=a.p?a.p():null;return q?[Math.min(q[0],q[1]),q[1]]:[P.ach[x.r.v]?1:0,1]})():[x.r.k=='ds'?Math.min(dsNow(),x.r.v):Math.min(lvInfo(P.xp).L,x.r.v),x.r.v];
@@ -2007,7 +2035,7 @@ async function submit(auto){
 function confetti(){
   if(P.fast)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const c=$('#cf'),x=c.getContext('2d'),cols=document.documentElement.hasAttribute('data-theme')?['#35b777','#e0ad1f','#eaeced','#7ee2ab']:['#8572fb','#e0ad1f','#eceef6','#b9b0ff'];
+  const c=$('#cf'),x=c.getContext('2d'),cols=document.documentElement.getAttribute('data-theme')=='royal'?['#f2c14e','#fff1b8','#e9b64a','#4d7bff','#d6365f','#fff3dc']:document.documentElement.hasAttribute('data-theme')?['#35b777','#e0ad1f','#eaeced','#7ee2ab']:['#8572fb','#e0ad1f','#eceef6','#b9b0ff'];
   c.width=innerWidth;c.height=innerHeight;
   const ps=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*15,vy:-Math.random()*14-4,s:5+Math.random()*6,c:cols[Math.random()*4|0],r:Math.random()*6,vr:(Math.random()-.5)*.4}));
   let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);
@@ -2209,7 +2237,7 @@ const TFX={
   neon:{g:{out:[[0,0,16,'rgba(0,240,181,.5)']]},y:{out:[[0,0,16,'rgba(255,214,10,.4)']]}},
   sunset:{g:{out:[[0,0,14,'rgba(255,93,115,.35)']]}},
   gold:{r:{px:4},g:{out:[[0,0,16,'rgba(214,177,60,.4)']]}},
-  royal:{g:{out:[[0,0,16,'rgba(242,193,78,.45)']]},y:{out:[[0,0,14,'rgba(179,136,255,.35)']]}},
+  royal:{ff:TF_SERIF,r:{px:7},g:{ov:[{lin:[150,[['rgba(255,255,255,.5)',0],['rgba(255,255,255,0)',.55]]]}],ins:[[0,-5,8,'rgba(120,70,0,.35)']],out:[[0,0,16,'rgba(242,193,78,.5)']]},y:{bg:'#4d7bff',col:'#fff',ov:[{lin:[150,[['rgba(255,255,255,.4)',0],['rgba(255,255,255,0)',.55]]]}],out:[[0,0,14,'rgba(77,123,255,.5)']]}},
   arcade:{ff:'ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace',fw:900,r:{px:2},bw:3,
     g:{bc:'#05020a',out:[[3,3,0,'#05020a']],ins:TF_BEV},y:{bc:'#05020a',out:[[3,3,0,'#05020a']],ins:TF_BEV},
     a:{bc:'#05020a',out:[[3,3,0,'#05020a']],ins:[[-4,-4,0,'rgba(0,0,0,.4)']]}},
@@ -2349,7 +2377,9 @@ $('#shT').onclick=async()=>{P.cnt.shares++;save();ev2(null);try{await navigator.
 $('#shX').onclick=closeShare;$('#shr').addEventListener('click',e=>{if(e.target.id=='shr')closeShare()});
 $('#eShare').onclick=$('#aShare').onclick=()=>openShare();
 const openHow=()=>{
-  $('#hwG').textContent=document.documentElement.hasAttribute('data-theme')?'Green':'Purple';   // the default theme's correct colour is purple
+  const th=document.documentElement.getAttribute('data-theme');   // name the colours of the active theme
+  $('#hwG').textContent=th===null?'Purple':th=='royal'?'Gold':'Green';
+  $('#hwY').textContent=th=='royal'?'Blue':'Yellow';$('#hwY').style.color=th=='royal'?'#7ea2ff':'var(--y)';
   $('#how').hidden=false;$('#hB').focus({preventScroll:true});
   const top=()=>{$('#how').scrollTop=0;document.querySelector('#how .card').scrollTop=0};top();requestAnimationFrame(top)},closeHow=()=>{$('#how').hidden=true;LS.set('wb_seen',1)};
 $('#nH').onclick=openHow;$('#how').addEventListener('click',e=>{if(e.target.id=='how')closeHow()});$('#hB').onclick=closeHow;
