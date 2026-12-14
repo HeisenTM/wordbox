@@ -274,6 +274,24 @@ li.hd span:nth-child(n+3){text-align:right}
 .tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px;margin-top:16px;width:max-content}
 .tabs button{padding:7px 14px;border-radius:8px;color:var(--mut);font-weight:700;transition:background .15s,color .15s}
 .tabs button.on{background:var(--key);color:var(--text)}
+#pStats .sg.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#pStats .sg.c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#pStats .sg .stat{min-width:0}
+#pStats .tabs.s{margin-top:0}#pStats .tabs.s button{padding:5px 10px;font-size:12px}
+#pStats .atb{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+#pStats .at{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+#pStats .atr{display:grid;grid-template-columns:minmax(70px,1.25fr) repeat(var(--c,4),minmax(0,1fr));gap:6px;align-items:center;width:100%;padding:9px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+#pStats .at>.atr:first-child{border-top:0}
+#pStats .atr>span:first-child{text-align:left;font-weight:700}
+#pStats .atr.ath{color:var(--mut);font-size:11px;font-weight:600;padding-top:8px;padding-bottom:8px}
+#pStats button.atr:hover{background:var(--key)}#pStats .atr.on{background:var(--key)}#pStats .atr.z{color:var(--mut)}
+#pStats .arc{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 12px;border-top:1px solid var(--line);font-size:13px}
+#pStats .at>.arc:first-child{border-top:0}#pStats .arc span{color:var(--mut)}#pStats .arc b{font-weight:700;text-align:right}
+#pStats .ai2{padding:9px 12px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--mut)}#pStats .at>.ai2:first-child{border-top:0}#pStats .ai2 b{color:var(--text)}
+#pStats .at.ch{padding:10px 10px 6px}
+#pStats .note{margin:8px 2px 0}
+.achs{display:block;width:100%;height:auto}.achs .gl{stroke:var(--line);stroke-width:1}.achs text{fill:var(--mut);font:10px system-ui,sans-serif}
+.achs .ln{fill:none;stroke:var(--g);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.achs .dt,.achs .br{fill:var(--g)}
+.db i .mcl{float:left;font-style:normal;font-weight:600;font-size:11px;opacity:.8}
+@media(max-width:480px){#pStats .atr{padding:9px 9px;font-size:12px;gap:4px}#pStats .atr.ath{font-size:10px}}
 @media(max-height:700px){.tag{display:none}}
 @media(max-height:560px){.k{height:38px}#kb{gap:4px;padding:4px 0 6px}.kr{gap:4px}.bar{padding:6px 2px 4px}.stat{padding:3px 10px}.lvc{padding:5px 10px 6px}.mrow,.hrow{padding-bottom:4px}}
 #app{overflow-y:auto}
@@ -1337,6 +1355,7 @@ if(!P.st&&!P.sm){ // first run with per-length stats: earlier games count as 5-l
 if(!P.sm){P.sm={n:P.st,h:{},b:{}};delete P.st}
 ['streak','best','wins','games','dist'].forEach(k=>delete P[k]);
 const MODES=['n','h','b'],MN={n:'Normal',h:'Hard',b:'Blind'};
+if(!Array.isArray(P.gl))P.gl=[];   // game log, one row per finished game from now on: [time, length, mode, won(1/0), guesses, solve ms (0 = unknown), hints]
 const stM=(m,L)=>{const o=P.sm[m]||(P.sm[m]={});return o[L]||(o[L]={g:0,w:0,best:0,streak:0,dist:{}})};
 const stL=L=>stM('n',L);
 const sum=k=>MODES.reduce((a,m)=>a+LENS.reduce((b,L)=>b+stM(m,L)[k],0),0);
@@ -2018,6 +2037,7 @@ $('#swKs').addEventListener('click',()=>{P.ksOff=P.ksOff?0:1;save();ksApply();to
 function type(ch){
   if(busy||spAuto||S.over||S.pos>=S.L)return;
   if(S.cu&&S.cu.sp&&S.cu.roll&&!S.cu.fk)S.cu.fk=Date.now();   // rolling runs time a word from its first key
+  if(!S.cu&&!S.fk)S.fk=Date.now();   // normal games: the solve timer starts at the first key
   const c=S.pos,r=S.gs.length;if(S.cur[c]){P.cnt.edit++;save();ev2(null)}S.cur[c]=ch;SFX.key();navigator.vibrate&&navigator.vibrate(6);
   let n=c+1;while(n<S.L&&S.cur[n])n++;S.pos=n;showCur();
   act().forEach(b=>{const t=tile(b,r,c);t.classList.remove('f');void t.offsetWidth;t.classList.add('f')})}
@@ -2047,7 +2067,7 @@ async function submit(auto){
   if(!okw){busy=false;if(!S.cu){P.cnt.inv++;save();ev2(null)}return bad('Not in word list')}
   if(S.over){busy=false;return}
   const r=S.gs.length,A=act();
-  S.cur=Array(S.L).fill('');S.pos=0;S.gs.push(g);if(S.cu&&S.cu.sp)S.cu.tg=Date.now();
+  S.cur=Array(S.L).fill('');S.pos=0;S.gs.push(g);if(S.cu&&S.cu.sp)S.cu.tg=Date.now();if(!S.cu)S.te=Date.now();   // te = the moment the last guess was accepted
   A.forEach(b=>paint(b,r,g,true));
   await sleep(auto?0:(P.fast?40:S.L*130+420));
   keys();
@@ -2141,6 +2161,7 @@ async function finish(won,g,A,sk){
   A.filter(b=>S.ans[b]==g).forEach(b=>{for(let c=0;c<S.L;c++){const t=tile(b,S.gs.length-1,c);t.style.setProperty('--i',c);t.classList.remove('flip');t.classList.add('bounce')}});
   const n=S.gs.length,q=stM(S.mode||'n',S.L),ctx={won,n,G:S.G,L:S.L,prevLoss:P.cnt.last=='l',hinted:(S.hn||0)>0,m:S.mode||'n',sec:S.t0?(Date.now()-S.t0)/1000:null,hr:new Date().getHours()},paid=S.hn||0,lv0=lvInfo(P.xp);let gain=null,dsf=false;
   q.g++;q.ts=Date.now();
+  if(!S.logged){S.logged=1;let ms=(!S.tx&&!sk&&S.fk&&S.te)?S.te-S.fk-(S.hz||0):0;if(ms<300||ms>36e5)ms=0;glAdd([Date.now(),S.L,S.mode||'n',won?1:0,n,Math.round(ms),S.hn||0])}   // log each finished game once
   if(won){dsf=dsWin();q.w++;q.streak++;if(q.streak>q.best)q.best=q.streak;q.dist[n]=(q.dist[n]||0)+1;gain=winXp(S.L,n,S.G,q.streak,paid,S.mode||'n');P.xp+=gain.total;confetti();SFX.win()}else{q.streak=0;SFX.lose()}
   P.cnt.last=won?'w':'l';
   if(won&&!S.cu){const tw=sum('w');if((tw==1&&!P.bm)||(tw>=5&&P.bm===1))bmDue=true}
@@ -3291,14 +3312,112 @@ function aggr(sm,len,mode){
   let g=0,w=0,b=0,sk=0;const d={};
   (mode=='all'?MODES:[mode]).forEach(m=>(len=='all'?LENS:[+len]).forEach(L=>{const x=(sm&&sm[m]&&sm[m][L])||{};g+=x.g||0;w+=x.w||0;b=Math.max(b,x.best||0);sk=Math.max(sk,x.streak||0);for(const k in (x.dist||{}))d[k]=(d[k]||0)+x.dist[k]}));
   return{g:Math.max(g,w),w,b,sk,d}}
+// ===== Advanced statistics =====
+// Built from the existing per-mode / per-length records (P.sm) plus the game log (P.gl) that is filled from now on.
+// Nothing here changes how stats are recorded; older games are in the totals but have no timeline or time.
+let pTm='win',pTr='30';
+const GL_MAX=4000;
+function glAdd(r){if(!Array.isArray(P.gl))P.gl=[];P.gl.push(r);if(P.gl.length>GL_MAX)P.gl.splice(0,P.gl.length-GL_MAX)}
+let hidAt=0;   // time away from the tab is not counted in a solve time
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt){if(S&&!S.cu&&S.fk&&!S.over)S.hz=(S.hz||0)+(Date.now()-hidAt);hidAt=0}});
+const glRows=(len,mode)=>(Array.isArray(P.gl)?P.gl:[]).filter(r=>(len=='all'||r[1]==+len)&&(mode=='all'||r[2]==mode));
+const fmtM=ms=>{const t=Math.round(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const avgG=d=>{let w=0,t=0;for(const k in d){const c=d[k]||0;w+=c;t+=(+k)*c}return w?t/w:null};
+const timed=rows=>rows.filter(r=>r[3]==1&&r[5]>0).map(r=>r[5]);
+const avgOf=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const dayKey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const QH=t=>`<button class="qh" type="button" data-h="${t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/\n/g,'&#10;')}" aria-label="What is this?" aria-expanded="false">?</button>`;
+const SH=(t,h)=>`<h3 class="sh">${t} ${QH(h)}</h3>`;
+const DAYMS=864e5;
+function ovBuckets(rows,range){
+  const n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();let start,step='day';
+  if(range=='7')start=today-6*DAYMS;else if(range=='30')start=today-29*DAYMS;
+  else{if(!rows.length)return{step,list:[]};const f=new Date(rows[0][0]);start=new Date(f.getFullYear(),f.getMonth(),f.getDate()).getTime();const span=(today-start)/DAYMS;step=span>400?'month':span>60?'week':'day'}
+  const bs=ts=>{const d=new Date(ts),x=new Date(d.getFullYear(),d.getMonth(),d.getDate());if(step=='week')x.setDate(x.getDate()-((x.getDay()+6)%7));if(step=='month')x.setDate(1);return x.getTime()};
+  const keys=[];let cur=bs(start);const end=bs(today);
+  while(cur<=end&&keys.length<500){keys.push(cur);const d=new Date(cur);if(step=='day')d.setDate(d.getDate()+1);else if(step=='week')d.setDate(d.getDate()+7);else d.setMonth(d.getMonth()+1);cur=d.getTime()}
+  const map=new Map(keys.map(k=>[k,{k,g:0,w:0,gu:0}]));
+  rows.filter(r=>r[0]>=start).forEach(r=>{const b=map.get(bs(r[0]));if(!b)return;b.g++;if(r[3]==1){b.w++;b.gu+=r[4]}});
+  return{step,list:keys.map(k=>map.get(k))}}
+const ovVal=(b,m)=>m=='win'?(b.g?b.w/b.g*100:null):m=='avg'?(b.w?b.gu/b.w:null):b.g;
+function ovSvg(list,m){
+  const W=340,H=136,L=32,R=8,T=10,B=22,iw=W-L-R,ih=H-T-B,n=list.length,vals=list.map(b=>ovVal(b,m));
+  let lo=0,hi=100,fmt=v=>Math.round(v)+'%';
+  if(m=='avg'){lo=1;hi=Math.max(4,Math.ceil(Math.max(...vals.filter(v=>v!=null))));fmt=v=>v.toFixed(1)}
+  if(m=='games'){hi=Math.max(1,...vals);hi=hi<=4?4:Math.ceil(hi/2)*2;fmt=v=>String(Math.round(v))}
+  const y=v=>T+ih-(v-lo)/(hi-lo)*ih,xl=i=>m=='games'?L+(i+.5)*iw/n:(n==1?L+iw/2:L+i/(n-1)*iw);
+  const dl=k=>new Date(k).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  let s=`<svg class="achs" viewBox="0 0 ${W} ${H}" role="img" aria-label="${m=='win'?'Win rate':m=='avg'?'Average guesses':'Games played'} over time">`;
+  [lo,(lo+hi)/2,hi].forEach(v=>{s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text x="${L-5}" y="${(y(v)+3).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`});
+  if(m=='games'){const bw=Math.max(2,Math.min(22,iw/n*.7));list.forEach((b,i)=>{if(b.g)s+=`<rect class="br" x="${(xl(i)-bw/2).toFixed(1)}" y="${y(b.g).toFixed(1)}" width="${bw.toFixed(1)}" height="${(T+ih-y(b.g)).toFixed(1)}" rx="2"><title>${dl(b.k)}: ${b.g} game${b.g>1?'s':''}</title></rect>`})}
+  else{const pts=vals.map((v,i)=>v==null?null:[xl(i),y(v),i]).filter(Boolean);
+    s+=`<polyline class="ln" points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
+    pts.forEach(p=>{const b=list[p[2]];s+=`<circle class="dt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${n>40?2:3}"><title>${dl(b.k)}: ${fmt(vals[p[2]])} (${b.g} game${b.g>1?'s':''})</title></circle>`})}
+  return s+`<text x="${L}" y="${H-5}">${dl(list[0].k)}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${dl(list[n-1].k)}</text></svg>`}
+function overTimeHtml(rows){
+  const tabs=(items,cur,attr)=>`<div class="tabs s">${items.map(([v,l])=>`<button type="button" ${attr}="${v}" class="${v==cur?'on':''}">${l}</button>`).join('')}</div>`;
+  let h=`<div class="atb">${tabs([['win','Win rate'],['avg','Avg guesses'],['games','Games']],pTm,'data-tm')}${tabs([['7','7 days'],['30','30 days'],['all','All time']],pTr,'data-tr')}</div>`;
+  const {list}=ovBuckets(rows,pTr),act=list.filter(b=>b.g>0).length,g=list.reduce((t,b)=>t+b.g,0),w=list.reduce((t,b)=>t+b.w,0);
+  const ok=pTm=='games'?act>=1:(pTm=='win'?act>=2:list.filter(b=>b.w>0).length>=2);
+  if(!ok)return h+'<p class="note">Not enough games in this period yet. Play on a few more days and a trend will appear here.</p>';
+  h+=`<div class="at ch">${ovSvg(list,pTm)}</div>`;
+  const gu=list.reduce((t,b)=>t+b.gu,0);
+  h+=`<p class="note">${g} game${g>1?'s':''} in this period · ${Math.round(w/g*100)}% won${w?' · '+(gu/w).toFixed(1)+' guesses per win':''}</p>`;
+  return h}
+function recsHtml(s0,a,rows){
+  const R=[];
+  R.push(['Longest win streak',a.b?a.b+(a.b>1?' wins':' win'):'–']);
+  const mk=Object.keys(a.d).map(Number).filter(k=>a.d[k]>0).sort((x,y)=>x-y)[0];
+  R.push(['Fewest guesses',mk?mk+(mk>1?' guesses':' guess')+(a.d[mk]>1?' ('+a.d[mk]+' times)':''):'–']);
+  if(s0.own){
+    const f=rows.filter(r=>r[3]==1&&r[5]>0).reduce((b,r)=>!b||r[5]<b[5]?r:b,null);
+    R.push(['Fastest solve',f?fmtM(f[5])+' · '+f[4]+(f[4]>1?' guesses':' guess')+' · '+f[1]+' letters':'–']);
+    const dm={};rows.forEach(r=>{const k=dayKey(r[0]);dm[k]=(dm[k]||0)+1});
+    const bd=Object.entries(dm).sort((x,y)=>y[1]-x[1]||y[0].localeCompare(x[0]))[0];
+    R.push(['Most games in a day',bd?bd[1]+' · '+new Date(bd[0]+'T00:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'–']);
+    R.push(['Longest daily streak',P.ds&&P.ds.best?P.ds.best+(P.ds.best>1?' days':' day'):'–'])}
+  return '<div class="at">'+R.map(([k,v])=>`<div class="arc"><span>${k}</span><b>${v}</b></div>`).join('')+'</div>'}
+function insightsHtml(s0){
+  const sm=s0.sm,tot=aggr(sm,'all','all'),L=[];
+  if(tot.g<10)return '<p class="note">Insights appear once you have played about 10 games.</p>';
+  const rt=x=>Math.round(x*100);
+  const lens=LENS.map(l=>Object.assign({l},aggr(sm,l,'all'))).filter(x=>x.g>=10).map(x=>Object.assign(x,{r:x.w/x.g})).sort((a,b)=>b.r-a.r);
+  if(lens.length>=2&&lens[0].r-lens[1].r>=.03)L.push(`Your strongest word length is <b>${lens[0].l} letters</b>. You win ${rt(lens[0].r)}% of ${lens[0].g} games.`);
+  const mds=MODES.map(m=>Object.assign({m},aggr(sm,'all',m))).filter(x=>x.g>=10).map(x=>Object.assign(x,{r:x.w/x.g})).sort((a,b)=>b.r-a.r);
+  if(mds.length>=2&&mds[0].r-mds[1].r>=.03)L.push(`You win most often in <b>${MN[mds[0].m]}</b> mode (${rt(mds[0].r)}% of ${mds[0].g} games).`);
+  if(tot.w>=10){let bk=null;for(const k in tot.d)if(!bk||tot.d[k]>tot.d[bk])bk=k;L.push(`Your most common result is a win in <b>${bk} guess${bk>1?'es':''}</b>, about ${rt(tot.d[bk]/tot.w)}% of your wins.`)}
+  if(s0.own){
+    const gl=P.gl||[];
+    if(gl.length>=40){const wr=a=>a.filter(r=>r[3]==1).length/a.length*100,last=gl.slice(-20),prev=gl.slice(-40,-20),d=Math.round(wr(last)-wr(prev));
+      L.push(d>=5?`Your win rate is <b>up ${d} points</b> over your last 20 games (${Math.round(wr(last))}% compared with ${Math.round(wr(prev))}% before).`:d<=-5?`Your win rate is <b>down ${-d} points</b> over your last 20 games (${Math.round(wr(last))}% compared with ${Math.round(wr(prev))}% before).`:`Your win rate has been <b>steady</b> over your last 20 games (${Math.round(wr(last))}%).`)}
+    const sp=LENS.map(l=>{const t=timed(glRows(l,'all'));return{l,n:t.length,a:avgOf(t)}}).filter(x=>x.n>=5).sort((a,b)=>a.a-b.a);
+    if(sp.length>=2)L.push(`You solve fastest with <b>${sp[0].l} letters</b>, averaging ${fmtM(sp[0].a)} a win.`)}
+  if(!L.length)return '<p class="note">No clear pattern yet. Keep playing and your habits will show up here.</p>';
+  return '<div class="at">'+L.map(t=>`<div class="ai2">${t}</div>`).join('')+'</div>'}
 function statsHtml(s0){
-  const a=aggr(s0.sm,pLen,pMode),rate=a.g?Math.round(a.w/a.g*100)+'%':'0%';
-  const cards=s0.own?[[a.g,'Games'],[a.w,'Wins'],[rate,'Win rate'],[a.sk,'Streak'],[a.b,'Best']]:[[a.g,'Games'],[a.w,'Wins'],[rate,'Win rate'],[a.b,'Best streak']];
+  const own=s0.own,a=aggr(s0.sm,pLen,pMode),rate=a.g?Math.round(a.w/a.g*100)+'%':'0%',rows=own?glRows(pLen,pMode):[],tm=timed(rows),ag=avgG(a.d);
+  const cards=own?[[a.g,'Games · '+a.w+' won'],[rate,'Win rate'],[ag?ag.toFixed(1):'–','Avg guesses'],[tm.length?fmtM(avgOf(tm)):'–','Avg time'],[a.sk,'Streak'],[a.b,'Best streak']]:[[a.g,'Games · '+a.w+' won'],[rate,'Win rate'],[ag?ag.toFixed(1):'–','Avg guesses'],[a.b,'Best streak']];
   const top=Math.max(pLen=='all'?7:+pLen+1,...Object.keys(a.d).map(Number)),mx=Math.max(1,...Object.values(a.d));
   const BC=ramp().bars;
   let h='<div class="lrow"><span>Mode</span><div class="tabs" id="pmode">'+['all','n','h','b'].map(m=>`<button data-pm="${m}" class="${m==pMode?'on':''}">${m=='all'?'All':MN[m]}</button>`).join('')+'</div></div><div class="lrow"><span>Word length</span><div class="tabs" id="plen">'+['all',4,5,6].map(l=>`<button data-pl="${l}" class="${l==pLen?'on':''}">${l=='all'?'All':l}</button>`).join('')+'</div></div>';
-  h+='<div class="sg">'+cards.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')+'</div><h3 class="sh">Guesses per win</h3>';
-  for(let i=1;i<=top;i++){const n=a.d[i]||0;h+=`<div class="db"><span>${i}</span><i class="${n?'on':''}" style="width:${n?Math.max(10,n/mx*100):6}%${n?';background:'+BC[Math.min(i,7)-1]+';color:'+onCol(BC[Math.min(i,7)-1]):''}">${n||''}</i></div>`}
+  h+=SH('Overview','Games:: every finished game, wins and losses. A game you leave unfinished is not counted.\nWin rate:: wins divided by games, so losses count.\nAvg guesses:: only for games you won.'+(own?'\nAvg time:: from your first key press to the Enter that wins the game. Time away from the tab is not counted. Only games played since timing was added have a time.':''));
+  h=h.replace('<h3 class="sh">','<h3 class="sh" style="margin-top:18px">');
+  h+=`<div class="sg ${own?'c3':'c2'}">`+cards.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')+'</div>';
+  h+=SH('Guesses per win','How many of your wins took 1, 2, 3 or more guesses. The longest bar is your most common result.');
+  for(let i=1;i<=top;i++){const n=a.d[i]||0,mc=n>0&&n==mx;h+=`<div class="db"><span>${i}</span><i class="${n?'on':''}" style="width:${n?Math.max(10,n/mx*100):6}%${n?';background:'+BC[Math.min(i,7)-1]+';color:'+onCol(BC[Math.min(i,7)-1]):''}">${mc?'<em class="mcl">most common</em>':''}${n||''}</i></div>`}
+  // by word length (follows the mode filter) and by mode (follows the length filter); every row is a button that sets that filter
+  const tbl=(title,help,head,items,cols)=>SH(title,help)+`<div class="at" style="--c:${cols}"><div class="atr ath">${head.map((x,i)=>`<span>${x}</span>`).join('')}</div>${items}</div>`;
+  const rowH=(attr,val,sel,label,g,w,d,bt)=>`<button type="button" class="atr${sel?' on':''}${g?'':' z'}" ${attr}="${sel?'all':val}" aria-pressed="${sel}"><span>${label}</span><span>${g||'–'}</span><span>${g?Math.round(w/g*100)+'%':'–'}</span><span>${avgG(d)?avgG(d).toFixed(1):'–'}</span>${own?`<span>${bt?fmtM(bt):'–'}</span>`:''}</button>`;
+  const head=['',  'Games','Win rate','Avg guesses'].concat(own?['Best time']:[]);
+  const bestT=(len,mode)=>{const t=timed(glRows(len,mode));return t.length?Math.min(...t):0};
+  h+=tbl('By word length','Win rate and guesses for each word length, using the mode filter above.\nTap a row to look at that length in every section. Tap it again to see all lengths.'+(own?'\nBest time:: your fastest win.':''),head,LENS.map(L=>{const x=aggr(s0.sm,L,pMode);return rowH('data-pl',L,pLen==L,L+' letters',x.g,x.w,x.d,own?bestT(L,pMode):0)}).join(''),own?4:3);
+  h+=tbl('By game mode','Win rate and guesses for each mode, using the word length filter above.\nTap a row to look at that mode in every section. Tap it again to see all modes.'+(own?'\nBest time:: your fastest win.':''),head,MODES.map(m=>{const x=aggr(s0.sm,pLen,m);return rowH('data-pm',m,pMode==m,MN[m],x.g,x.w,x.d,own?bestT(pLen,m):0)}).join(''),own?4:3);
+  h+=SH('Personal records','Records follow the filters above.\nFastest solve:: your quickest win by the timer.\nMost games in a day:: counted by your own calendar day.\nLongest daily streak:: days in a row you played.')+recsHtml(s0,a,rows);
+  if(own){
+    h+=SH('Performance over time','Win rate:: wins divided by games in each period.\nAvg guesses:: wins only. Lower is better.\nGames:: how many you finished.\nThe timeline starts from the first game played after this feature was added. Older games are only in your totals.');
+    h+=overTimeHtml(rows);
+    if(aggr(s0.sm,'all','all').g>(P.gl||[]).length)h+='<p class="note">Games from before this timeline existed are counted in your totals but cannot be placed on the timeline.</p>'}
+  h+=SH('Insights','Worked out from '+(own?'all your games':'this player\'s games')+', ignoring the filters. A pattern only appears when at least 10 games are behind it.')+insightsHtml(s0);
   return h}
 function achHtml(s0){
   const cats=[...new Set(ACH.map(a=>a.c))],got=ACH.filter(a=>s0.ach[a.id]).length,gm=!!s0.ach.master;
@@ -3337,6 +3456,7 @@ function renderProfile(){
 $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pTab=b.dataset.p;renderProfile()});
 $('#pStats').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;pLen=b.dataset.pl;renderProfile()});
 $('#pStats').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;pMode=b.dataset.pm;renderProfile()});
+$('#pStats').addEventListener('click',e=>{const b=e.target.closest('[data-tm],[data-tr]');if(!b)return;if(b.dataset.tm)pTm=b.dataset.tm;if(b.dataset.tr)pTr=b.dataset.tr;renderProfile()});
 $('#pBack').onclick=()=>{PV=null;location.hash='leaderboard';view('leaderboard')};
 async function openPlayer(k,name){
   if(P.name&&k==P.name.toLowerCase())return goProfile();
@@ -3410,7 +3530,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 // ---- start ----
 function restoreNormal(){
   const g=LS.get('wb_g',null);
-  if(g&&g.ans&&g.L==P.L&&g.N==1&&g.G==g.L+1&&(g.mode||'n')==P.mode&&g.ans.every(a=>a.length==g.L)){g.cur=Array(g.L).fill('');g.pos=0;g.hn=g.hn||0;if(g.hp==null)g.hp=-1;S=g;render()}else newGame()}
+  if(g&&g.ans&&g.L==P.L&&g.N==1&&g.G==g.L+1&&(g.mode||'n')==P.mode&&g.ans.every(a=>a.length==g.L)){g.cur=Array(g.L).fill('');g.pos=0;g.hn=g.hn||0;if(g.hp==null)g.hp=-1;g.tx=(g.fk||g.gs.length)?1:0;g.fk=0;g.hz=0;S=g;render()/* a game resumed after a reload has no reliable time */}else newGame()}
 (function init(){
   P.N=1;if(![4,5,6].includes(+P.L))P.L=5;if(!MODES.includes(P.mode))P.mode='n';
   let lkn=null,lkc=null;
