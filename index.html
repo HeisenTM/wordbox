@@ -3167,8 +3167,8 @@ async function doRestore(n,c){
     if(!r.ok)throw 0;
     if(await r.json()!==true)return{err:'Hmm, that name and code do not match. Check for typos and try again.'};
     const s=await(await fetch(`${DB}/scores/${k}.json`,{cache:'no-store'})).json(),pr=await(await fetch(`${DB}/profiles/${k}.json`,{cache:'no-store'})).json();
-    P.name=(s&&s.name)||n;P.rc=1;P.rcv=c;mergeRemote(s,pr);synced=true;lastPull=Date.now();
-    save();stats();dsUi();themeUi();navLabel();pushScore();
+    P.name=(s&&s.name)||n;P.rc=1;P.rcv=c;mergeRemote(s,pr);synced=true;lastPull=Date.now();glReady=false;
+    save();stats();dsUi();themeUi();navLabel();pushScore();glPull();
     return{ok:1}
   }catch{return{err:'Could not reach the board. Try again in a moment.'}}}
 $('#rf').addEventListener('submit',async e=>{
@@ -3320,11 +3320,11 @@ const GL_MAX=4000;
 function glAdd(r){if(!Array.isArray(P.gl))P.gl=[];P.gl.push(r);if(P.gl.length>GL_MAX)P.gl.splice(0,P.gl.length-GL_MAX);glDirty=true;glSched()}
 // Game history sync. It lives in its own small node (gamelogs/<name>), packed as text, so viewing a profile never downloads it.
 // Devices merge by union (same game = same time, length and mode), nothing is ever removed, and a missing or odd value is ignored.
-const GL_SYNC=1500;let glDirty=false,glT=0;
+const GL_SYNC=GL_MAX;let glDirty=false,glT=0,glReady=false;   // glReady: the online history has been read and merged in this session, so uploading can never overwrite it
 const glKey=r=>r[0]+'|'+r[1]+'|'+r[2];
 const glPack=rows=>rows.slice(-GL_SYNC).map(r=>[r[0].toString(36),r[1],r[2],r[3],r[4],(r[5]||0).toString(36)].join(',')).join(';');
 function glUnpack(str){
-  if(typeof str!='string'||str.length>6e4)return[];const out=[];
+  if(typeof str!='string'||str.length>12e4)return[];const out=[];
   for(const x of str.split(';')){const a=x.split(',');if(a.length<5)continue;
     const r=[parseInt(a[0],36),+a[1],a[2],+a[3],+a[4],parseInt(a[5]||'0',36)||0,0];
     if(Number.isFinite(r[0])&&r[0]>1.5e12&&r[0]<4.2e12&&LENS.includes(r[1])&&MODES.includes(r[2])&&(r[3]===0||r[3]===1)&&Number.isInteger(r[4])&&r[4]>=0&&r[4]<=10&&r[5]>=0&&r[5]<=36e5)out.push(r)}
@@ -3334,18 +3334,21 @@ function glMerge(remote){
   remote.forEach(r=>{if(!have.has(glKey(r))){have.set(glKey(r),r);added++}});
   const all=[...have.values()].sort((a,b)=>a[0]-b[0]);if(all.length>GL_MAX)all.splice(0,all.length-GL_MAX);
   P.gl=all;return added}
-async function glPull(){
-  if(!DB||!P.name)return;
-  try{const r=await fetch(`${DB}/gamelogs/${P.name.toLowerCase()}.json`,{cache:'no-store'});if(!r.ok)return;
+async function glPull(){   // true when the online history (or its absence) was read successfully
+  if(!DB||!P.name)return false;
+  try{const r=await fetch(`${DB}/gamelogs/${P.name.toLowerCase()}.json`,{cache:'no-store'});if(!r.ok)return false;
     const v=await r.json(),rem=glUnpack(v),added=glMerge(rem);
-    const known=new Set(rem.map(glKey));if((P.gl||[]).some(x=>!known.has(glKey(x)))){glDirty=true;glSched()}
-    if(added){save();const pv=$('#prs');if(pv&&!pv.hidden&&!PV)renderProfile()}}catch{}}
+    glReady=true;   // a missing node (null) also counts: there is nothing online to overwrite
+    const known=new Set(rem.map(glKey));if((P.gl||[]).some(x=>!known.has(glKey(x)))){glDirty=true;glSched()}   // local games the server does not have yet
+    if(added){save();const pv=$('#prs');if(pv&&!pv.hidden&&!PV)renderProfile()}
+    return true}catch{return false}}
 async function glPush(){
   if(!DB||!P.name||!glDirty||!(P.gl||[]).length)return;
-  if(!synced){syncPull().then(ok=>{if(ok)glPush()});return}
-  try{const r=await fetch(`${DB}/gamelogs/${P.name.toLowerCase()}.json`,{method:'PUT',body:JSON.stringify(glPack(P.gl)),keepalive:true});if(r.ok)glDirty=false}catch{}}
+  if(!glReady){if(!await glPull())return;if(!glDirty)return}   // never upload before the online history has been merged in
+  try{let body=JSON.stringify(glPack(P.gl));
+    const r=await fetch(`${DB}/gamelogs/${P.name.toLowerCase()}.json`,body.length<6e4?{method:'PUT',body,keepalive:true}:{method:'PUT',body});if(r.ok)glDirty=false}catch{}}
 function glSched(){if(!DB||!P.name)return;clearTimeout(glT);glT=setTimeout(glPush,20000)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&glDirty)glPush()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&glDirty&&glReady)glPush()});
 let hidAt=0;   // time away from the tab is not counted in a solve time
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt){if(S&&!S.cu&&S.fk&&!S.over)S.hz=(S.hz||0)+(Date.now()-hidAt);hidAt=0}});
 const glRows=(len,mode)=>(Array.isArray(P.gl)?P.gl:[]).filter(r=>(len=='all'||r[1]==+len)&&(mode=='all'||r[2]==mode));
