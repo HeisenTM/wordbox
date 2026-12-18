@@ -2363,7 +2363,8 @@ const TF_SYS='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',TF_MONO='ui-
 const TF_BEV=[[4,4,0,'rgba(255,255,255,.42)'],[-4,-4,0,'rgba(0,0,0,.3)']];   // arcade bevel, drawn bottom layer first
 const TF_CHALK='"Bradley Hand","Segoe Print","Chalkboard SE","Marker Felt","Comic Sans MS","Comic Neue",cursive';
 const TFX={
-  classic:{},
+  classic:{ff:'Quantico,Goldman,system-ui,sans-serif',fw:700,fs:.54,r:{f:.1},
+    g:{ins:[[0,1,0,'rgba(255,255,255,.2)'],[0,-3,0,'rgba(0,0,0,.2)']]},y:{ins:[[0,1,0,'rgba(255,255,255,.2)'],[0,-3,0,'rgba(0,0,0,.2)']]},a:{ins:[[0,1,0,'rgba(255,255,255,.05)'],[0,-3,0,'rgba(0,0,0,.25)']]}},
   terminal:{ff:TF_MONO,g:{out:[[0,0,14,'rgba(0,214,90,.35)']]}},
   paper:{ff:TF_SERIF},
   blueprint:{r:{px:3}},
@@ -2420,7 +2421,7 @@ function tfOver(x,ov,a,b,w,h,s,C){
     x.save();x.translate(a+w/2,b+h/2);x.rotate(th-Math.PI/2);x.fillStyle=C(c);for(let p=-len/2+f*s;p<len/2;p+=per*s)x.fillRect(p,-len,(e-f)*s,len*2);x.restore()}
   else if(ov.line){const [x1,y1,x2,y2,lw,c]=ov.line;x.save();x.strokeStyle=C(c);x.lineWidth=lw*s;x.beginPath();x.moveTo(a+x1*w,b+y1*h);x.lineTo(a+x2*w,b+y2*h);x.stroke();x.restore()}}
 function drawTileFx(x,a,b,t,st,ch,V){
-  const fx=TFX[tidNow()]||TFX.classic,s=t/64,base={g:{bg:'var(--g)',col:'var(--tg)'},y:{bg:'var(--y)',col:'var(--tg)'},a:{bg:'var(--a)',col:'var(--mut)'}}[st],
+  const fx0=TFX[tidNow()]||TFX.classic,fx=drawTileFx.fxo?drawTileFx.fxo(fx0):fx0,s=t/64,base={g:{bg:'var(--g)',col:'var(--tg)'},y:{bg:'var(--y)',col:'var(--tg)'},a:{bg:'var(--a)',col:'var(--mut)'}}[st],
     o=Object.assign({bw:fx.bw||2,out:[],ins:[],ov:[],bc:null,tsh:null},base,fx.all||{},fx[st]||{}),
     C=c=>typeof c=='string'&&c.startsWith('var(--')?V('--'+c.slice(6,-1)):c,bw=o.bw*s,R=fx.r||{f:.18},
     rad=R.irr?R.irr.map(([rx,ry])=>[rx*s,ry*s]):Array(4).fill(R.px!=null?[R.px*s,R.px*s]:[R.f*t,R.f*t]),
@@ -2463,7 +2464,7 @@ function drawThemeBg(x,W,H){
     for(let i=-14;i<=14;i++){x.beginPath();x.moveTo(W/2+i*14,hz);x.lineTo(W/2+i*130,H);x.stroke()}for(let k=1;k<9;k++){const y=hz+(H-hz)*Math.pow(k/9,2);x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}}
 }
 async function drawCard(){
-  try{await document.fonts.load('700 40px Goldman')}catch{}
+  try{await Promise.all([document.fonts.load('700 40px Goldman'),document.fonts.load('700 40px Quantico')])}catch{}
   const V=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),A=(h,al)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${al})`};
   const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const won=S.gs.includes(S.ans[0]),n=S.gs.length,col={g:V('--g'),y:V('--y'),a:V('--a')};
@@ -2508,11 +2509,11 @@ async function shRender(){
 $('#shOc').onclick=()=>{const on=$('#shOc').getAttribute('aria-checked')!='true';$('#shOc').setAttribute('aria-checked',on?'true':'false');if(shSrc&&shSrc.opt)LS.set(shSrc.opt.key,on);shRender()};
 const closeShare=()=>{$('#shr').hidden=true};
 $('#shB').onclick=async()=>{
-  if(!shFile)return;P.cnt.shares++;save();ev2(null);const mode=$('#shB').dataset.mode;
+  if(!shFile)return;if(!shSrc.nostat){P.cnt.shares++;save();ev2(null)}const mode=$('#shB').dataset.mode;
   if(mode=='share'){try{await navigator.share({files:[shFile],text:shSrc.text(shAdv())})}catch{}return}
   if(mode=='copy'){try{await navigator.clipboard.write([new ClipboardItem({'image/png':shBlob})]);toast('Image copied');return}catch{}}
   const a=document.createElement('a');a.href=shUrl;a.download=shSrc.file;document.body.appendChild(a);a.click();a.remove();toast(mode=='copy'?'Could not copy, image saved instead':'Image saved')};
-$('#shT').onclick=async()=>{P.cnt.shares++;save();ev2(null);try{await navigator.clipboard.writeText(shSrc.text(shAdv()));toast('Text copied')}catch{}};
+$('#shT').onclick=async()=>{if(!shSrc.nostat){P.cnt.shares++;save();ev2(null)}try{await navigator.clipboard.writeText(shSrc.text(shAdv()));toast('Text copied')}catch{}};
 $('#shX').onclick=closeShare;$('#shr').addEventListener('click',e=>{if(e.target.id=='shr')closeShare()});
 $('#eShare').onclick=$('#aShare').onclick=()=>openShare();
 const openHow=()=>{
@@ -3152,7 +3153,7 @@ function cardFoot(x,W,V,H){x.textAlign='center';x.fillStyle=V('--mut');x.font='5
   x.fillText(((location.host||'wordbox')+location.pathname.replace(/index\.html$/,'')).replace(/\/$/,''),W/2,H?H-34:1316)}
 // ----- profile stats card -----
 async function drawProfileCard(s0,adv){
-  try{await document.fonts.load('700 40px Goldman')}catch{}
+  try{await Promise.all([document.fonts.load('700 40px Goldman'),document.fonts.load('700 40px Quantico')])}catch{}
   const gm=!!(s0.ach&&s0.ach.master),own=s0.own,nm=own?(P.name||'Player'):(s0.name||'Player');
   const a=aggr(s0.sm,pLen,pMode),rate=a.g?Math.round(a.w/a.g*100):0,xi=lvInfo(s0.xp);
   // stat tiles (the advanced version adds average guesses, average time and fastest solve)
@@ -3223,7 +3224,7 @@ function advLines(s0,a){
 $('#pSh').onclick=()=>{const s0=subj();openShare({draw:adv=>drawProfileCard(s0,adv),text:adv=>profileText(s0,adv),file:'wordbox-stats.png',alt:'Your wordbox stats card',opt:{key:'wb_shadv',label:'Include advanced stats',help:'Adds average guesses, average time, the fastest solve, win rate for each word length and a 30-day win-rate chart to the picture. The picture gets taller. Your choice is remembered.'}})};
 // ----- speedrun result card -----
 async function drawSpeedCard(c){
-  try{await document.fonts.load('700 40px Goldman')}catch{}
+  try{await Promise.all([document.fonts.load('700 40px Goldman'),document.fonts.load('700 40px Quantico')])}catch{}
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   const st=c.st,g=c.cfg,rs=c.res,n=rs.length,pbx=st.newPb||st.first,aw=spAw(g),oy=aw.length?58:0;
   const {V,A}=cardBase(x,W,H,pbx?'#e0ad1f':(st.perfect?null:V0('--y')));
@@ -3785,6 +3786,46 @@ function awRender(anim){const A=AW;if(!A)return;
     setTimeout(()=>{try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch{}},A.why=='forced'||anim?500:0)}}
 function awShareText(){const A=AW,n=awScore(A),E={r:'\u{1F7E5}',y:'\u{1F7E8}',a:'\u2B1B'};
   return 'wordbox reversdle'+(A.m=='h'?' (Hard)':'')+' \u00b7 dodged for '+n+' guess'+(n==1?'':'es')+'\n\n'+A.gs.map(g=>g.fb.map(f=>E[f]).join('')).join('\n')+'\n\n'+location.origin+location.pathname+'#reversdle'}
+// ---- Reversdle share card (same look and theme system as the other cards) ----
+function awRedMat(deg){const th=deg*Math.PI/180,c=Math.cos(th),n=Math.sin(th),sa=1.6,br=.9,
+  H=[[.213+c*.787-n*.213,.715-c*.715-n*.715,.072-c*.072+n*.928],[.213-c*.213+n*.143,.715+c*.285+n*.14,.072-c*.072-n*.283],[.213-c*.213-n*.787,.715-c*.715+n*.715,.072+c*.928+n*.072]],
+  S=[[.213+.787*sa,.715-.715*sa,.072-.072*sa],[.213-.213*sa,.715+.285*sa,.072-.072*sa],[.213-.213*sa,.715-.715*sa,.072+.928*sa]],
+  mul=(a,b)=>a.map(r=>[0,1,2].map(j=>r[0]*b[0][j]+r[1]*b[1][j]+r[2]*b[2][j]));
+  return mul(mul([[br,0,0],[0,br,0],[0,0,br]],S),H)}
+// a red tile = this theme's own green tile (shape, glow, texture) with the same hue shift the page uses
+function awRedTile(x,a,b,t,ch,V){
+  if(tidNow()=='news'){drawTileFx.fxo=f=>Object.assign({},f,{g:Object.assign({},f.g,{bg:'#a8231b',col:'#fff'})});
+    try{drawTileFx(x,a,b,t,'g',ch,V)}finally{drawTileFx.fxo=null}return}
+  const pad=Math.ceil(t*.6),sz=t+pad*2,oc=document.createElement('canvas');oc.width=oc.height=sz;const ox=oc.getContext('2d');
+  drawTileFx(ox,pad,pad,t,'g',ch,V);
+  const im=ox.getImageData(0,0,sz,sz),d=im.data,m=awRedMat(parseFloat(V('--rh'))||203),cl=v=>v<0?0:v>255?255:v;
+  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const r=d[i],g=d[i+1],bl=d[i+2];
+    d[i]=cl(m[0][0]*r+m[0][1]*g+m[0][2]*bl);d[i+1]=cl(m[1][0]*r+m[1][1]*g+m[1][2]*bl);d[i+2]=cl(m[2][0]*r+m[2][1]*g+m[2][2]*bl)}
+  ox.putImageData(im,0,0);x.drawImage(oc,a-pad,b-pad)}
+async function awDrawCard(){
+  try{await Promise.all([document.fonts.load('700 40px Goldman'),document.fonts.load('700 40px Quantico')])}catch{}
+  const V=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),Al=(h,al)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${al})`};
+  const A=AW,W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const n=awScore(A),hard=A.m=='h',best=awBestOf(A.m),hit=A.why=='word',RED='#e5484d';
+  x.fillStyle=V('--bg');x.fillRect(0,0,W,H);drawThemeBg(x,W,H);
+  const gr=x.createRadialGradient(W/2,-80,0,W/2,-80,950);gr.addColorStop(0,Al(RED,.24));gr.addColorStop(1,Al(V('--bg'),0));x.fillStyle=gr;x.fillRect(0,0,W,H);
+  x.textAlign='left';x.textBaseline='alphabetic';x.font='700 64px Goldman, system-ui, sans-serif';
+  const tw=x.measureText('wordbox').width,lx=(W-(54+18+tw))/2;
+  rr(x,lx,82,54,54,15,V('--g'));rr(x,lx+16,98,22,22,5,V('--bg'));
+  x.fillStyle=V('--text');x.fillText('wordbox',lx+72,134);
+  x.textAlign='center';x.fillStyle=V('--mut');x.font='700 34px system-ui, sans-serif';x.fillText('REVERSDLE'+(hard?' \u00b7 HARD MODE':''),W/2,262);
+  x.fillStyle=RED;x.font='700 170px Goldman, system-ui, sans-serif';x.fillText(String(n),W/2,420);
+  x.fillStyle=V('--mut');x.font='500 36px system-ui, sans-serif';x.fillText('guess'+(n==1?'':'es')+' dodged',W/2,482);
+  const rows=A.gs.slice(-12),R=Math.max(1,rows.length),top=520,area=580,gap=12,t=Math.floor(Math.min(120,(W-240-4*gap)/5,(area-(R-1)*gap)/R)),gh=R*t+(R-1)*gap,gw=5*t+4*gap,gx=(W-gw)/2,gy=top+(area-gh)/2;
+  rows.forEach((g,r)=>g.fb.forEach((f,i)=>{const px=gx+i*(t+gap),py=gy+r*(t+gap);if(f=='r')awRedTile(x,px,py,t,g.w[i],V);else drawTileFx(x,px,py,t,f,g.w[i],V)}));
+  if(A.gs.length>12){x.fillStyle=V('--mut');x.font='500 26px system-ui, sans-serif';x.fillText('Showing the last 12 of '+A.gs.length+' guesses',W/2,1126)}
+  const chips=[['Best',best],['Mode',hard?'Hard':'Normal'],['Ended',hit?'Hit it':'Cornered']],cw=260,cg=24,cx=(W-(3*cw+2*cg))/2;
+  chips.forEach(([l,v],i)=>{const a=cx+i*(cw+cg),sm=String(v).length>5;rr(x,a,1150,cw,112,22,V('--panel'));x.strokeStyle=V('--line');x.lineWidth=2;x.stroke();
+    x.fillStyle=V('--text');x.font='700 '+(sm?40:54)+'px Goldman, system-ui, sans-serif';x.fillText(String(v),a+cw/2,sm?1204:1208);
+    x.fillStyle=V('--mut');x.font='500 26px system-ui, sans-serif';x.fillText(l,a+cw/2,1245)});
+  x.fillStyle=V('--mut');x.font='500 30px system-ui, sans-serif';
+  x.fillText(((location.host||'wordbox')+location.pathname.replace(/index\.html$/,'')).replace(/\/$/,''),W/2,1316);
+  return c}
 (function(){const kb=$('#awkb');
   ['qwertyuiop','asdfghjkl','!zxcvbnm?'].forEach(r=>{const d=document.createElement('div');d.className='kr';
     [...r].forEach(ch=>{const b=document.createElement('button');b.type='button';b.className='k';
@@ -3812,9 +3853,7 @@ $('#awNew').onclick=async function(){this.blur();
   if(AW.gs.length&&!AW.over&&!await askConfirm('Start a new word?','Your current word is dropped.','New word',true))return;
   awNew(AW.m)};
 $('#awAg').onclick=()=>awNew(AW.m);
-$('#awSh').onclick=async()=>{const t=awShareText();
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});return}catch(e){if(e&&e.name=='AbortError')return}}
-  try{await navigator.clipboard.writeText(t);toast('Result copied')}catch{toast('Could not copy')}};
+$('#awSh').onclick=()=>openShare({draw:awDrawCard,text:awShareText,file:'wordbox-reversdle.png',alt:'Your Reversdle result card',nostat:true});
 $('#nAw').onclick=()=>{location.hash='reversdle';view('antiwordle')};
 
 (function init(){
