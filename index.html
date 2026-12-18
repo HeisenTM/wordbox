@@ -1149,13 +1149,68 @@ html:not([data-theme]) .cmi{border-radius:8px}
 .swi[data-theme="gold"]{background:linear-gradient(145deg,#1a1608 0%,#b8922a 55%,#f6e08a 100%)}
 .swi[data-theme="royal"]{background:linear-gradient(145deg,#2a0a14 0%,#8a1f43 48%,#f2c14e 100%)}
 
+
+/* ===== Reversdle (separate mode: never touches XP, stats, profile or the leaderboard) ===== */
+:root{--rd:#e5484d}
+/* "red" tiles are the theme's own green tile (so every theme keeps its shape, glow and texture) turned red with a hue shift. --rh is that shift per theme. */
+html:not([data-theme]),html[data-theme="classic"]{--rh:107deg}
+html[data-theme="terminal"]{--rh:211deg}html[data-theme="paper"]{--rh:217deg}html[data-theme="blueprint"]{--rh:192deg}
+html[data-theme="neon"]{--rh:189deg}html[data-theme="sunset"]{--rh:8deg}html[data-theme="gold"]{--rh:309deg}
+html[data-theme="royal"]{--rh:313deg}html[data-theme="arcade"]{--rh:231deg}html[data-theme="chalk"]{--rh:230deg}
+html[data-theme="ocean"]{--rh:175deg}html[data-theme="sakura"]{--rh:207deg}html[data-theme="synth"]{--rh:189deg}
+html[data-theme="wood"]{--rh:209deg}html[data-theme="lava"]{--rh:330deg}html[data-theme="aurora"]{--rh:195deg}
+.tile.g.rd,.k.g.rd,.ex i.g.rd{filter:hue-rotate(var(--rh,203deg)) saturate(1.6) brightness(.9)}
+html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-theme="news"] .ex i.g.rd{filter:none;background:#a8231b;color:#fff;border-color:#161513}
+#aw{overflow:auto;padding:14px 2px 24px}
+.awb{max-width:520px}
+.awhd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.awtt h1{font-size:26px;line-height:1.1;letter-spacing:-.03em}
+.awsub{color:var(--mut);font-size:13.5px;margin-top:6px;white-space:nowrap}
+.awmode{display:flex;align-items:center;flex:none}
+.awmode .qh{margin-left:8px}
+.awcard{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px}
+.awtop{display:flex;align-items:flex-end;justify-content:space-between;padding:0 2px 10px;border-bottom:1px solid var(--line)}
+.awm{display:grid;gap:2px}.awm.r{text-align:right}
+.awm small{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.awm b{font:700 28px/1 Goldman,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.awm.r b{color:var(--mut)}
+.awbd{--L:5;--rows:5;--t:clamp(38px,calc((min(100vw - 24px,520px) - 60px)/5),64px);display:grid;gap:4px;justify-content:center;align-content:start;margin:12px auto 0;max-height:calc(var(--t)*var(--rows) + 4px*(var(--rows) - 1) + 6px);overflow-y:auto;overflow-x:hidden;padding:3px;scrollbar-width:none}
+.awbd::-webkit-scrollbar{display:none}
+.awbd .row.gz .tile{opacity:.4}
+.awclue{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.awg{display:grid;gap:5px}
+.awg small{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.awmi{display:flex;gap:3px;min-height:26px;align-items:center}
+.awmi .tile{width:26px;height:26px;font-size:13px;border-radius:7px;border-width:1.5px;font-style:normal}
+.awmi em{font-style:normal;font-size:13px;color:var(--mut)}
+.awgb{flex:1 1 110px;min-width:0}
+.awgb span{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--mut);line-height:26px;overflow-wrap:anywhere}
+#awkb{padding:12px 0 2px;display:grid;gap:6px;user-select:none;touch-action:manipulation;max-width:520px;margin:0 auto}
+.awend{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;text-align:center;display:grid;justify-items:center;gap:4px}
+.awend>small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.awbig{display:grid;justify-items:center;margin-top:2px}
+.awbig b{font:700 56px/1 Goldman,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.awbig span{color:var(--mut);font-size:14px;margin-top:2px}
+.awnb{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--g);color:var(--og);border-radius:999px;padding:3px 10px;margin-top:6px}
+.awend p{color:var(--mut);font-size:13.5px;max-width:34ch;margin-top:8px}
+.awwd{display:flex;gap:4px;justify-content:center;margin:10px 0 6px}
+.awwd .tile{width:44px;height:44px;font-size:22px;border-radius:9px}
+.awend .btns{width:100%;margin-top:10px}
+.awact{display:flex;justify-content:center;margin-top:12px}
+.awfoot{text-align:center;color:var(--mut);font-size:12px;margin-top:14px;opacity:.8}
+#howAw{display:none}
+.card.how.aw>:not(#howAw):not(#hB){display:none}
+.card.how.aw #howAw{display:block}
+/* small screens: every tab is one tap away. Icons for all, label only on the tab you are on. */
+@media(max-width:620px){#nP{--ni:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4.5v15l12-7.5z'/%3E%3C/svg%3E")}#nL{--ni:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3'/%3E%3C/svg%3E")}#nCu{--ni:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='8' cy='17' r='2'/%3E%3C/svg%3E")}#nSp{--ni:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E")}#nAw{--ni:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E")}#nPr{--ni:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E")}nav{gap:3px;justify-content:space-between;min-width:0;width:100%}nav button{flex:0 0 auto;display:block;position:relative;height:40px;line-height:40px;min-width:42px;padding:0 9px;border-radius:12px;font-size:0;letter-spacing:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}nav button::before{content:"";display:inline-block;width:20px;height:20px;vertical-align:middle;margin-top:-3px;background:currentColor;-webkit-mask:var(--ni) center/contain no-repeat;mask:var(--ni) center/contain no-repeat}nav button.on{flex:1 1 auto;min-width:0;font-size:13.5px;padding:0 12px}nav button.on::before{margin-right:7px}#nPr:not(.on) .crn{display:none}#nPr:not(.on) .pdot{position:absolute;top:8px;right:8px;margin:0}#nPr,#nPr.on{max-width:none}.awtt h1{font-size:24px}.awbd{--t:clamp(38px,calc((min(100vw - 24px,520px) - 60px)/5),54px)}.awm b{font-size:24px}#awkb{padding-top:10px}}
+@media(max-width:380px){.awsub{font-size:12.5px}nav{gap:2px}nav button{min-width:38px;padding:0 7px}nav button.on{font-size:13px;padding:0 10px}nav button.on::before{margin-right:6px}}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
   <button class="logo" id="lg" aria-label="wordbox home">wordbox</button>
-  <nav><button id="nP" class="on">Play</button><button id="nL">Leaderboard</button><button id="nCu">Custom</button><button id="nSp">Speedrun</button><button id="nPr">Profile</button></nav>
+  <nav><button id="nP" class="on" title="Play">Play</button><button id="nL" title="Leaderboard">Leaderboard</button><button id="nCu" title="Custom">Custom</button><button id="nSp" title="Speedrun">Speedrun</button><button id="nAw" title="Reversdle">Reversdle</button><button id="nPr" title="Profile">Profile</button></nav>
   <div class="tools"><button id="nF" type="button" aria-label="Daily streak"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><b id="nFn">0</b></button><button id="nD" aria-label="Daily spin"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><i class="dot" hidden></i></button><button id="nG" aria-label="Settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button><button id="nH" aria-label="How to play">?</button></div>
 </header>
 
@@ -1233,6 +1288,31 @@ html:not([data-theme]) .cmi{border-radius:8px}
     <div id="spLogW" hidden><h3 class="sh">Word log</h3><div id="spLog"></div><div id="spLogF"></div></div>
   </div></div>
 </section>
+<section id="aws" hidden>
+  <div id="aw"><div class="lbw awb">
+    <div class="awhd">
+      <div class="awtt"><h1>Reversdle</h1></div>
+      <div class="awmode"><div class="mseg" id="awM"><button type="button" data-m="n" class="on">Normal</button><button type="button" data-m="h">Hard</button></div><button class="qh" type="button" data-h="Normal:: gray letters are banned, yellow letters must be reused, red letters stay locked in their spot.&#10;Hard:: all of Normal, and a yellow letter must also move to a new spot every time you reuse it." aria-label="What is this?" aria-expanded="false">?</button></div>
+    </div>
+    <p class="awsub">Dodge the hidden word for as long as you can.</p>
+    <div class="awcard">
+      <div class="awtop"><div class="awm"><small>Dodged</small><b id="awN">0</b></div><div class="awm r"><small>Best</small><b id="awB">0</b></div></div>
+      <div class="awbd" id="awbd"></div>
+      <div class="awclue" id="awclue" hidden></div>
+    </div>
+    <div id="awkb"></div>
+    <div class="awend" id="awend" hidden>
+      <small id="awT"></small>
+      <div class="awbig"><b id="awBig">0</b><span id="awBigL">guesses dodged</span></div>
+      <em class="awnb" id="awNb" hidden>New best</em>
+      <p id="awS"></p>
+      <div class="awwd" id="awW"></div>
+      <div class="btns"><button class="btn alt" id="awSh" type="button">Share</button><button class="btn" id="awAg" type="button">Play again</button></div>
+    </div>
+    <div class="awact" id="awact"><button class="hbtn" id="awNew" type="button">New word</button></div>
+    <p class="awfoot">Just for fun. Nothing here counts toward XP, stats or the leaderboard.</p>
+  </div></div>
+</section>
 <section id="prs" hidden>
   <div id="pf"><div class="lbw">
     <button class="lnk2" id="pBack" type="button" hidden>&larr; Back to leaderboard</button>
@@ -1270,6 +1350,13 @@ html:not([data-theme]) .cmi{border-radius:8px}
 <div class="hx"><div class="ex"><i>C</i><i>R</i><i>A</i><i>N</i><i>E</i></div><p><b style="color:var(--text)">Gray</b>: the letter is not in the word.</p></div>
 <h3 class="sh">Good to know</h3>
 <ul><li>You get <b>letters + 1</b> tries, with 4, 5 or 6 letters. Every guess must be a real word.</li><li>Click a box in your row to fix just that letter.</li><li>Wins earn XP, and faster wins earn more. Your streak grows with every win.</li><li><b>Hint</b> shows a letter, then the meaning, for 25% less XP each. <b>Skip</b> counts as a loss.</li><li><b>Hard</b> mode makes you reuse revealed hints. <b>Blind</b> mode hides past letters, so only colors stay. Both earn more XP.</li><li>Try <b>Speedrun</b> for timed runs on random words. No XP, just records and badges.</li><li>Solve at least one word a day to build a <b>daily streak</b> and unlock board <b>themes</b>.</li><li>Join the <b>Leaderboard</b> with a unique name to compete.</li></ul>
+<div id="howAw"><h2>How to play Reversdle</h2>
+<p class="hs">Everything is flipped: <b>do not</b> guess the hidden word. Keep dodging it for as many guesses as you can.</p>
+<div class="hx"><div class="ex"><i class="g rd">C</i><i>R</i><i>A</i><i>N</i><i>E</i></div><p><b style="color:var(--rd)">Red</b>: the letter is in the word and in the right spot. It stays locked in that spot for every later guess.</p></div>
+<div class="hx"><div class="ex"><i>C</i><i class="y">R</i><i>A</i><i>N</i><i>E</i></div><p><b id="awhY" style="color:var(--y)">Yellow</b>: the letter is in the word, but in a different spot. You must use it in your next guesses.</p></div>
+<div class="hx"><div class="ex"><i>C</i><i>R</i><i>A</i><i>N</i><i>E</i></div><p><b style="color:var(--text)">Gray</b>: the letter is not in the word. You can never use it again.</p></div>
+<h3 class="sh">Good to know</h3>
+<ul><li>Every guess must be a real word that follows those rules, so your choices shrink fast.</li><li>There is no limit on guesses. The game ends when you guess the hidden word, or when it is the only word left that fits.</li><li>Your score is how many guesses you dodged it for. <b>Higher is better.</b></li><li><b>Hard mode</b>: a yellow letter must also move to a new spot every time.</li><li>Just for fun: no XP, no stats and no leaderboard. Your best score is saved on this device.</li></ul></div>
 <button class="btn" id="hB" style="width:100%">Got it</button></div></div>
 <div id="shr" hidden><div class="card shc"><img id="shi" alt="Your wordbox result card"><div class="shO" id="shO" hidden><span id="shOl">Include advanced stats</span><button class="qh" id="shOh" type="button" data-h="" aria-label="What is this?" aria-expanded="false">?</button><button class="sw" id="shOc" type="button" role="switch" aria-checked="false" aria-label="Include advanced stats"></button></div><div class="btns"><button class="btn alt" id="shT" type="button">Copy text</button><button class="btn" id="shB" type="button" disabled>Share image</button></div><button class="lnk" id="shX" type="button">Close</button></div></div>
 <div id="spn" hidden><div class="card spc"><h2>Daily spin</h2><p id="spS">One free spin every day.</p><canvas id="spc"></canvas><div class="spr" id="spR"></div><div class="btns"><button class="btn" id="spB" type="button">Spin</button></div><button class="lnk" id="spX" type="button">Close</button><p class="spo" id="spO"></p></div></div>
@@ -1902,7 +1989,7 @@ const ksOnBtn=()=>{const a=document.activeElement;return !!a&&(a.tagName=='BUTTO
 const ksList=q=>[...document.querySelectorAll(q+' button')].filter(b=>!b.hidden&&!b.disabled&&b.getClientRects().length>0);
 function ksStep(q,d){const bs=ksList(q);if(!bs.length)return false;let i=bs.findIndex(b=>b.classList.contains('on'));if(i<0)i=0;const j=i+d;if(j>=0&&j<bs.length)bs[j].click();return true}
 function ksNth(q,n){const b=ksList(q)[n-1];if(!b)return false;b.click();return true}
-const KSSCR=[['#play','#nP'],['#lbs','#nL'],['#cus','#nCu'],['#spd','#nSp'],['#prs','#nPr']];
+const KSSCR=[['#play','#nP'],['#lbs','#nL'],['#cus','#nCu'],['#spd','#nSp'],['#aws','#nAw'],['#prs','#nPr']];
 function ksGo(d){let i=KSSCR.findIndex(x=>!$(x[0]).hidden);if(i<0)i=0;$(KSSCR[(i+d+KSSCR.length)%KSSCR.length][1]).click();return true}
 // copy the letters already known to be green (right letter, right place) into the current guess
 function ksGreens(){
@@ -1993,7 +2080,7 @@ ks('Custom games',['Enter'],'Enter','cus','Create the game',()=>{if(ksOnBtn())re
 function ksCtxs(){
   if(['#cfm','#cres','#cint','#csh','#dcm','#how','#hhm','#spr','#ksm','#set','#spk','#stm'].some(ksVis))return null;
   if(ksVis('#shr'))return['shr'];if(ksVis('#spn'))return['spn'];if(ksVis('#end'))return['end'];
-  const m={'#play':'play','#lbs':'lb','#cus':'cus','#spd':'spd','#prs':'prof'};
+  const m={'#play':'play','#lbs':'lb','#cus':'cus','#spd':'spd','#aws':'aw','#prs':'prof'};
   for(const q in m)if(!$(q).hidden)return(q=='#play'&&ksVis('#after'))?['after','play']:[m[q]];
   return null}
 addEventListener('keydown',e=>{
@@ -2432,7 +2519,7 @@ const openHow=()=>{
   const th=document.documentElement.getAttribute('data-theme');   // name the colours of the active theme
   $('#hwG').textContent=th===null?'Purple':th=='royal'?'Gold':'Green';
   $('#hwY').textContent=th=='royal'?'Blue':'Yellow';$('#hwY').style.color=th=='royal'?'#7ea2ff':'var(--y)';
-  $('#how').hidden=false;$('#hB').focus({preventScroll:true});
+  {const aw=!$('#aws').hidden;document.querySelector('#how .card').classList.toggle('aw',aw);if(aw){$('#awhY').textContent=th=='royal'?'Blue':'Yellow';$('#awhY').style.color=th=='royal'?'#7ea2ff':'var(--y)'}}$('#how').hidden=false;$('#hB').focus({preventScroll:true});
   const top=()=>{$('#how').scrollTop=0;document.querySelector('#how .card').scrollTop=0};top();requestAnimationFrame(top)},closeHow=()=>{$('#how').hidden=true;LS.set('wb_seen',1)};
 $('#nH').onclick=openHow;$('#how').addEventListener('click',e=>{if(e.target.id=='how')closeHow()});$('#hB').onclick=closeHow;
 $('#lg').onclick=()=>{location.hash='';view('play')};
@@ -3288,11 +3375,11 @@ setInterval(()=>{dotUpd();if(!$('#spn').hidden)spinStatus()},30000);
 
 // ---- views ----
 function view(v){
-  const pg={play:'#play',leaderboard:'#lbs',custom:'#cus',speedrun:'#spd',profile:'#prs'};
+  const pg={play:'#play',leaderboard:'#lbs',custom:'#cus',speedrun:'#spd',antiwordle:'#aws',profile:'#prs'};
   $('#rc').hidden=true;
   for(const k in pg)$(pg[k]).hidden=k!=v;
-  $('#nP').classList.toggle('on',v=='play');$('#nL').classList.toggle('on',v=='leaderboard');$('#nCu').classList.toggle('on',v=='custom');$('#nPr').classList.toggle('on',v=='profile');$('#nSp').classList.toggle('on',v=='speedrun');
-  if(v=='leaderboard')loadLB();else if(v=='profile')renderProfile();else if(v=='custom')renderCustom();else if(v=='speedrun')renderSpeedrun();else{fit();if(v=='play'&&S&&S.cu&&S.cu.sp&&S.cu.fin&&S.cu.st)spResults(S.cu,true)}
+  $('#nP').classList.toggle('on',v=='play');$('#nL').classList.toggle('on',v=='leaderboard');$('#nCu').classList.toggle('on',v=='custom');$('#nPr').classList.toggle('on',v=='profile');$('#nSp').classList.toggle('on',v=='speedrun');$('#nAw').classList.toggle('on',v=='antiwordle');{const on=document.querySelector('nav button.on'),nv=on&&on.parentNode;if(nv&&nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:on.getBoundingClientRect().left-nv.getBoundingClientRect().left+nv.scrollLeft-(nv.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}
+  if(v=='leaderboard')loadLB();else if(v=='profile')renderProfile();else if(v=='custom')renderCustom();else if(v=='speedrun')renderSpeedrun();else if(v=='antiwordle')awOpen();else{fit();if(v=='play'&&S&&S.cu&&S.cu.sp&&S.cu.fin&&S.cu.st)spResults(S.cu,true)}
 }
 $('#nP').onclick=()=>{location.hash='';view('play')};
 $('#nL').onclick=()=>{location.hash='leaderboard';view('leaderboard')};
@@ -3605,6 +3692,131 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 function restoreNormal(){
   const g=LS.get('wb_g',null);
   if(g&&g.ans&&g.L==P.L&&g.N==1&&g.G==g.L+1&&(g.mode||'n')==P.mode&&g.ans.every(a=>a.length==g.L)){g.cur=Array(g.L).fill('');g.pos=0;g.hn=g.hn||0;if(g.hp==null)g.hp=-1;g.tx=(g.fk||g.gs.length)?1:0;g.fk=0;g.hz=0;S=g;render()/* a game resumed after a reload has no reliable time */}else newGame()}
+// ===== Reversdle: avoid the hidden word. A separate mode that never touches XP, stats, your profile or the leaderboard. =====
+const AW_KEY='wb_aw',AW_BEST='wb_aw_b',AW_ORD=['1st','2nd','3rd','4th','5th'];
+let AW=null,awPool=null,awSet=null;
+function awWords(){if(!awPool){awSet=new Set(DICT[5].split(' ').filter(w=>w.length==5&&/^[a-z]+$/.test(w)));(lists[5]||[]).forEach(w=>awSet.add(w));awPool=[...awSet]}return awPool}
+// r = right spot (red), y = wrong spot, a = not in the word
+function awFb(g,s){const r=Array(5).fill('a'),left={};
+  for(let i=0;i<5;i++){if(g[i]==s[i])r[i]='r';else left[s[i]]=(left[s[i]]||0)+1}
+  for(let i=0;i<5;i++)if(r[i]=='a'&&left[g[i]]>0){r[i]='y';left[g[i]]--}
+  return r}
+// what the guesses so far force on the next one
+function awInfo(gs){const lock=['','','','',''],need={},yel=[{},{},{},{},{}],seen={},gray={};
+  gs.forEach(g=>{const c={};
+    for(let i=0;i<5;i++){const ch=g.w[i],f=g.fb[i];
+      if(f=='r'){lock[i]=ch;c[ch]=(c[ch]||0)+1;seen[ch]=1}
+      else if(f=='y'){yel[i][ch]=1;c[ch]=(c[ch]||0)+1;seen[ch]=1}
+      else gray[ch]=1}
+    for(const k in c)need[k]=Math.max(need[k]||0,c[k])});
+  return{lock,need,yel,ban:new Set(Object.keys(gray).filter(k=>!seen[k]))}}
+// '' = the guess is allowed, otherwise the reason it is not
+function awRule(w,I,hard){
+  for(let i=0;i<5;i++)if(I.ban.has(w[i]))return w[i].toUpperCase()+' was ruled out. It is not in the word.';
+  for(let i=0;i<5;i++)if(I.lock[i]&&w[i]!=I.lock[i])return 'The '+AW_ORD[i]+' letter must be '+I.lock[i].toUpperCase()+'.';
+  for(const ch in I.need){let c=0;for(let i=0;i<5;i++)if(w[i]==ch)c++;if(c<I.need[ch])return 'Your guess must include '+ch.toUpperCase()+(I.need[ch]>1?' '+I.need[ch]+' times':'')+'.'}
+  if(hard)for(let i=0;i<5;i++)if(I.yel[i][w[i]])return 'Hard mode: '+w[i].toUpperCase()+' cannot go in the '+AW_ORD[i]+' spot again.';
+  return''}
+const awScore=A=>A.why=='word'?Math.max(0,A.gs.length-1):A.gs.length;
+const awBestOf=m=>{const b=LS.get(AW_BEST,{});return +(b&&b[m])||0};
+function awSave(){if(AW)LS.set(AW_KEY,{s:AW.s,g:AW.gs.map(g=>g.w),m:AW.m,o:AW.over?1:0,y:AW.why,nb:AW.nb?1:0})}
+function awNew(m){awWords();const pool=lists[5];
+  AW={s:pool[Math.floor(Math.random()*pool.length)],m:m=='h'?'h':'n',gs:[],cur:'',over:false,why:'',nb:false};
+  LS.set('wb_aw_m',AW.m);awSave();awRender()}
+function awLoad(){awWords();const d=LS.get(AW_KEY,null);
+  if(d&&typeof d.s=='string'&&awSet.has(d.s)&&Array.isArray(d.g)&&d.g.every(w=>typeof w=='string'&&awSet.has(w))&&(d.m=='n'||d.m=='h'))
+    AW={s:d.s,m:d.m,gs:d.g.map(w=>({w,fb:awFb(w,d.s)})),cur:'',over:!!d.o,why:d.y||'',nb:!!d.nb};
+  else awNew(LS.get('wb_aw_m','n'))}
+function awOpen(){if(!AW)awLoad();awRender()}
+function awBad(msg){SFX.bad&&SFX.bad();toast(msg,2400);navigator.vibrate&&navigator.vibrate(20);
+  const r=$('#awcur');if(r){r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake')}}
+function awCur(){const r=$('#awcur');if(!r||!AW)return;[...r.children].forEach((t,i)=>{t.textContent=AW.cur[i]||'';t.classList.toggle('f',!!AW.cur[i])})}
+function awType(c){if(!AW||AW.over||AW.cur.length>=5)return;AW.cur+=c;SFX.key&&SFX.key();navigator.vibrate&&navigator.vibrate(6);awCur()}
+function awDel(){if(!AW||AW.over||!AW.cur.length)return;AW.cur=AW.cur.slice(0,-1);SFX.key&&SFX.key();awCur()}
+function awSubmit(){const A=AW;if(!A||A.over)return;
+  if(A.cur.length<5)return awBad('Not enough letters');
+  const w=A.cur;
+  if(!awSet.has(w))return awBad('Not in word list');
+  if(A.gs.some(g=>g.w==w))return awBad('Already guessed');
+  const msg=awRule(w,awInfo(A.gs),A.m=='h');if(msg)return awBad(msg);
+  A.cur='';A.gs.push({w,fb:awFb(w,A.s)});
+  if(w==A.s)return awEnd('word');
+  const I=awInfo(A.gs),hard=A.m=='h',used=new Set(A.gs.map(g=>g.w));
+  if(!awPool.some(x=>x!=A.s&&!used.has(x)&&!awRule(x,I,hard)))return awEnd('forced');
+  awSave();awRender(true)}
+function awEnd(why){const A=AW;A.over=true;A.why=why;
+  const n=awScore(A),b=LS.get(AW_BEST,{})||{};
+  if(n>(+b[A.m]||0)){b[A.m]=n;LS.set(AW_BEST,b);A.nb=true}
+  awSave();awRender(true);if(A.nb&&SFX.win)SFX.win()}
+function awRender(anim){const A=AW;if(!A)return;
+  const bd=$('#awbd'),rowsN=matchMedia('(max-width:620px)').matches?(innerHeight>=880?5:4):(innerHeight>=900?6:innerHeight>=780?5:4);
+  bd.style.setProperty('--rows',rowsN);bd.textContent='';
+  const mk=(cls,txt,i)=>{const t=document.createElement('div');t.className='tile'+(cls?' '+cls:'');if(i!=null)t.style.setProperty('--i',i);t.textContent=txt||'';return t};
+  A.gs.forEach((g,r)=>{const row=document.createElement('div');row.className='row';
+    for(let i=0;i<5;i++)row.appendChild(mk((g.fb[i]=='r'?'g rd':g.fb[i])+(anim&&r==A.gs.length-1?' flip':''),g.w[i],i));
+    bd.appendChild(row)});
+  if(!A.over){const row=document.createElement('div');row.className='row';row.id='awcur';
+    for(let i=0;i<5;i++)row.appendChild(mk(A.cur[i]?'f':'',A.cur[i]));
+    bd.appendChild(row)}
+  for(let k=bd.children.length;k<rowsN;k++){const row=document.createElement('div');row.className='row gz';
+    for(let i=0;i<5;i++)row.appendChild(mk('',''));
+    bd.appendChild(row)}
+  bd.scrollTop=bd.scrollHeight;
+  const I=awInfo(A.gs),cl=$('#awclue');
+  $('#awkb').querySelectorAll('.k[data-k]').forEach(k=>{const c=k.dataset.k;k.classList.remove('a','y','g','rd');
+    if(I.ban.has(c))k.classList.add('a');else if(I.lock.includes(c))k.classList.add('g','rd');else if(I.need[c])k.classList.add('y')});
+  cl.hidden=!A.gs.length||A.over;
+  if(!cl.hidden){
+    const lk=I.lock.map(c=>c?'<span class="tile g rd">'+c+'</span>':'<span class="tile"></span>').join('');
+    const must=Object.keys(I.need).filter(c=>I.need[c]>I.lock.filter(x=>x==c).length);
+    const ys=must.map(c=>'<span class="tile y">'+c+'</span>').join('')||'<em>none</em>';
+    const bn=[...I.ban].sort().map(c=>c.toUpperCase()).join(' ')||'none yet';
+    cl.innerHTML='<div class="awg"><small>Locked</small><div class="awmi">'+lk+'</div></div><div class="awg"><small>Must use</small><div class="awmi">'+ys+'</div></div><div class="awg awgb"><small>Banned</small><span>'+bn+'</span></div>'}
+  $('#awkb').hidden=A.over;$('#awact').hidden=A.over;
+  $('#awM').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==A.m));
+  $('#awN').textContent=A.over?awScore(A):A.gs.length;$('#awB').textContent=awBestOf(A.m);
+  const e=$('#awend');e.hidden=!A.over;
+  if(A.over){const n=awScore(A);
+    $('#awT').textContent=A.why=='forced'?'Cornered':'You hit the word';
+    $('#awBig').textContent=n;$('#awBigL').textContent='guess'+(n==1?'':'es')+' dodged';
+    $('#awNb').hidden=!A.nb;
+    $('#awS').textContent=A.why=='forced'?'Only one word fit every clue, so there was no way to dodge it any longer. The word was:':'You guessed the hidden word.';
+    $('#awW').hidden=A.why=='word';$('#awW').innerHTML=[...A.s].map(c=>'<span class="tile g rd">'+c+'</span>').join('');
+    setTimeout(()=>{try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch{}},A.why=='forced'||anim?500:0)}}
+function awShareText(){const A=AW,n=awScore(A),E={r:'\u{1F7E5}',y:'\u{1F7E8}',a:'\u2B1B'};
+  return 'wordbox reversdle'+(A.m=='h'?' (Hard)':'')+' \u00b7 dodged for '+n+' guess'+(n==1?'':'es')+'\n\n'+A.gs.map(g=>g.fb.map(f=>E[f]).join('')).join('\n')+'\n\n'+location.origin+location.pathname+'#reversdle'}
+(function(){const kb=$('#awkb');
+  ['qwertyuiop','asdfghjkl','!zxcvbnm?'].forEach(r=>{const d=document.createElement('div');d.className='kr';
+    [...r].forEach(ch=>{const b=document.createElement('button');b.type='button';b.className='k';
+      if(ch=='!'){b.classList.add('w');b.textContent='Enter';b.dataset.a='e'}
+      else if(ch=='?'){b.classList.add('w');b.textContent='\u232b';b.dataset.a='d';b.setAttribute('aria-label','Backspace')}
+      else{b.textContent=ch;b.dataset.k=ch}
+      d.appendChild(b)});
+    kb.appendChild(d)})})();
+$('#awkb').addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(!k)return;e.preventDefault();
+  k.classList.add('p');setTimeout(()=>k.classList.remove('p'),90);
+  if(k.dataset.a=='e')awSubmit();else if(k.dataset.a=='d')awDel();else awType(k.dataset.k)});
+addEventListener('keydown',e=>{
+  if($('#aws').hidden||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  if(document.querySelector(OVL)||['#stm','#spk'].some(ksVis))return;
+  const a=document.activeElement,t=a&&a.tagName;
+  if(t=='INPUT'||t=='TEXTAREA'||t=='SELECT')return;
+  if(e.key=='Enter'){if(t=='BUTTON'||t=='A')return;e.preventDefault();awSubmit()}
+  else if(e.key=='Backspace'){e.preventDefault();awDel()}
+  else if(/^[a-z]$/i.test(e.key))awType(e.key.toLowerCase())});
+$('#awM').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;b.blur();
+  const m=b.dataset.m;if(!AW||m==AW.m)return;
+  if(AW.gs.length&&!AW.over&&!await askConfirm('Switch mode?','Your current word is dropped and a new one starts.','Switch',true))return;
+  awNew(m)});
+$('#awNew').onclick=async function(){this.blur();
+  if(AW.gs.length&&!AW.over&&!await askConfirm('Start a new word?','Your current word is dropped.','New word',true))return;
+  awNew(AW.m)};
+$('#awAg').onclick=()=>awNew(AW.m);
+$('#awSh').onclick=async()=>{const t=awShareText();
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});return}catch(e){if(e&&e.name=='AbortError')return}}
+  try{await navigator.clipboard.writeText(t);toast('Result copied')}catch{toast('Could not copy')}};
+$('#nAw').onclick=()=>{location.hash='reversdle';view('antiwordle')};
+
 (function init(){
   P.N=1;if(![4,5,6].includes(+P.L))P.L=5;if(!MODES.includes(P.mode))P.mode='n';
   let lkn=null,lkc=null;
@@ -3617,7 +3829,7 @@ function restoreNormal(){
   else restoreNormal();
   pLen=String(P.L);navLabel();setUi();dotUpd();
   if(P.mig){evalAch(null);delete P.mig;save();stats();if(P.xp>0)setTimeout(()=>toast('Your past games earned '+P.xp+' XP'),700)}
-  if(location.hash=='#leaderboard')view('leaderboard');else if(location.hash=='#profile')view('profile');else if(location.hash=='#custom')view('custom');else if(location.hash=='#speedrun')view('speedrun');
+  if(location.hash=='#leaderboard')view('leaderboard');else if(location.hash=='#profile')view('profile');else if(location.hash=='#custom')view('custom');else if(location.hash=='#speedrun')view('speedrun');else if((location.hash=='#reversdle'||location.hash=='#antiwordle'))view('antiwordle');
   const qc=new URLSearchParams(location.search).get('c');if(qc&&/^[A-Za-z0-9]{5}$/.test(qc))openChallenge(qc.toUpperCase());
   if(lkn)linkRestore(lkn,lkc);else if(P.name)pushScore();
 })();
