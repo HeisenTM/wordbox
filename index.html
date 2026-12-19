@@ -1209,15 +1209,17 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
 @media(max-width:380px){.awsub{font-size:12.5px}nav{gap:2px}nav button{min-width:38px;padding:0 7px}nav button.on{font-size:13px;padding:0 10px}nav button.on::before{margin-right:6px}}
 
 /* ===== first-game popup + tips on the win screen ===== */
-#ftip{position:fixed;z-index:7;right:18px;bottom:22px;width:min(310px,calc(100vw - 24px));display:flex;gap:8px;align-items:flex-start;padding:12px 8px 12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateX(16px);transition:opacity .22s,transform .22s}
+#ftip{position:fixed;z-index:7;top:150px;right:18px;width:300px;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;grid-template-areas:"t x" "d d" "b b";column-gap:8px;align-items:start;padding:12px 10px 12px 14px;background:var(--panel);border:1px solid color-mix(in srgb,var(--g) 45%,var(--line));border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .22s}
 #ftip.s{opacity:1;transform:none}
-.ftt{flex:1;min-width:0;display:grid;justify-items:start;gap:2px}
-.ftt b{font-size:13.5px}
-.ftt span{color:var(--mut);font-size:12.5px;line-height:1.4}
-.ftt .lnk{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--g);padding:0}
-.ftx{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;color:var(--mut);font-size:20px;line-height:1}
+.ftt{display:contents}
+.ftt b{grid-area:t;font-size:12.5px;line-height:1.3;padding-top:3px;white-space:nowrap}
+.ftt span{grid-area:d;margin-top:3px;color:var(--mut);font-size:12.5px;line-height:1.4}
+.ftx{grid-area:x;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;color:var(--mut);font-size:20px;line-height:1}
 .ftx:hover{background:var(--key);color:var(--text)}
-@media(max-width:620px){#ftip{top:94px;bottom:auto;left:10px;right:10px;width:auto;transform:translateY(-10px)}}
+.ftb{grid-area:b;margin-top:10px;margin-right:4px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--g) 16%,transparent);color:var(--g);font-size:12.5px;font-weight:800;text-align:center}
+.ftb:hover{background:color-mix(in srgb,var(--g) 26%,transparent)}
+@media(max-width:620px){#ftip{left:10px;right:10px;width:auto;grid-template-columns:1fr auto auto;grid-template-areas:"t b x" "d b x";align-items:center;padding:9px 8px 9px 12px}
+  .ftb{margin:0;background:var(--g);color:var(--og);padding:8px 12px}.ftt b{font-size:12.5px;white-space:nowrap;padding-top:0}.ftt span{font-size:11.5px;margin-top:1px}.ftx{margin-left:0}}
 #eTip{margin:12px 0 6px;padding:9px 12px 10px;border-radius:12px;background:var(--a);text-align:left}
 #eTip .tph{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #eTip .tph span{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
@@ -1361,7 +1363,7 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
 <footer class="ft"><span class="ftl">Fan-made, not affiliated with The New York Times or Wordle. Play the word of the day on the <a href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener noreferrer">original Wordle</a>, then come back for more. </span><span class="fts">Fan-made, not affiliated with NYT or Wordle. </span><button type="button" id="dcl">Disclaimer</button> &middot; <button type="button" id="abtB" aria-expanded="false" aria-controls="abtC">About</button><div class="abtb" id="abtC" role="region" aria-label="About Wordbox" hidden><h2>About Wordbox</h2><p>Wordbox is a free, unlimited word guessing game. Pick a word length of 4, 5 or 6 letters, play as many words as you like and build the longest streak you can. Choose Normal, Hard or Blind mode, race the clock in Speedrun, make your own challenges for friends in Custom, climb the Leaderboard, earn XP, levels and achievements, and unlock new themes. No sign-up is needed to play.</p></div><span class="ftl"> &middot; <a href="https://discord.gg/yaeqysrN4" target="_blank" rel="noopener noreferrer">Join our Discord</a></span></footer>
 </div>
 <div id="toast"></div>
-<div id="ftip" hidden role="status"><div class="ftt"><b>Animations slowing you down?</b><span>You can turn them off with Instant mode in Settings.</span><button class="lnk" id="ftS" type="button">Open settings</button></div><button class="ftx" id="ftX" type="button" aria-label="Dismiss">&times;</button></div>
+<div id="ftip" hidden role="status"><div class="ftt"><b>Animations slowing you down?</b><span>You can turn them off with Instant mode in Settings.</span></div><button class="ftb" id="ftS" type="button">Open settings</button><button class="ftx" id="ftX" type="button" aria-label="Dismiss">&times;</button></div>
 <div id="end" hidden><div class="card"><h2 id="eT"></h2><p id="eS"></p><div class="words" id="eW"></div><div id="eD" hidden><div class="dh"><b id="dW"></b><span id="dP"></span><button class="dA" id="dA" type="button" aria-label="Hear the word"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div><p id="dM"></p><small>Definitions: Wiktionary</small></div><div id="eX" hidden><div class="xpl" id="xpH"><b id="xpN"></b><span id="xpD"></span></div><div class="xlv"><b id="xpL"></b><span id="xpT"></span></div><div class="xbar"><i id="xpF"></i></div><div class="lvup" id="xpU" hidden></div><div id="xpA"></div></div><div id="eN" hidden></div><div id="eC" hidden></div><div class="btns"><button class="btn alt" id="eShare">Share</button><button class="btn" id="eB"></button></div><div class="elinks"><button class="lnk" id="eView">View board</button><span class="sp">|</span><button class="lnk" id="eMore" type="button">Your stats</button></div><div id="eTip" hidden><div class="tph"><span>Tip</span><button class="lnk" id="eTipN" type="button">Next tip</button></div><p id="eTipT"></p></div></div></div>
 <div id="how" hidden><div class="card how"><h2>How to play</h2>
 <p class="hs">Guess the hidden word. After every guess, each tile changes color:</p>
@@ -3911,7 +3913,12 @@ function hideFtip(){const e=$('#ftip');clearTimeout(hideFtip.t);e.classList.remo
 function animTip(){
   if(P.ftip||P.fast||(S&&S.cu)||sum('g')>0||(P.gl&&P.gl.length))return;
   P.ftip=1;save();
-  setTimeout(()=>{const e=$('#ftip');e.hidden=false;void e.offsetWidth;e.classList.add('s');hideFtip.t=setTimeout(hideFtip,11000)},700)}
+  setTimeout(()=>{const e=$('#ftip'),tp=$('#tpw'),st=document.querySelector('#play .stats'),bar=document.querySelector('#play .bar');
+    e.style.top=e.style.right=e.style.width='';
+    if(tp&&!tp.hidden&&getComputedStyle(tp).display!='none'){const r=tp.getBoundingClientRect();e.style.top=Math.round(r.bottom+10)+'px';e.style.right=Math.round(innerWidth-r.right)+'px';e.style.width=Math.round(r.width)+'px'}
+    else if(innerWidth>620&&st){const r=st.getBoundingClientRect();e.style.top=Math.round(r.bottom+10)+'px';e.style.right=Math.round(innerWidth-r.right)+'px'}
+    else if(bar){e.style.top=Math.round(bar.getBoundingClientRect().bottom+8)+'px'}
+    e.hidden=false;void e.offsetWidth;e.classList.add('s');hideFtip.t=setTimeout(hideFtip,11000)},700)}
 $('#ftX').onclick=hideFtip;
 $('#ftS').onclick=()=>{hideFtip();$('#nG').click()};
 (function init(){
