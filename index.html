@@ -1037,6 +1037,7 @@ a.hbtn{display:inline-flex;align-items:center;text-decoration:none;flex:none}
    Only applies when no theme is picked (the default). Every other theme is untouched.
    Same layout and sizes, a new brand colour, tighter corners, keycap-style keys and techno letters. */
 html:not([data-theme]){--bg:#161819;--panel:#1f2122;--line:#343638;--text:#eceef6;--mut:#8a8e9f;--g:#8572fb;--y:#e0ad1f;--a:#27292b;--key:#2e3134;--og:#0c0b1d;--tg:#fff;--bf:#555970;--bt:#7a7e94;--bs:#b9b0ff;--bh:#464a4f;--kp:#3b3f43;--ka:#212324;--kat:#555870;--ghc:#555870;--ov:rgba(0,0,0,.78)}
+html:not([data-theme]) :is(.tile.g,.k.g,.ex i.g,.how .ex i.g,.tpv i.g),html[data-theme="classic"] :is(.tile.g,.k.g,.ex i.g,.how .ex i.g,.tpv i.g){--g:#35b777}
 html:not([data-theme]) .tile{border-radius:calc(var(--t)*.1);font-family:Quantico,Goldman,system-ui,sans-serif;font-weight:700;font-size:calc(var(--t)*.54)}
 html:not([data-theme]) .tile.g,html:not([data-theme]) .tile.y,html:not([data-theme]) .tile.a{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.2)}
 html:not([data-theme]) .tile.a{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -3px 0 rgba(0,0,0,.25)}
@@ -1153,7 +1154,7 @@ html:not([data-theme]) .cmi{border-radius:8px}
 /* ===== Reversdle (separate mode: never touches XP, stats, profile or the leaderboard) ===== */
 :root{--rd:#e5484d}
 /* "red" tiles are the theme's own green tile (so every theme keeps its shape, glow and texture) turned red with a hue shift. --rh is that shift per theme. */
-html:not([data-theme]),html[data-theme="classic"]{--rh:107deg}
+html:not([data-theme]),html[data-theme="classic"]{--rh:212deg}
 html[data-theme="terminal"]{--rh:211deg}html[data-theme="paper"]{--rh:217deg}html[data-theme="blueprint"]{--rh:192deg}
 html[data-theme="neon"]{--rh:189deg}html[data-theme="sunset"]{--rh:8deg}html[data-theme="gold"]{--rh:309deg}
 html[data-theme="royal"]{--rh:313deg}html[data-theme="arcade"]{--rh:231deg}html[data-theme="chalk"]{--rh:230deg}
@@ -2390,7 +2391,7 @@ const TF_BEV=[[4,4,0,'rgba(255,255,255,.42)'],[-4,-4,0,'rgba(0,0,0,.3)']];   // 
 const TF_CHALK='"Bradley Hand","Segoe Print","Chalkboard SE","Marker Felt","Comic Sans MS","Comic Neue",cursive';
 const TFX={
   classic:{ff:'Quantico,Goldman,system-ui,sans-serif',fw:700,fs:.54,r:{f:.1},
-    g:{ins:[[0,1,0,'rgba(255,255,255,.2)'],[0,-3,0,'rgba(0,0,0,.2)']]},y:{ins:[[0,1,0,'rgba(255,255,255,.2)'],[0,-3,0,'rgba(0,0,0,.2)']]},a:{ins:[[0,1,0,'rgba(255,255,255,.05)'],[0,-3,0,'rgba(0,0,0,.25)']]}},
+    g:{bg:'#35b777',ins:[[0,1,0,'rgba(255,255,255,.2)'],[0,-3,0,'rgba(0,0,0,.2)']]},y:{ins:[[0,1,0,'rgba(255,255,255,.2)'],[0,-3,0,'rgba(0,0,0,.2)']]},a:{ins:[[0,1,0,'rgba(255,255,255,.05)'],[0,-3,0,'rgba(0,0,0,.25)']]}},
   terminal:{ff:TF_MONO,g:{out:[[0,0,14,'rgba(0,214,90,.35)']]}},
   paper:{ff:TF_SERIF},
   blueprint:{r:{px:3}},
@@ -2544,7 +2545,7 @@ $('#shX').onclick=closeShare;$('#shr').addEventListener('click',e=>{if(e.target.
 $('#eShare').onclick=$('#aShare').onclick=()=>openShare();
 const openHow=()=>{
   const th=document.documentElement.getAttribute('data-theme');   // name the colours of the active theme
-  $('#hwG').textContent=th===null?'Purple':th=='royal'?'Gold':'Green';
+  $('#hwG').textContent=th=='royal'?'Gold':'Green';$('#hwG').style.color=(th===null||th=='classic')?'#35b777':'var(--g)';
   $('#hwY').textContent=th=='royal'?'Blue':'Yellow';$('#hwY').style.color=th=='royal'?'#7ea2ff':'var(--y)';
   {const aw=!$('#aws').hidden;document.querySelector('#how .card').classList.toggle('aw',aw);if(aw){$('#awhY').textContent=th=='royal'?'Blue':'Yellow';$('#awhY').style.color=th=='royal'?'#7ea2ff':'var(--y)'}}$('#how').hidden=false;$('#hB').focus({preventScroll:true});
   const top=()=>{$('#how').scrollTop=0;document.querySelector('#how .card').scrollTop=0};top();requestAnimationFrame(top)},closeHow=()=>{$('#how').hidden=true;LS.set('wb_seen',1)};
