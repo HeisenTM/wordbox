@@ -1165,9 +1165,11 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
 .awb{max-width:520px}
 .awhd{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .awtt h1{font-size:26px;line-height:1.1;letter-spacing:-.03em}
-.awsub{color:var(--mut);font-size:13.5px;margin-top:6px;white-space:nowrap}
+.awsr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.awsub{color:var(--mut);font-size:13.5px;white-space:nowrap}
+.awsr .hbtn{flex:none}
 .awmode{display:flex;align-items:center;flex:none}
-.awmode .qh{margin-left:8px}
+.awmode .qh{margin:0 8px 0 0}
 .awcard{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px}
 .awtop{display:flex;align-items:flex-end;justify-content:space-between;padding:0 2px 10px;border-bottom:1px solid var(--line)}
 .awm{display:grid;gap:2px}.awm.r{text-align:right}
@@ -1191,6 +1193,7 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
 .awbig{display:grid;justify-items:center;margin-top:2px}
 .awbig b{font:700 56px/1 Goldman,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .awbig span{color:var(--mut);font-size:14px;margin-top:2px}
+.awxp{font-size:14px;font-weight:800;color:var(--g);margin-top:8px}
 .awnb{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--g);color:var(--og);border-radius:999px;padding:3px 10px;margin-top:6px}
 .awend p{color:var(--mut);font-size:13.5px;max-width:34ch;margin-top:8px}
 .awwd{display:flex;gap:4px;justify-content:center;margin:10px 0 6px}
@@ -1292,9 +1295,9 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
   <div id="aw"><div class="lbw awb">
     <div class="awhd">
       <div class="awtt"><h1>Reversdle</h1></div>
-      <div class="awmode"><div class="mseg" id="awM"><button type="button" data-m="n" class="on">Normal</button><button type="button" data-m="h">Hard</button></div><button class="qh" type="button" data-h="Normal:: gray letters are banned, yellow letters must be reused, red letters stay locked in their spot.&#10;Hard:: all of Normal, and a yellow letter must also move to a new spot every time you reuse it." aria-label="What is this?" aria-expanded="false">?</button></div>
+      <div class="awmode"><button class="qh" type="button" data-h="Normal:: gray letters are banned, yellow letters must be reused, red letters stay locked in their spot.&#10;Hard:: all of Normal, and a yellow letter must also move to a new spot every time you reuse it." aria-label="What is this?" aria-expanded="false">?</button><div class="mseg" id="awM"><button type="button" data-m="n" class="on">Normal</button><button type="button" data-m="h">Hard</button></div></div>
     </div>
-    <p class="awsub">Dodge the hidden word for as long as you can.</p>
+    <div class="awsr"><p class="awsub">Dodge the hidden word.</p><button class="hbtn" id="awNew" type="button">New word</button></div>
     <div class="awcard">
       <div class="awtop"><div class="awm"><small>Dodged</small><b id="awN">0</b></div><div class="awm r"><small>Best</small><b id="awB">0</b></div></div>
       <div class="awbd" id="awbd"></div>
@@ -1305,12 +1308,11 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
       <small id="awT"></small>
       <div class="awbig"><b id="awBig">0</b><span id="awBigL">guesses dodged</span></div>
       <em class="awnb" id="awNb" hidden>New best</em>
+      <b class="awxp" id="awXp" hidden></b>
       <p id="awS"></p>
       <div class="awwd" id="awW"></div>
       <div class="btns"><button class="btn alt" id="awSh" type="button">Share</button><button class="btn" id="awAg" type="button">Play again</button></div>
     </div>
-    <div class="awact" id="awact"><button class="hbtn" id="awNew" type="button">New word</button></div>
-    <p class="awfoot">Just for fun. Nothing here counts toward XP, stats or the leaderboard.</p>
   </div></div>
 </section>
 <section id="prs" hidden>
@@ -1356,7 +1358,7 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
 <div class="hx"><div class="ex"><i>C</i><i class="y">R</i><i>A</i><i>N</i><i>E</i></div><p><b id="awhY" style="color:var(--y)">Yellow</b>: the letter is in the word, but in a different spot. You must use it in your next guesses.</p></div>
 <div class="hx"><div class="ex"><i>C</i><i>R</i><i>A</i><i>N</i><i>E</i></div><p><b style="color:var(--text)">Gray</b>: the letter is not in the word. You can never use it again.</p></div>
 <h3 class="sh">Good to know</h3>
-<ul><li>Every guess must be a real word that follows those rules, so your choices shrink fast.</li><li>There is no limit on guesses. The game ends when you guess the hidden word, or when it is the only word left that fits.</li><li>Your score is how many guesses you dodged it for. <b>Higher is better.</b></li><li><b>Hard mode</b>: a yellow letter must also move to a new spot every time.</li><li>Just for fun: no XP, no stats and no leaderboard. Your best score is saved on this device.</li></ul></div>
+<ul><li>Every guess must be a real word that follows those rules, so your choices shrink fast.</li><li>There is no limit on guesses. The game ends when you guess the hidden word, or when it is the only word left that fits.</li><li>Your score is how many guesses you dodged it for. <b>Higher is better.</b></li><li><b>Hard mode</b>: a yellow letter must also move to a new spot every time.</li><li><b>XP:</b> you earn <b>4 XP for every guess you dodge</b>, or 6 XP in Hard mode. It is paid when a game ends, for up to 15 guesses (60 XP, or 90 in Hard).</li><li>Your words dodged and best scores are kept in your Profile stats, and there are 3 Reversdle achievements to earn.</li></ul></div>
 <button class="btn" id="hB" style="width:100%">Got it</button></div></div>
 <div id="shr" hidden><div class="card shc"><img id="shi" alt="Your wordbox result card"><div class="shO" id="shO" hidden><span id="shOl">Include advanced stats</span><button class="qh" id="shOh" type="button" data-h="" aria-label="What is this?" aria-expanded="false">?</button><button class="sw" id="shOc" type="button" role="switch" aria-checked="false" aria-label="Include advanced stats"></button></div><div class="btns"><button class="btn alt" id="shT" type="button">Copy text</button><button class="btn" id="shB" type="button" disabled>Share image</button></div><button class="lnk" id="shX" type="button">Close</button></div></div>
 <div id="spn" hidden><div class="card spc"><h2>Daily spin</h2><p id="spS">One free spin every day.</p><canvas id="spc"></canvas><div class="spr" id="spR"></div><div class="btns"><button class="btn" id="spB" type="button">Spin</button></div><button class="lnk" id="spX" type="button">Close</button><p class="spo" id="spO"></p></div></div>
@@ -1434,7 +1436,7 @@ let P=Object.assign({rc:0,L:5,N:1,name:'',xp:0,ach:{},mode:'n'},LS.get('wb_p',{}
 if(!P.axc||typeof P.axc!='object'){P.axc={};Object.keys(P.ach||{}).forEach(k=>{P.axc[k]=1})}
 // Removed achievements: if one was unlocked but its XP was never collected, credit that XP once so nothing earned is lost.
 {const GONE={owl:100,early:100,ds_100:2000};let ch=false;Object.keys(GONE).forEach(k=>{if(P.ach&&P.ach[k]&&!P.axc[k]){P.xp=(P.xp||0)+GONE[k];P.axc[k]=1;ch=true}});if(ch)LS.set('wb_p',P)}
-P.cnt=Object.assign({inv:0,edit:0,shares:0,spins:0,jack:0,made:0,cdone:0,last:'',seq:[],clean:0,cleanBest:0,fast:0,fastBest:0,nh:0,dw:null,dwBest:0},P.cnt);
+P.cnt=Object.assign({inv:0,edit:0,shares:0,spins:0,jack:0,made:0,cdone:0,last:'',seq:[],clean:0,cleanBest:0,fast:0,fastBest:0,nh:0,dw:null,dwBest:0,rvW:0,rvG:0,rvBn:0,rvBh:0,rvC:0},P.cnt);
 const LENS=[4,5,6];
 if(!P.st&&!P.sm){ // first run with per-length stats: earlier games count as 5-letter
   const w=Math.max(P.wins||0,P.best||0),g=Math.max(P.games||0,w);
@@ -1561,6 +1563,9 @@ const ACH=[
  {id:'sr_pb',c:'Speedrun',n:'Personal Best',d:'Beat your own record for a speedrun setup',x:0,t:()=>spOk(s=>s.newPb)},
  {id:'sr_25',c:'Speedrun',n:'Regular Runner',d:'Finish 15 speedruns',x:0,t:()=>P.sr.c.runs>=15,p:()=>[Math.min(P.sr.c.runs,15),15]},
  {id:'sr_200',c:'Speedrun',n:'Speed Reader',d:'Solve 100 words in speedruns',x:0,t:()=>P.sr.c.words>=100,p:()=>[Math.min(P.sr.c.words,100),100]},
+ {id:'rv_5',c:'Reversdle',n:'Dodger',d:'Dodge the hidden word for 5 guesses in one Reversdle game',x:40,t:()=>Math.max(P.cnt.rvBn||0,P.cnt.rvBh||0)>=5,p:()=>[Math.min(Math.max(P.cnt.rvBn||0,P.cnt.rvBh||0),5),5]},
+ {id:'rv_h5',c:'Reversdle',n:'Hard to Catch',d:'Dodge the hidden word for 5 guesses in a Hard Reversdle game',x:100,t:()=>(P.cnt.rvBh||0)>=5,p:()=>[Math.min(P.cnt.rvBh||0,5),5]},
+ {id:'rv_50',c:'Reversdle',n:'Artful Dodger',d:'Dodge 50 words in total in Reversdle',x:150,t:()=>(P.cnt.rvW||0)>=50,p:()=>[Math.min(P.cnt.rvW||0,50),50]},
  {id:'master',c:'Grandmaster',n:'Grandmaster',d:'Unlock every other achievement. Earns a golden crown on your name',x:3000,r:1,t:()=>ACH.every(a=>a.id=='master'||P.ach[a.id]),p:()=>[achN(),ACH.length-1]}
 ];
 function evalAch(ctx){const got=[];let ch=true;while(ch){ch=false;for(const a of ACH)if(!P.ach[a.id]&&a.t(ctx)){P.ach[a.id]=Date.now();got.push(a);ch=true}}return got}
@@ -3574,6 +3579,10 @@ function statsHtml(s0){
     const sc=s0.sr||{},cn=s0.cnt||{};
     const oth=[['Speedruns finished',sc.runs||0],['Speedrun words solved',sc.words||0],['Perfect speedruns',sc.perfect||0],['Custom challenges played',cn.cdone||0],['Custom challenges created',cn.made||0]].filter(r=>r[1]>0);
     if(oth.length)h+=SH('Speedrun and Custom','These have their own rules, so they are kept apart from the modes above. They are not counted in the win rate, guess chart or streaks, and the filters do not change them.')+'<div class="at">'+oth.map(([k,v])=>`<div class="arc"><span>${k}</span><b>${v}</b></div>`).join('')+'</div>'}
+  {
+    const cn=s0.cnt||{},g=cn.rvG||0;
+    if(g>0){const rv=[['Words dodged',cn.rvW||0],['Games played',g],['Average dodged per game',((cn.rvW||0)/g).toFixed(1)],['Best, Normal mode',cn.rvBn||0],['Best, Hard mode',cn.rvBh||0],['Times cornered',cn.rvC||0]];
+      h+=SH('Reversdle','Words dodged:: every guess you got through without hitting the hidden word, added up over all games.\nBest:: the most guesses dodged in one game, for each mode.\nTimes cornered:: games that ended because only the hidden word was left.\nReversdle has its own rules, so it is not counted in the win rate, guess chart or streaks, and the filters do not change it.')+'<div class="at">'+rv.map(([k,v])=>`<div class="arc"><span>${k}</span><b>${v}</b></div>`).join('')+'</div>'}}
   h+=SH('Personal records','Records follow the filters above.\nFastest solve:: the quickest win by the timer.\nMost games in a day:: counted by calendar day.\nLongest daily streak:: most days in a row with at least one win. With a mode or length selected, it only counts wins in that selection since the timeline began.')+recsHtml(s0,a,rows);
   {
     h+=SH('Performance over time','Win rate:: wins divided by games in each period.\nAvg guesses:: wins only. Lower is better.\nGames:: how many were finished.\nThe timeline starts from the first game played after this feature was added. Older games are only in your totals.');
@@ -3719,36 +3728,44 @@ function awRule(w,I,hard){
   if(hard)for(let i=0;i<5;i++)if(I.yel[i][w[i]])return 'Hard mode: '+w[i].toUpperCase()+' cannot go in the '+AW_ORD[i]+' spot again.';
   return''}
 const awScore=A=>A.why=='word'?Math.max(0,A.gs.length-1):A.gs.length;
-const awBestOf=m=>{const b=LS.get(AW_BEST,{});return +(b&&b[m])||0};
-function awSave(){if(AW)LS.set(AW_KEY,{s:AW.s,g:AW.gs.map(g=>g.w),m:AW.m,o:AW.over?1:0,y:AW.why,nb:AW.nb?1:0})}
+const awBestOf=m=>Math.max(P.cnt[m=='h'?'rvBh':'rvBn']||0,+((LS.get(AW_BEST,{})||{})[m])||0);
+const awXp=(n,m)=>Math.round(Math.min(n,15)*4*(m=='h'?1.5:1));
+function awSave(){if(AW)LS.set(AW_KEY,{s:AW.s,g:AW.gs.map(g=>g.w),m:AW.m,o:AW.over?1:0,y:AW.why,nb:AW.nb?1:0,x:AW.xp||0,l:AW.lv||0})}
 function awNew(m){awWords();const pool=lists[5];
-  AW={s:pool[Math.floor(Math.random()*pool.length)],m:m=='h'?'h':'n',gs:[],cur:'',over:false,why:'',nb:false};
+  AW={s:pool[Math.floor(Math.random()*pool.length)],m:m=='h'?'h':'n',gs:[],cur:['','','','',''],pos:0,over:false,why:'',nb:false,xp:0,lv:0};
   LS.set('wb_aw_m',AW.m);awSave();awRender()}
 function awLoad(){awWords();const d=LS.get(AW_KEY,null);
   if(d&&typeof d.s=='string'&&awSet.has(d.s)&&Array.isArray(d.g)&&d.g.every(w=>typeof w=='string'&&awSet.has(w))&&(d.m=='n'||d.m=='h'))
-    AW={s:d.s,m:d.m,gs:d.g.map(w=>({w,fb:awFb(w,d.s)})),cur:'',over:!!d.o,why:d.y||'',nb:!!d.nb};
+    AW={s:d.s,m:d.m,gs:d.g.map(w=>({w,fb:awFb(w,d.s)})),cur:['','','','',''],pos:0,over:!!d.o,why:d.y||'',nb:!!d.nb,xp:+d.x||0,lv:+d.l||0};
   else awNew(LS.get('wb_aw_m','n'))}
 function awOpen(){if(!AW)awLoad();awRender()}
 function awBad(msg){SFX.bad&&SFX.bad();toast(msg,2400);navigator.vibrate&&navigator.vibrate(20);
   const r=$('#awcur');if(r){r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake')}}
-function awCur(){const r=$('#awcur');if(!r||!AW)return;[...r.children].forEach((t,i)=>{t.textContent=AW.cur[i]||'';t.classList.toggle('f',!!AW.cur[i])})}
-function awType(c){if(!AW||AW.over||AW.cur.length>=5)return;AW.cur+=c;SFX.key&&SFX.key();navigator.vibrate&&navigator.vibrate(6);awCur()}
-function awDel(){if(!AW||AW.over||!AW.cur.length)return;AW.cur=AW.cur.slice(0,-1);SFX.key&&SFX.key();awCur()}
+function awCur(){const r=$('#awcur');if(!r||!AW)return;[...r.children].forEach((t,i)=>{t.textContent=AW.cur[i]||'';t.classList.add('ed');t.classList.toggle('f',!!AW.cur[i]);t.classList.toggle('sel',i==AW.pos&&!AW.over)})}
+function awSetPos(p){if(!AW||AW.over)return;AW.pos=Math.max(0,Math.min(5,p));awCur()}
+function awType(c){if(!AW||AW.over||AW.pos>=5)return;const i=AW.pos;AW.cur[i]=c;let n=i+1;while(n<5&&AW.cur[n])n++;AW.pos=n;SFX.key&&SFX.key();navigator.vibrate&&navigator.vibrate(6);awCur()}
+function awDel(){if(!AW||AW.over)return;let i=AW.pos;if(!(i<5&&AW.cur[i])){i--;if(i<0)return}AW.cur[i]='';AW.pos=i;SFX.key&&SFX.key();awCur()}
 function awSubmit(){const A=AW;if(!A||A.over)return;
-  if(A.cur.length<5)return awBad('Not enough letters');
-  const w=A.cur;
+  if(A.cur.some(ch=>!ch))return awBad('Not enough letters');
+  const w=A.cur.join('');
   if(!awSet.has(w))return awBad('Not in word list');
   if(A.gs.some(g=>g.w==w))return awBad('Already guessed');
   const msg=awRule(w,awInfo(A.gs),A.m=='h');if(msg)return awBad(msg);
-  A.cur='';A.gs.push({w,fb:awFb(w,A.s)});
+  A.cur=['','','','',''];A.pos=0;A.gs.push({w,fb:awFb(w,A.s)});
   if(w==A.s)return awEnd('word');
   const I=awInfo(A.gs),hard=A.m=='h',used=new Set(A.gs.map(g=>g.w));
   if(!awPool.some(x=>x!=A.s&&!used.has(x)&&!awRule(x,I,hard)))return awEnd('forced');
   awSave();awRender(true)}
 function awEnd(why){const A=AW;A.over=true;A.why=why;
-  const n=awScore(A),b=LS.get(AW_BEST,{})||{};
-  if(n>(+b[A.m]||0)){b[A.m]=n;LS.set(AW_BEST,b);A.nb=true}
-  awSave();awRender(true);if(A.nb&&SFX.win)SFX.win()}
+  const n=awScore(A),k=P.cnt,bk=A.m=='h'?'rvBh':'rvBn',lv0=lvInfo(P.xp);
+  A.nb=n>0&&n>awBestOf(A.m);
+  A.xp=awXp(n,A.m);P.xp+=A.xp;
+  k.rvG=(k.rvG||0)+1;k.rvW=(k.rvW||0)+n;if(why=='forced')k.rvC=(k.rvC||0)+1;if(n>(k[bk]||0))k[bk]=n;
+  const lv1=lvInfo(P.xp);A.lv=lv1.L>lv0.L?lv1.L:0;
+  awSave();awRender(true);
+  save();stats();pushScore();ev2(null);   // XP, profile stats, leaderboard XP and achievements
+  if(A.lv){setTimeout(()=>{toast('Level up! You reached level '+A.lv,2200);SFX.level&&SFX.level()},700)}
+  else if(A.nb&&SFX.win)SFX.win()}
 function awRender(anim){const A=AW;if(!A)return;
   const bd=$('#awbd'),rowsN=matchMedia('(max-width:620px)').matches?(innerHeight>=880?5:4):(innerHeight>=900?6:innerHeight>=780?5:4);
   bd.style.setProperty('--rows',rowsN);bd.textContent='';
@@ -3757,8 +3774,8 @@ function awRender(anim){const A=AW;if(!A)return;
     for(let i=0;i<5;i++)row.appendChild(mk((g.fb[i]=='r'?'g rd':g.fb[i])+(anim&&r==A.gs.length-1?' flip':''),g.w[i],i));
     bd.appendChild(row)});
   if(!A.over){const row=document.createElement('div');row.className='row';row.id='awcur';
-    for(let i=0;i<5;i++)row.appendChild(mk(A.cur[i]?'f':'',A.cur[i]));
-    bd.appendChild(row)}
+    for(let i=0;i<5;i++)row.appendChild(mk('ed',''));
+    bd.appendChild(row);awCur()}
   for(let k=bd.children.length;k<rowsN;k++){const row=document.createElement('div');row.className='row gz';
     for(let i=0;i<5;i++)row.appendChild(mk('',''));
     bd.appendChild(row)}
@@ -3773,14 +3790,14 @@ function awRender(anim){const A=AW;if(!A)return;
     const ys=must.map(c=>'<span class="tile y">'+c+'</span>').join('')||'<em>none</em>';
     const bn=[...I.ban].sort().map(c=>c.toUpperCase()).join(' ')||'none yet';
     cl.innerHTML='<div class="awg"><small>Locked</small><div class="awmi">'+lk+'</div></div><div class="awg"><small>Must use</small><div class="awmi">'+ys+'</div></div><div class="awg awgb"><small>Banned</small><span>'+bn+'</span></div>'}
-  $('#awkb').hidden=A.over;$('#awact').hidden=A.over;
+  $('#awkb').hidden=A.over;$('#awNew').hidden=A.over;
   $('#awM').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==A.m));
   $('#awN').textContent=A.over?awScore(A):A.gs.length;$('#awB').textContent=awBestOf(A.m);
   const e=$('#awend');e.hidden=!A.over;
   if(A.over){const n=awScore(A);
     $('#awT').textContent=A.why=='forced'?'Cornered':'You hit the word';
     $('#awBig').textContent=n;$('#awBigL').textContent='guess'+(n==1?'':'es')+' dodged';
-    $('#awNb').hidden=!A.nb;
+    $('#awNb').hidden=!A.nb;{const xe=$('#awXp');xe.hidden=!(A.xp||A.lv);xe.textContent='+'+(A.xp||0)+' XP'+(A.lv?' \u00b7 Level up! Level '+A.lv:'')}
     $('#awS').textContent=A.why=='forced'?'Only one word fit every clue, so there was no way to dodge it any longer. The word was:':'You guessed the hidden word.';
     $('#awW').hidden=A.why=='word';$('#awW').innerHTML=[...A.s].map(c=>'<span class="tile g rd">'+c+'</span>').join('');
     setTimeout(()=>{try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch{}},A.why=='forced'||anim?500:0)}}
@@ -3844,7 +3861,10 @@ addEventListener('keydown',e=>{
   if(t=='INPUT'||t=='TEXTAREA'||t=='SELECT')return;
   if(e.key=='Enter'){if(t=='BUTTON'||t=='A')return;e.preventDefault();awSubmit()}
   else if(e.key=='Backspace'){e.preventDefault();awDel()}
+  else if(e.key=='ArrowLeft'){e.preventDefault();awSetPos(AW.pos-1)}
+  else if(e.key=='ArrowRight'){e.preventDefault();awSetPos(AW.pos+1)}
   else if(/^[a-z]$/i.test(e.key))awType(e.key.toLowerCase())});
+$('#awbd').addEventListener('click',e=>{const t=e.target.closest('.tile.ed');if(!t||!AW||AW.over)return;awSetPos([...t.parentElement.children].indexOf(t))});
 $('#awM').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;b.blur();
   const m=b.dataset.m;if(!AW||m==AW.m)return;
   if(AW.gs.length&&!AW.over&&!await askConfirm('Switch mode?','Your current word is dropped and a new one starts.','Switch',true))return;
@@ -3853,7 +3873,7 @@ $('#awNew').onclick=async function(){this.blur();
   if(AW.gs.length&&!AW.over&&!await askConfirm('Start a new word?','Your current word is dropped.','New word',true))return;
   awNew(AW.m)};
 $('#awAg').onclick=()=>awNew(AW.m);
-$('#awSh').onclick=()=>openShare({draw:awDrawCard,text:awShareText,file:'wordbox-reversdle.png',alt:'Your Reversdle result card',nostat:true});
+$('#awSh').onclick=()=>openShare({draw:awDrawCard,text:awShareText,file:'wordbox-reversdle.png',alt:'Your Reversdle result card'});
 $('#nAw').onclick=()=>{location.hash='reversdle';view('antiwordle')};
 
 (function init(){
