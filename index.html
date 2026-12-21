@@ -1280,6 +1280,7 @@ html:not([data-theme]) :is(.vsm i.g),html[data-theme="classic"] :is(.vsm i.g){--
 .vsinp:focus{outline:none;border-color:var(--g)}
 .vsrow .btn{flex:none}
 /* the match: no animation anywhere */
+.vstop{display:flex;justify-content:flex-start;margin-bottom:8px}
 .vsbar{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
 .vsme,.vsopp{display:grid;gap:1px;min-width:0}.vsopp{text-align:right}
 .vsbar small{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
@@ -1290,7 +1291,7 @@ html:not([data-theme]) :is(.vsm i.g),html[data-theme="classic"] :is(.vsm i.g){--
 .vsgo{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:10px;border-radius:18px;background:color-mix(in srgb,var(--bg) 62%,transparent)}
 .vsgo small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .vsgo b{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:3px solid var(--g);box-shadow:0 8px 28px rgba(0,0,0,.35);font:700 40px/1 Goldman,system-ui,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
-.vsbd{--t:clamp(36px,calc((min(100vw - 24px,520px) - 124px)/5),60px);display:grid;gap:5px;justify-content:center;margin:14px auto 0}
+.vsbd{--t:clamp(36px,min(calc((min(100vw - 24px,520px) - 124px)/5),calc((100dvh - 520px)/6)),60px);display:grid;gap:5px;justify-content:center;margin:14px auto 0}
 .vsr{display:grid;grid-template-columns:repeat(5,var(--t)) auto;gap:4px;align-items:center}
 .vsbd .tile{animation:none!important;transition:none!important}
 .vsm{display:grid;grid-template-columns:repeat(5,11px);gap:2px;margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}
@@ -1493,6 +1494,7 @@ html:not([data-theme]) :is(.vsm i.g),html[data-theme="classic"] :is(.vsm i.g){--
     </div>
 
     <div id="vsMatch" hidden>
+      <div class="vstop"><button class="hbtn" id="vsLeaveT" type="button">Leave match</button></div>
       <div class="vsbar">
         <div class="vsme"><small>You</small><b id="vsMeN">You</b></div>
         <div class="vsmid"><b id="vsClock">0:00</b><small id="vsModeL">Normal</small></div>
@@ -4126,10 +4128,12 @@ const vsSleep=ms=>new Promise(r=>setTimeout(r,ms));
 const vsFmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const vsSrv=()=>Date.now()+VS.off;
 function vsSync(ts,t0){const t1=Date.now(),rtt=t1-t0;if(!VS.rtt||rtt<=VS.rtt+60){VS.off=ts-(t0+t1)/2;VS.rtt=rtt}}
+async function vsEnsureSync(mid){try{await vsW('m/'+mid,{c:SV})}catch{}}
+async function vsGo(c){await vsEnsureSync(c.mid);if(c.tok!==undefined&&c.tok!==VS.tok)return false;vsBegin(c);return true}
 async function vsR(path){const r=await fetch(DB+'/h2h/'+path+'.json',{cache:'no-store'});if(!r.ok){const e=new Error('h2h '+r.status);e.status=r.status;throw e}return r.json()}
 async function vsW(path,body,method){const t0=Date.now(),r=await fetch(DB+'/h2h/'+path+'.json',{method:method||'PATCH',body:JSON.stringify(body)});
   if(!r.ok){const e=new Error('h2h '+r.status);e.status=r.status;throw e}
-  const j=await r.json();if(j&&typeof j=='object'){const ts=j.hb||j.t||j.ack;if(typeof ts=='number'&&ts>1e12)vsSync(ts,t0)}return j}
+  const j=await r.json();if(j&&typeof j=='object'){const ts=j.hb||j.t||j.ack||j.c;if(typeof ts=='number'&&ts>1e12)vsSync(ts,t0)}return j}
 const vsDel=path=>fetch(DB+'/h2h/'+path+'.json',{method:'DELETE'}).catch(()=>{});
 const vsCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=a[Math.floor(Math.random()*a.length)];return c};
 const vsShow=id=>{['#vsHome','#vsChoose','#vsSearch','#vsFall','#vsFriend','#vsBot','#vsMatch'].forEach(s=>{$(s).hidden=s!=id});VS.ph=id.slice(3).toLowerCase();try{$('#vs').scrollTop=0}catch{}};
@@ -4199,7 +4203,7 @@ async function vsHostMatch(tok,oppVid,oppName,name){
     const dl=Date.now()+4500;
     while(Date.now()<dl&&tok===VS.tok){
       const m=await vsR('m/'+mid);
-      if(m&&typeof m.ack==='number'){vsDel('q/'+VID);vsBegin({kind:'online',mid,slot:'a',mode:'n',opp:oppName,start:m.ack+3000});return true}
+      if(m&&typeof m.ack==='number'){vsDel('q/'+VID);await vsGo({kind:'online',mid,slot:'a',mode:'n',opp:oppName,start:m.ack+3000,tok});return true}
       await vsSleep(450)}
   }catch(e){}
   vsDel('m/'+mid);try{await vsW('q/'+VID,{v:null,m:null})}catch{}
@@ -4211,7 +4215,7 @@ async function vsGuestJoin(tok,mid,hostName){
     const r=await vsW('m/'+mid,{ack:SV});
     if(!r||typeof r.ack!=='number')return false;
     vsDel('q/'+VID);
-    vsBegin({kind:'online',mid,slot:'b',mode:'n',opp:String(m.an||hostName||'Rival').slice(0,16),start:r.ack+3000});
+    await vsGo({kind:'online',mid,slot:'b',mode:'n',opp:String(m.an||hostName||'Rival').slice(0,16),start:r.ack+3000,tok});
     return true}catch(e){return false}}
 
 // ---------- play a friend ----------
@@ -4226,7 +4230,7 @@ async function vsCreateRoom(){
   while(tok===VS.tok&&Date.now()<until){
     try{const m=await vsR('m/'+code);
       if(tok!==VS.tok)return;
-      if(m&&m.b&&typeof m.ack==='number'){vsBegin({kind:'friend',mid:code,slot:'a',mode,opp:String(m.bn||'Friend').slice(0,16),start:m.ack+3000});return}
+      if(m&&m.b&&typeof m.ack==='number'){await vsGo({kind:'friend',mid:code,slot:'a',mode,opp:String(m.bn||'Friend').slice(0,16),start:m.ack+3000,tok});return}
     }catch(e){}
     await vsSleep(1000)}
   if(tok===VS.tok){vsDel('m/'+code);VS.tok++;$('#vsMake').hidden=false;$('#vsJoin').hidden=false;$('#vsRoom').hidden=true;$('#vsJMsg').textContent='That room expired. Make a new one.'}}
@@ -4245,18 +4249,19 @@ async function vsJoinRoom(raw){
     const chk=await vsR('m/'+code);
     if(!chk||chk.b!==VID||!r||typeof r.ack!=='number'){msg.textContent='That room is already full.';return}
     if(tok!==VS.tok)return;
-    vsBegin({kind:'friend',mid:code,slot:'b',mode:(m.md==='h'||m.md==='b')?m.md:'n',opp:String(m.an||'Friend').slice(0,16),start:r.ack+3000});
+    await vsGo({kind:'friend',mid:code,slot:'b',mode:(m.md==='h'||m.md==='b')?m.md:'n',opp:String(m.an||'Friend').slice(0,16),start:r.ack+3000,tok});
   }catch(e){if(tok===VS.tok)msg.textContent='Could not join. Check your connection and try again.'}}
 
 // ---------- the match ----------
+function vsStartAt(c){const now=Date.now();if(c.kind==='bot')return now+3000;let t=c.start-VS.off;if(t-now>8000)t=now+3000;else if(t<now-30000)t=now;return t}
 function vsBegin(c){
   vsStop();VS.tok++;awWords();
   const mid=c.mid||('bot'+Date.now()),L=lists[5];
   const word=c.kind==='bot'?L[Math.floor(Math.random()*L.length)]:L[vsHash(mid+':w')%L.length];
   const M={kind:c.kind,mid,slot:c.slot||'a',mode:c.mode||'n',word,
-    opp:{name:c.opp,rows:[],n:0,d:0,ts:null,hb:0},
+    opp:{name:c.opp,rows:[],n:0,d:0,ts:null,hb:0,hbAt:Date.now(),never:false},
     me:{gs:[],cur:['','','','',''],pos:0,d:0,ts:null,n:0,t:null},
-    startAt:c.kind==='bot'?Date.now()+3000:c.start-VS.off,live:false,ended:false,res:null,fail:0,gone:0,dirty:false,verifying:false,elapsed:0,
+    startAt:vsStartAt(c),startSrv:c.kind==='bot'?null:c.start,live:false,ended:false,res:null,fail:0,gone:0,dirty:false,verifying:false,elapsed:0,
     bot:c.kind==='bot'?{lv:c.lv,hist:[],timer:null}:null};
   VS.M=M;vsShow('#vsMatch');vsRender();
   VS.ti=setInterval(()=>vsClock(M),250);vsClock(M);
@@ -4265,6 +4270,7 @@ function vsClock(M){
   if(VS.M!==M){clearInterval(VS.ti);return}
   const now=Date.now();
   if(!M.live&&!M.ended){
+    if(M.startSrv){const t=M.startSrv-VS.off;if(t-now<=8000&&Math.abs(t-M.startAt)>150)M.startAt=t}
     if(now>=M.startAt){M.live=true;if(M.bot)vsBotSchedule(M);vsRender()}
     else{$('#vsGo').hidden=false;$('#vsGoN').textContent=Math.max(1,Math.ceil((M.startAt-now)/1000))}}
   const el=M.ended?M.elapsed:(M.live?now-M.startAt:0);
@@ -4305,11 +4311,12 @@ async function vsSolvedOnline(M){
   vsEvalEnd(M)}
 function vsApplyRemote(M,m){
   const o=m&&m['p'+(M.slot==='a'?'b':'a')];
-  if(!o){if(M.live&&!M.opp.hb&&Date.now()-M.startAt>25000&&M.opp.d===0){M.opp.d=3;vsRender()}return}
+  if(!o){if(M.live&&!M.opp.hb&&Date.now()-M.startAt>25000&&M.opp.d===0){M.opp.d=3;M.opp.never=true;vsRender()}return}
   const rows=o.r?String(o.r).split(',').filter(x=>/^[gya]{5}$/.test(x)).slice(0,6):[];
   const before=M.opp.rows.length+'|'+M.opp.d;
-  M.opp.rows=rows;M.opp.n=rows.length;M.opp.d=(+o.d>=0&&+o.d<=3)?+o.d:0;M.opp.ts=typeof o.ts==='number'?o.ts:null;M.opp.hb=+o.hb||0;
-  if(M.live&&M.opp.d===0&&M.opp.hb&&vsSrv()-M.opp.hb>20000)M.opp.d=3;
+  M.opp.rows=rows;M.opp.n=rows.length;M.opp.d=(+o.d>=0&&+o.d<=3)?+o.d:0;M.opp.ts=typeof o.ts==='number'?o.ts:null;
+  if((+o.hb||0)!==M.opp.hb){M.opp.hb=+o.hb||0;M.opp.hbAt=Date.now()}
+  if(M.live&&M.opp.d===0&&M.opp.hb&&Date.now()-(M.opp.hbAt||Date.now())>25000)M.opp.d=3;
   if(M.opp.rows.length+'|'+M.opp.d!==before)vsRender()}
 async function vsNetLoop(M){
   let n=0;
@@ -4326,7 +4333,7 @@ async function vsNetLoop(M){
 // ---------- who won ----------
 function vsEval(M){
   const me=M.me,op=M.opp;
-  if(M.kind!=='bot'&&op.d===3&&me.d!==1)return{r:'win',why:'left'};
+  if(M.kind!=='bot'&&op.d===3&&me.d!==1)return op.never?{r:'draw',why:'noshow'}:{r:'win',why:'left'};
   if(me.d===1&&op.d===1){
     if(me.ts&&op.ts&&me.ts!==op.ts)return{r:me.ts<op.ts?'win':'lose',why:'solved'};
     return me.n!==op.n?{r:me.n<op.n?'win':'lose',why:'solved'}:{r:'draw',why:'both'}}
@@ -4340,7 +4347,7 @@ function vsFinish(M,r,why){
   M.ended=true;M.res={r,why};M.elapsed=Math.min(VS_LIM,Math.max(0,Date.now()-M.startAt));
   if(M.bot)clearTimeout(M.bot.timer);
   if(M.kind!=='bot'){if(why!=='left')vsPush(M).catch(()=>{});if(M.slot==='a')setTimeout(()=>vsDel('m/'+M.mid),25000)}
-  if(why!=='conn'){const rec=vsRec();rec[r==='win'?'w':r==='lose'?'l':'d']++;LS.set(VS_KEY,rec)}
+  if(why!=='conn'&&why!=='noshow'){const rec=vsRec();rec[r==='win'?'w':r==='lose'?'l':'d']++;LS.set(VS_KEY,rec)}
   if(r==='win')SFX.win&&SFX.win();else if(r==='lose')SFX.bad&&SFX.bad();
   vsRender();vsHomeRender()}
 async function vsLeave(){
@@ -4418,12 +4425,12 @@ function vsRender(){
   const d=document.createElement('span');d.className='vsdots';d.textContent='\u25cf'.repeat(gr)+'\u25cb'.repeat(5-gr);d.title='Rival best row: '+gr+' correct';
   st.appendChild(a);st.appendChild(d);
   // result
-  const e=$('#vsEnd');e.hidden=!M.ended;$('#vsShare').hidden=!!(M.res&&M.res.why==='conn');$('#vsLeave').textContent=M.ended?'Back to menu':'Leave match';
+  const e=$('#vsEnd');e.hidden=!M.ended;$('#vsShare').hidden=!!(M.res&&(M.res.why==='conn'||M.res.why==='noshow'));$('#vsLeaveT').textContent=M.ended?'Menu':'Leave match';$('#vsLeave').textContent=M.ended?'Back to menu':'Leave match';
   if(M.ended){const r=M.res;
     $('#vsET').textContent=M.mode==='n'?'Head to Head':'Head to Head \u00b7 '+VS_MN[M.mode];
     const H=$('#vsEH');H.className='vsbig '+(r.r==='win'?'win':r.r==='lose'?'lose':'');
-    H.textContent=r.r==='win'?'You win':r.r==='lose'?(r.why==='forfeit'?'You left':'You lost'):(r.why==='time'?"Time's up":r.why==='conn'?'Connection lost':'Draw');
-    $('#vsES').textContent=r.why==='left'?'Your rival left the match.':r.why==='forfeit'?'Leaving counts as a loss.':r.why==='time'?'Nobody solved it in time.':r.why==='both'&&r.r==='draw'?(me.d===1?'You both solved it at the same moment.':'Nobody solved it.'):r.why==='conn'?'The match could not be finished. It was not counted.':r.r==='win'?'You got there first.':'Your rival got there first.';
+    H.textContent=r.r==='win'?'You win':r.r==='lose'?(r.why==='forfeit'?'You left':'You lost'):(r.why==='time'?"Time's up":r.why==='conn'?'Connection lost':r.why==='noshow'?'No contest':'Draw');
+    $('#vsES').textContent=r.why==='left'?'Your rival left the match.':r.why==='forfeit'?'Leaving counts as a loss.':r.why==='time'?'Nobody solved it in time.':r.why==='both'&&r.r==='draw'?(me.d===1?'You both solved it at the same moment.':'Nobody solved it.'):r.why==='conn'?'The match could not be finished. It was not counted.':r.why==='noshow'?'Your rival never showed up. It was not counted.':r.r==='win'?'You got there first.':'Your rival got there first.';
     $('#vsEMe').textContent=me.d===1?'Solved in '+me.n+(me.n===1?' guess':' guesses')+' \u00b7 '+vsFmt(me.t||0):me.n?me.n+' '+(me.n===1?'guess':'guesses')+', not solved':'No guesses';
     $('#vsEOppL').textContent=M.opp.name;
     $('#vsEOpp').textContent=od.d===1?'Solved in '+od.n+(od.n===1?' guess':' guesses'):od.n?od.n+' '+(od.n===1?'guess':'guesses')+', not solved':'No guesses';
@@ -4432,7 +4439,7 @@ function vsRender(){
     try{e.scrollIntoView({block:'nearest'})}catch{}}}
 
 // ---------- sharing ----------
-const vsShareable=()=>!!VS.M&&VS.M.ended&&VS.M.res&&VS.M.res.why!=='conn';
+const vsShareable=()=>!!VS.M&&VS.M.ended&&VS.M.res&&VS.M.res.why!=='conn'&&VS.M.res.why!=='noshow';
 function vsShareText(){
   const M=VS.M,r=M.res,E={g:'\u{1F7E9}',y:'\u{1F7E8}',a:'\u2B1B'},mine=vsRows(M),opp=M.opp.rows,n=Math.max(mine.length,opp.length);
   const head=r.r==='win'?'Won':r.r==='lose'?'Lost':'Draw';
@@ -4508,7 +4515,7 @@ $('#vsCopy').onclick=async()=>{const link=location.origin+location.pathname+'#vs
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:'Race me on wordbox! Join my room: '+link});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(link);toast('Link copied')}catch{toast('Could not copy')}};
 $('#vsStartBot').onclick=()=>vsStartBot(VS.mode,VS.lv);
-$('#vsLeave').onclick=vsLeave;
+$('#vsLeave').onclick=vsLeave;$('#vsLeaveT').onclick=vsLeave;
 $('#vsMenu').onclick=vsReset;
 $('#vsShare').onclick=()=>{if(vsShareable())openShare({draw:vsDrawCard,text:vsShareText,file:'wordbox-head-to-head.png',alt:'Your Head to Head result'})};
 $('#vsAgain2').onclick=()=>{const M=VS.M;if(!M)return vsReset();
