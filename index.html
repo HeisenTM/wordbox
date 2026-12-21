@@ -1202,7 +1202,10 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
 .awend .btns{width:100%;margin-top:10px}
 .awact{display:flex;justify-content:center;margin-top:12px}
 .awfoot{text-align:center;color:var(--mut);font-size:12px;margin-top:14px;opacity:.8}
-#howAw{display:none}
+#howAw,#howVs{display:none}
+.card.how.vs>:not(#howVs):not(#hB){display:none}
+.card.how.vs #howVs{display:block}
+.card.how.vs{}
 .card.how.aw>:not(#howAw):not(#hB){display:none}
 .card.how.aw #howAw{display:block}
 /* small screens: every tab is one tap away. Icons for all, label only on the tab you are on. */
@@ -1227,13 +1230,99 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
 #eTip .lnk{margin:0 0 0 auto;font-size:11.5px;font-weight:600;color:var(--mut);padding:0;text-align:right}
 #eTip p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
 @media(max-height:640px){#eTip{display:none}}
+/* ===== Head to Head (1v1) ===== */
+html:not([data-theme]) :is(.vsm i.g),html[data-theme="classic"] :is(.vsm i.g){--g:#35b777}
+#vs{overflow:auto;padding:14px 2px 24px}
+.vsb{max-width:520px}
+.vsh h1{font-size:26px;line-height:1.1;letter-spacing:-.03em}
+.vssub{color:var(--mut);font-size:13.5px;margin-top:6px}
+.vsrec{display:flex;gap:8px;margin-top:16px}
+.vsrec>div{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;justify-items:center;gap:2px}
+.vsrec b{font:700 24px/1.1 Goldman,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.vsrec small{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.vsplay{width:100%;margin-top:14px}
+.vshow{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;counter-reset:vs}
+.vshow li{display:block;position:relative;padding:12px 14px 12px 50px;background:var(--panel);border:1px solid var(--line);border-radius:14px;counter-increment:vs}
+.vshow li::before{content:counter(vs);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--g) 16%,transparent);color:var(--g);font-weight:800;font-size:13px}
+.vshow li b,.vshow li span{display:block;text-align:left;justify-self:start;width:auto}
+.vshow b{font-size:14px}
+.vshow span{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px}
+.vsopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--text);margin-top:10px}
+.vsopt:first-of-type{margin-top:18px}
+.vsopt:hover{border-color:color-mix(in srgb,var(--g) 55%,var(--line))}
+.vsi{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--g) 16%,transparent);color:var(--g)}
+.vsopt b{display:block;font-size:15px}
+.vsopt small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.vsact{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.vscard{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px}
+.vsct{font-size:14px}
+.vsrow{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mut);font-size:13px}
+.vsrow>span{display:inline-flex;align-items:center}
+.vsrow .qh{margin-left:8px}
+.vssc{justify-items:center;text-align:center;padding:22px 16px}
+.vssecs{font:700 40px/1 Goldman,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.vstrack{width:100%;height:8px;border-radius:99px;background:var(--a);overflow:hidden}
+.vstrack i{display:block;height:100%;width:0;background:var(--g);border-radius:99px}
+.vssc small,.vswait,.vsmsg{color:var(--mut);font-size:12.5px}
+.vslvs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.vslv{text-align:left;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--text)}
+.vslv b{display:block;font-size:14px}
+.vslv small{display:block;color:var(--mut);font-size:12px;margin-top:2px;line-height:1.35}
+.vslv.on{border-color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--panel))}
+.vslv:hover{border-color:color-mix(in srgb,var(--g) 55%,var(--line))}
+.vscode{font:700 38px/1 Goldman,system-ui,sans-serif;letter-spacing:.14em;text-align:center;padding:10px 0 2px;user-select:all}
+.vsnote{color:var(--mut);font-size:12.5px;line-height:1.4;text-align:center;margin:0}
+.vsbtns{display:flex;gap:10px}.vsbtns .btn{flex:1}
+.vswait,.vsmsg{text-align:center;min-height:16px}
+.vsmsg{text-align:left}
+.vsinp{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;background:var(--a);border:1px solid var(--line);color:var(--text);font:700 18px Goldman,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.vsinp:focus{outline:none;border-color:var(--g)}
+.vsrow .btn{flex:none}
+/* the match: no animation anywhere */
+.vsbar{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.vsme,.vsopp{display:grid;gap:1px;min-width:0}.vsopp{text-align:right}
+.vsbar small{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.vsbar b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vsmid{text-align:center;display:grid;gap:1px}.vsmid b{font:700 22px/1.1 Goldman,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow:visible}
+.vsrule{margin:8px 0 0;text-align:center;color:var(--mut);font-size:12.5px}
+.vsgo{margin-top:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center;display:grid;gap:2px}
+.vsgo small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.vsgo b{font:700 44px/1.1 Goldman,system-ui,sans-serif;color:var(--g)}
+.vsbd{--t:clamp(36px,calc((min(100vw - 24px,520px) - 124px)/5),60px);display:grid;gap:5px;justify-content:center;margin:14px auto 0}
+.vsr{display:grid;grid-template-columns:repeat(5,var(--t)) auto;gap:4px;align-items:center}
+.vsbd .tile{animation:none!important;transition:none!important}
+.vsm{display:grid;grid-template-columns:repeat(5,11px);gap:2px;margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}
+.vsm i{display:block;width:11px;height:11px;border-radius:3px;background:transparent;border:1px solid var(--line);box-sizing:border-box}
+.vsm i.g{background:var(--g);border-color:transparent}
+.vsm i.y{background:var(--y);border-color:transparent}
+.vsm i.a{background:var(--kp);border-color:transparent}
+.vsbd.blind .tile.g,.vsbd.blind .tile.y,.vsbd.blind .tile.a{color:transparent!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+.vsst{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-radius:12px;background:var(--a);color:var(--mut);font-size:12.5px}
+.vsst b{color:var(--text);font-weight:700}
+.vsst .vsdots{letter-spacing:.2em;white-space:nowrap}
+.vsst.warn{color:#e5484d}.vsst.warn b{color:#e5484d}
+#vskb{padding:12px 0 2px;display:grid;gap:6px;user-select:none;touch-action:manipulation;max-width:520px;margin:0 auto}
+.vsend{margin-top:14px}
+.vsend h2{font-size:21px}
+.vsbig{font:700 44px/1.05 Goldman,system-ui,sans-serif;letter-spacing:-.01em;margin-top:2px}
+.vsbig.win{color:var(--g)}.vsbig.lose{color:#e5484d}
+.vslines{width:100%;display:grid;gap:6px;margin-top:10px}
+.vslines>div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--a);font-size:13px}
+.vslines span{color:var(--mut)}
+.vsend .awwd .tile{width:44px;height:44px;font-size:22px;border-radius:9px}
+.vsend>.hbtn{margin-top:8px}
+
+@media(max-width:620px){#nVs{--ni:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18'/%3E%3C/svg%3E")}}
+@media(max-width:430px){nav{gap:2px}nav button{min-width:36px;padding:0 6px}nav button.on{padding:0 10px}}
+@media(max-width:380px){nav button{min-width:34px;padding:0 5px}nav button.on{font-size:12px;padding:0 8px}nav button.on::before{margin-right:5px}}
+@media(max-width:350px){nav button{min-width:32px;padding:0 4px}nav button.on{font-size:11px;padding:0 6px}nav button.on::before{margin-right:4px}}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
   <button class="logo" id="lg" aria-label="wordbox home">wordbox</button>
-  <nav><button id="nP" class="on" title="Play">Play</button><button id="nL" title="Leaderboard">Leaderboard</button><button id="nCu" title="Custom">Custom</button><button id="nSp" title="Speedrun">Speedrun</button><button id="nAw" title="Reversdle">Reversdle</button><button id="nPr" title="Profile">Profile</button></nav>
+  <nav><button id="nP" class="on" title="Play">Play</button><button id="nL" title="Leaderboard">Leaderboard</button><button id="nVs" title="Head to Head">1v1</button><button id="nCu" title="Custom">Custom</button><button id="nSp" title="Speedrun">Speedrun</button><button id="nAw" title="Reversdle">Reversdle</button><button id="nPr" title="Profile">Profile</button></nav>
   <div class="tools"><button id="nF" type="button" aria-label="Daily streak"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><b id="nFn">0</b></button><button id="nD" aria-label="Daily spin"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><i class="dot" hidden></i></button><button id="nG" aria-label="Settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button><button id="nH" aria-label="How to play">?</button></div>
 </header>
 
@@ -1335,6 +1424,97 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
     </div>
   </div></div>
 </section>
+<section id="vss" hidden>
+  <div id="vs"><div class="lbw vsb">
+
+    <div id="vsHome">
+      <div class="vsh"><h1>Head to Head</h1><p class="vssub">Race a rival to the same word.</p></div>
+      <div class="vsrec"><div><b id="vsW">0</b><small>Wins</small></div><div><b id="vsL">0</b><small>Losses</small></div><div><b id="vsD">0</b><small>Draws</small></div></div>
+      <button class="btn vsplay" id="vsPlay" type="button">Play</button>
+      <ol class="vshow">
+        <li><b>Same word, same time.</b><span>You both get the same hidden word and play at once. No turns.</span></li>
+        <li><b>First to solve it wins.</b><span>Out of guesses? You are out, but your rival keeps going.</span></li>
+        <li><b>See how close they are.</b><span>The small squares beside your board show your rival's colors, row by row. Never their letters.</span></li>
+      </ol>
+    </div>
+
+    <div id="vsChoose" hidden>
+      <div class="vsh"><h1>Choose a match</h1><p class="vssub">Who do you want to race?</p></div>
+      <button class="vsopt" id="vsOnline" type="button"><span class="vsi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><b>Online match</b><small>Find a rival now. 5 letters, Normal mode.</small></span></button>
+      <button class="vsopt" id="vsFriendB" type="button"><span class="vsi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.7 6 5.5"/></svg></span><span><b>Play a friend</b><small>Make a room and share the code.</small></span></button>
+      <button class="vsopt" id="vsBotB" type="button"><span class="vsi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13v.01M15 13v.01M9 16.5h6"/></svg></span><span><b>Play a bot</b><small>Pick the mode and how sharp it is.</small></span></button>
+      <div class="vsact"><button class="hbtn" id="vsBack1" type="button">Back</button></div>
+    </div>
+
+    <div id="vsSearch" hidden>
+      <div class="vsh"><h1>Finding a rival</h1><p class="vssub">Looking for someone who is online right now.</p></div>
+      <div class="vscard vssc"><b class="vssecs" id="vsSecs">10s</b><div class="vstrack"><i id="vsBarFill"></i></div><small>Online matches are 5 letters, Normal mode.</small></div>
+      <div class="vsact"><button class="hbtn" id="vsCancelS" type="button">Cancel</button></div>
+    </div>
+
+    <div id="vsFall" hidden>
+      <div class="vsh"><h1 id="vsFallT">Nobody is around</h1><p class="vssub" id="vsFallS">No rival was found. Race a bot instead? Pick how sharp it is.</p></div>
+      <div class="vslvs" id="vsFallLv"></div>
+      <div class="vsact"><button class="hbtn" id="vsAgain" type="button">Search again</button><button class="hbtn" id="vsBack2" type="button">Back</button></div>
+    </div>
+
+    <div id="vsFriend" hidden>
+      <div class="vsh"><h1>Play a friend</h1><p class="vssub">Same word, same time, no turns.</p></div>
+      <div class="vscard" id="vsMake">
+        <b class="vsct">Make a room</b>
+        <div class="vsrow"><span>Mode</span><div class="mseg" id="vsFM"><button type="button" data-m="n" class="on">Normal</button><button type="button" data-m="h">Hard</button><button type="button" data-m="b">Blind</button></div></div>
+        <button class="btn" id="vsMk" type="button">Create room</button>
+      </div>
+      <div class="vscard" id="vsRoom" hidden>
+        <b class="vsct">Room ready</b>
+        <div class="vscode" id="vsCode">-----</div>
+        <p class="vsnote">Send your friend this code, or the link. The match starts as soon as they join.</p>
+        <div class="vsbtns"><button class="btn alt" id="vsCopy" type="button">Copy link</button><button class="btn alt" id="vsCancelR" type="button">Cancel</button></div>
+        <small class="vswait" id="vsWait">Waiting for your friend...</small>
+      </div>
+      <div class="vscard" id="vsJoin">
+        <b class="vsct">Join a room</b>
+        <div class="vsrow"><input id="vsCodeIn" class="vsinp" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="Enter code" aria-label="Room code"><button class="btn" id="vsGoJ" type="button">Join</button></div>
+        <small class="vsmsg" id="vsJMsg"></small>
+      </div>
+      <div class="vsact"><button class="hbtn" id="vsBack3" type="button">Back</button></div>
+    </div>
+
+    <div id="vsBot" hidden>
+      <div class="vsh"><h1>Play a bot</h1><p class="vssub">Choose a mode and how sharp it is.</p></div>
+      <div class="vscard">
+        <div class="vsrow"><span>Mode <button class="qh" type="button" data-h="Normal:: no extra rules.&#10;Hard:: you must reuse revealed hints.&#10;Blind:: past letters are hidden, only the colors stay." aria-label="What is this?" aria-expanded="false">?</button></span><div class="mseg" id="vsBM"><button type="button" data-m="n" class="on">Normal</button><button type="button" data-m="h">Hard</button><button type="button" data-m="b">Blind</button></div></div>
+      </div>
+      <div class="vslvs" id="vsBotLv"></div>
+      <button class="btn vsplay" id="vsStartBot" type="button">Start match</button>
+      <div class="vsact"><button class="hbtn" id="vsBack4" type="button">Back</button></div>
+    </div>
+
+    <div id="vsMatch" hidden>
+      <div class="vsbar">
+        <div class="vsme"><small>You</small><b id="vsMeN">You</b></div>
+        <div class="vsmid"><b id="vsClock">0:00</b><small id="vsModeL">Normal</small></div>
+        <div class="vsopp"><small>Rival</small><b id="vsOppN">Rival</b></div>
+      </div>
+      <p class="vsrule" id="vsRule" hidden></p>
+      <div class="vsgo" id="vsGo" hidden><small>Get ready</small><b id="vsGoN">3</b></div>
+      <div class="vsbd" id="vsbd"></div>
+      <div class="vsst" id="vsSt"></div>
+      <div id="vskb"></div>
+      <div class="awend vsend" id="vsEnd" hidden>
+        <small id="vsET"></small>
+        <b class="vsbig" id="vsEH"></b>
+        <p id="vsES"></p>
+        <div class="vslines"><div><span>You</span><b id="vsEMe"></b></div><div><span id="vsEOppL">Rival</span><b id="vsEOpp"></b></div></div>
+        <div class="awwd" id="vsEW"></div>
+        <div class="btns"><button class="btn alt" id="vsShare" type="button">Share</button><button class="btn" id="vsAgain2" type="button">Play again</button></div>
+        <button class="hbtn" id="vsMenu" type="button">Menu</button>
+      </div>
+      <div class="vsact" id="vsLeaveW"><button class="hbtn" id="vsLeave" type="button">Leave match</button></div>
+    </div>
+
+  </div></div>
+</section>
 <section id="prs" hidden>
   <div id="pf"><div class="lbw">
     <button class="lnk2" id="pBack" type="button" hidden>&larr; Back to leaderboard</button>
@@ -1380,6 +1560,12 @@ html[data-theme="news"] .tile.g.rd,html[data-theme="news"] .k.g.rd,html[data-the
 <div class="hx"><div class="ex"><i>C</i><i>R</i><i>A</i><i>N</i><i>E</i></div><p><b style="color:var(--text)">Gray</b>: the letter is not in the word. You can never use it again.</p></div>
 <h3 class="sh">Good to know</h3>
 <ul><li>Every guess must be a real word that follows those rules, so your choices shrink fast.</li><li>There is no limit on guesses. The game ends when you guess the hidden word, or when it is the only word left that fits.</li><li>Your score is how many guesses you dodged it for. <b>Higher is better.</b></li><li><b>Hard mode</b>: a yellow letter must also move to a new spot every time.</li><li><b>XP:</b> you earn <b>4 XP for every guess you dodge</b>, or 6 XP in Hard mode. It is paid when a game ends, for up to 15 guesses (60 XP, or 90 in Hard).</li><li>Your words dodged and best scores are kept in your Profile stats, and there are 3 Reversdle achievements to earn.</li></ul></div>
+<div id="howVs"><h2>How to play Head to Head</h2>
+<p class="hs">Race a rival to the <b>same hidden word</b>. You both play at the same time, with no turns.</p>
+<div class="hx"><div class="ex"><i class="g">C</i><i>R</i><i>A</i><i>N</i><i>E</i></div><p><b style="color:#35b777">First to solve it wins.</b> You have 6 guesses. If you run out, you are out, but your rival keeps going.</p></div>
+<div class="hx"><div class="ex"><i class="g" style="width:11px;height:11px;min-width:0;padding:0;border-radius:3px"></i><i class="y" style="width:11px;height:11px;min-width:0;padding:0;border-radius:3px"></i><i style="width:11px;height:11px;min-width:0;padding:0;border-radius:3px"></i></div><p>The small squares beside each row show your <b>rival's colors</b> for that guess number. You see how close they are, never their letters.</p></div>
+<h3 class="sh">Good to know</h3>
+<ul><li><b>Online match:</b> looks for a rival for 10 seconds, then offers a bot. Always 5 letters, Normal mode.</li><li><b>Play a friend:</b> make a room, send the code or the link, and pick Normal, Hard or Blind.</li><li><b>Play a bot:</b> pick the mode and how sharp it is, from Rookie to Mastermind.</li><li><b>Hard:</b> reuse revealed hints. <b>Blind:</b> past letters are hidden, only the colors stay.</li><li>A match ends after 5 minutes with no winner, and leaving counts as a loss.</li><li>Share your result as an image or as text. Your record is kept on this device.</li></ul></div>
 <button class="btn" id="hB" style="width:100%">Got it</button></div></div>
 <div id="shr" hidden><div class="card shc"><img id="shi" alt="Your wordbox result card"><div class="shO" id="shO" hidden><span id="shOl">Include advanced stats</span><button class="qh" id="shOh" type="button" data-h="" aria-label="What is this?" aria-expanded="false">?</button><button class="sw" id="shOc" type="button" role="switch" aria-checked="false" aria-label="Include advanced stats"></button></div><div class="btns"><button class="btn alt" id="shT" type="button">Copy text</button><button class="btn" id="shB" type="button" disabled>Share image</button></div><button class="lnk" id="shX" type="button">Close</button></div></div>
 <div id="spn" hidden><div class="card spc"><h2>Daily spin</h2><p id="spS">One free spin every day.</p><canvas id="spc"></canvas><div class="spr" id="spR"></div><div class="btns"><button class="btn" id="spB" type="button">Spin</button></div><button class="lnk" id="spX" type="button">Close</button><p class="spo" id="spO"></p></div></div>
@@ -2015,7 +2201,7 @@ const ksOnBtn=()=>{const a=document.activeElement;return !!a&&(a.tagName=='BUTTO
 const ksList=q=>[...document.querySelectorAll(q+' button')].filter(b=>!b.hidden&&!b.disabled&&b.getClientRects().length>0);
 function ksStep(q,d){const bs=ksList(q);if(!bs.length)return false;let i=bs.findIndex(b=>b.classList.contains('on'));if(i<0)i=0;const j=i+d;if(j>=0&&j<bs.length)bs[j].click();return true}
 function ksNth(q,n){const b=ksList(q)[n-1];if(!b)return false;b.click();return true}
-const KSSCR=[['#play','#nP'],['#lbs','#nL'],['#cus','#nCu'],['#spd','#nSp'],['#aws','#nAw'],['#prs','#nPr']];
+const KSSCR=[['#play','#nP'],['#lbs','#nL'],['#vss','#nVs'],['#cus','#nCu'],['#spd','#nSp'],['#aws','#nAw'],['#prs','#nPr']];
 function ksGo(d){let i=KSSCR.findIndex(x=>!$(x[0]).hidden);if(i<0)i=0;$(KSSCR[(i+d+KSSCR.length)%KSSCR.length][1]).click();return true}
 // copy the letters already known to be green (right letter, right place) into the current guess
 function ksGreens(){
@@ -2051,7 +2237,7 @@ function ksHint(){
   if(!b||b.hidden||!b.getClientRects().length){toast('Hints are not available here',1500);return true}
   if(b.disabled){toast('No hints left for this word',1500);return true}
   b.click();return true}
-const ALL=['play','lb','cus','spd','prof'],PL='play';
+const ALL=['play','lb','cus','spd','aw','vs','prof'],PL='play';
 // ---- Playing
 ks('Playing',["'"],"'",PL,'Copy known correct letters into the guess',ksGreens);
 ks('Playing',[';'],';',PL,'Hint',ksHint);
@@ -2106,7 +2292,7 @@ ks('Custom games',['Enter'],'Enter','cus','Create the game',()=>{if(ksOnBtn())re
 function ksCtxs(){
   if(['#cfm','#cres','#cint','#csh','#dcm','#how','#hhm','#spr','#ksm','#set','#spk','#stm'].some(ksVis))return null;
   if(ksVis('#shr'))return['shr'];if(ksVis('#spn'))return['spn'];if(ksVis('#end'))return['end'];
-  const m={'#play':'play','#lbs':'lb','#cus':'cus','#spd':'spd','#aws':'aw','#prs':'prof'};
+  const m={'#play':'play','#lbs':'lb','#cus':'cus','#spd':'spd','#aws':'aw','#vss':'vs','#prs':'prof'};
   for(const q in m)if(!$(q).hidden)return(q=='#play'&&ksVis('#after'))?['after','play']:[m[q]];
   return null}
 addEventListener('keydown',e=>{
@@ -2547,7 +2733,7 @@ const openHow=()=>{
   const th=document.documentElement.getAttribute('data-theme');   // name the colours of the active theme
   $('#hwG').textContent=th=='royal'?'Gold':'Green';$('#hwG').style.color=(th===null||th=='classic')?'#35b777':'var(--g)';
   $('#hwY').textContent=th=='royal'?'Blue':'Yellow';$('#hwY').style.color=th=='royal'?'#7ea2ff':'var(--y)';
-  {const aw=!$('#aws').hidden;document.querySelector('#how .card').classList.toggle('aw',aw);if(aw){$('#awhY').textContent=th=='royal'?'Blue':'Yellow';$('#awhY').style.color=th=='royal'?'#7ea2ff':'var(--y)'}}$('#how').hidden=false;$('#hB').focus({preventScroll:true});
+  {const aw=!$('#aws').hidden;document.querySelector('#how .card').classList.toggle('aw',aw);document.querySelector('#how .card').classList.toggle('vs',!$('#vss').hidden);if(aw){$('#awhY').textContent=th=='royal'?'Blue':'Yellow';$('#awhY').style.color=th=='royal'?'#7ea2ff':'var(--y)'}}$('#how').hidden=false;$('#hB').focus({preventScroll:true});
   const top=()=>{$('#how').scrollTop=0;document.querySelector('#how .card').scrollTop=0};top();requestAnimationFrame(top)},closeHow=()=>{$('#how').hidden=true;LS.set('wb_seen',1)};
 $('#nH').onclick=openHow;$('#how').addEventListener('click',e=>{if(e.target.id=='how')closeHow()});$('#hB').onclick=closeHow;
 $('#lg').onclick=()=>{location.hash='';view('play')};
@@ -3403,11 +3589,11 @@ setInterval(()=>{dotUpd();if(!$('#spn').hidden)spinStatus()},30000);
 
 // ---- views ----
 function view(v){
-  const pg={play:'#play',leaderboard:'#lbs',custom:'#cus',speedrun:'#spd',antiwordle:'#aws',profile:'#prs'};
+  const pg={play:'#play',leaderboard:'#lbs',custom:'#cus',speedrun:'#spd',antiwordle:'#aws',h2h:'#vss',profile:'#prs'};
   $('#rc').hidden=true;
   for(const k in pg)$(pg[k]).hidden=k!=v;
-  $('#nP').classList.toggle('on',v=='play');$('#nL').classList.toggle('on',v=='leaderboard');$('#nCu').classList.toggle('on',v=='custom');$('#nPr').classList.toggle('on',v=='profile');$('#nSp').classList.toggle('on',v=='speedrun');$('#nAw').classList.toggle('on',v=='antiwordle');{const on=document.querySelector('nav button.on'),nv=on&&on.parentNode;if(nv&&nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:on.getBoundingClientRect().left-nv.getBoundingClientRect().left+nv.scrollLeft-(nv.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}
-  if(v=='leaderboard')loadLB();else if(v=='profile')renderProfile();else if(v=='custom')renderCustom();else if(v=='speedrun')renderSpeedrun();else if(v=='antiwordle')awOpen();else{fit();if(v=='play'&&S&&S.cu&&S.cu.sp&&S.cu.fin&&S.cu.st)spResults(S.cu,true)}
+  $('#nP').classList.toggle('on',v=='play');$('#nL').classList.toggle('on',v=='leaderboard');$('#nCu').classList.toggle('on',v=='custom');$('#nPr').classList.toggle('on',v=='profile');$('#nSp').classList.toggle('on',v=='speedrun');$('#nAw').classList.toggle('on',v=='antiwordle');$('#nVs').classList.toggle('on',v=='h2h');{const on=document.querySelector('nav button.on'),nv=on&&on.parentNode;if(nv&&nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:on.getBoundingClientRect().left-nv.getBoundingClientRect().left+nv.scrollLeft-(nv.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}
+  if(v=='leaderboard')loadLB();else if(v=='profile')renderProfile();else if(v=='custom')renderCustom();else if(v=='speedrun')renderSpeedrun();else if(v=='antiwordle')awOpen();else if(v=='h2h')vsOpen();else{fit();if(v=='play'&&S&&S.cu&&S.cu.sp&&S.cu.fin&&S.cu.st)spResults(S.cu,true)}
 }
 $('#nP').onclick=()=>{location.hash='';view('play')};
 $('#nL').onclick=()=>{location.hash='leaderboard';view('leaderboard')};
@@ -3922,6 +4108,411 @@ function animTip(){
     e.hidden=false;void e.offsetWidth;e.classList.add('s');hideFtip.t=setTimeout(hideFtip,11000)},700)}
 $('#ftX').onclick=hideFtip;
 $('#ftS').onclick=()=>{hideFtip();$('#nG').click()};
+// ===== Head to Head (1v1): race a rival to the same word. Colors only are shared, never letters. No animation. =====
+const VS_KEY='wb_vs',VS_LIM=300000,VS_SEARCH=10000,SV={'.sv':'timestamp'};
+const VS_MN={n:'Normal',h:'Hard',b:'Blind'};
+const VS_RULE={n:'',h:'Hard mode: every revealed hint must be reused.',b:'Blind mode: past letters are hidden, only the colors stay.'};
+const VS_LV={
+  r:{n:'Rookie',d:'Slow, and slips up a lot',lo:15,hi:28,acc:.5,smart:0},
+  m:{n:'Regular',d:'Steady, but still slips',lo:9,hi:17,acc:.8,smart:.35},
+  p:{n:'Pro',d:'Fast and sharp',lo:5.5,hi:10,acc:.95,smart:.8},
+  x:{n:'Mastermind',d:'Almost never slips',lo:3.2,hi:6.5,acc:1,smart:1}};
+let VS={ph:'home',tok:0,M:null,off:0,rtt:0,mode:'n',lv:'m',fmode:'n',ti:null};
+const vsRec=()=>Object.assign({w:0,l:0,d:0},LS.get(VS_KEY,{})||{});
+const vsName=()=>(P.name&&/^[A-Za-z0-9_]{3,16}$/.test(P.name))?P.name:'Guest';
+const vsHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const vsSleep=ms=>new Promise(r=>setTimeout(r,ms));
+const vsFmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const vsSrv=()=>Date.now()+VS.off;
+function vsSync(ts,t0){const t1=Date.now(),rtt=t1-t0;if(!VS.rtt||rtt<=VS.rtt+60){VS.off=ts-(t0+t1)/2;VS.rtt=rtt}}
+async function vsR(path){const r=await fetch(DB+'/h2h/'+path+'.json',{cache:'no-store'});if(!r.ok){const e=new Error('h2h '+r.status);e.status=r.status;throw e}return r.json()}
+async function vsW(path,body,method){const t0=Date.now(),r=await fetch(DB+'/h2h/'+path+'.json',{method:method||'PATCH',body:JSON.stringify(body)});
+  if(!r.ok){const e=new Error('h2h '+r.status);e.status=r.status;throw e}
+  const j=await r.json();if(j&&typeof j=='object'){const ts=j.hb||j.t||j.ack;if(typeof ts=='number'&&ts>1e12)vsSync(ts,t0)}return j}
+const vsDel=path=>fetch(DB+'/h2h/'+path+'.json',{method:'DELETE'}).catch(()=>{});
+const vsCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=a[Math.floor(Math.random()*a.length)];return c};
+const vsShow=id=>{['#vsHome','#vsChoose','#vsSearch','#vsFall','#vsFriend','#vsBot','#vsMatch'].forEach(s=>{$(s).hidden=s!=id});VS.ph=id.slice(3).toLowerCase();try{$('#vs').scrollTop=0}catch{}};
+
+// ---------- hard mode, same rule as the main game ----------
+function vsHardErr(g,prev,ans){const need={},pos=[];
+  for(const pg of prev){const cnt={};evaluate(pg,ans).forEach((r,i)=>{if(r==='g')pos[i]=pg[i];if(r!=='a')cnt[pg[i]]=(cnt[pg[i]]||0)+1});
+    for(const k in cnt)need[k]=Math.max(need[k]||0,cnt[k])}
+  for(let i=0;i<g.length;i++)if(pos[i]&&g[i]!==pos[i])return ORD[i]+' letter must be '+pos[i].toUpperCase();
+  for(const k in need)if([...g].filter(x=>x===k).length<need[k])return 'Guess must contain '+k.toUpperCase();
+  return null}
+
+// ---------- screens ----------
+function vsHomeRender(){const r=vsRec();$('#vsW').textContent=r.w;$('#vsL').textContent=r.l;$('#vsD').textContent=r.d}
+function vsLvButtons(box,onPick){box.textContent='';
+  Object.keys(VS_LV).forEach(k=>{const L=VS_LV[k],b=document.createElement('button');b.type='button';b.className='vslv';b.dataset.k=k;
+    b.innerHTML='<b></b><small></small>';b.firstChild.textContent=L.n;b.lastChild.textContent=L.d;b.onclick=()=>onPick(k);box.appendChild(b)})}
+function vsMarkLv(){$('#vsBotLv').querySelectorAll('.vslv').forEach(b=>b.classList.toggle('on',b.dataset.k===VS.lv))}
+function vsMarkModes(){$('#vsBM').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===VS.mode));$('#vsFM').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===VS.fmode))}
+function vsOpen(){
+  const h=/^#vs=([A-Za-z0-9]{4,8})$/.exec(location.hash||'');
+  if(h&&!(VS.M&&!VS.M.ended)){history.replaceState(null,'','#headtohead');vsFriendScreen(h[1]);return}
+  if(VS.M&&VS.ph==='match'){vsShow('#vsMatch');vsRender();return}
+  if(VS.ph==='search'||VS.ph==='friend'||VS.ph==='fall'||VS.ph==='choose'||VS.ph==='bot'){vsShow('#vs'+VS.ph[0].toUpperCase()+VS.ph.slice(1));return}
+  vsHome()}
+function vsHome(){vsHomeRender();vsShow('#vsHome')}
+function vsStop(){clearInterval(VS.ti);VS.ti=null;if(VS.M&&VS.M.bot)clearTimeout(VS.M.bot.timer)}
+function vsReset(){vsStop();VS.tok++;VS.M=null;vsHome()}
+function vsFriendScreen(prefill){VS.tok++;$('#vsMake').hidden=false;$('#vsRoom').hidden=true;$('#vsJoin').hidden=false;$('#vsJMsg').textContent='';vsMarkModes();vsShow('#vsFriend');
+  if(prefill){$('#vsCodeIn').value=String(prefill).toUpperCase();vsJoinRoom(prefill)}}
+function vsFallback(why){VS.tok++;
+  $('#vsFallT').textContent=why==='none'?'Nobody is around':'Online is not available';
+  $('#vsFallS').textContent=why==='none'?'No rival was found. Race a bot instead? Pick how sharp it is.':'Online matchmaking is not available right now. Race a bot instead? Pick how sharp it is.';
+  vsShow('#vsFall')}
+
+// ---------- online matchmaking: look for 10 seconds, then offer a bot ----------
+async function vsSearch(){
+  const tok=++VS.tok,t0=Date.now(),name=vsName();VS.mode='n';
+  vsShow('#vsSearch');$('#vsBarFill').style.width='0%';$('#vsSecs').textContent=Math.ceil(VS_SEARCH/1000)+'s';
+  const tick=setInterval(()=>{if(tok!==VS.tok){clearInterval(tick);return}const el=Date.now()-t0;$('#vsBarFill').style.width=Math.min(100,el/VS_SEARCH*100)+'%';$('#vsSecs').textContent=Math.max(0,Math.ceil((VS_SEARCH-el)/1000))+'s'},200);
+  try{await vsW('q/'+VID,{t:SV,n:name},'PUT')}catch(e){clearInterval(tick);if(tok===VS.tok)vsFallback('off');return}
+  let beat=Date.now(),found=false;
+  while(tok===VS.tok&&Date.now()-t0<VS_SEARCH){
+    try{
+      if(Date.now()-beat>1800){await vsW('q/'+VID,{t:SV});beat=Date.now()}
+      const qs=(await vsR('q'))||{};
+      if(tok!==VS.tok)break;
+      const now=vsSrv(),ok=e=>e&&typeof e==='object'&&typeof e.t==='number'&&now-e.t<9000;
+      const others=Object.keys(qs).filter(k=>k!==VID&&ok(qs[k])).sort();
+      const claim=others.filter(k=>qs[k].v===VID&&typeof qs[k].m==='string')[0];
+      if(claim){if(await vsGuestJoin(tok,qs[claim].m,qs[claim].n)){found=true;break}}
+      else{const cand=others.filter(k=>k>VID&&!qs[k].v)[0];
+        if(cand&&await vsHostMatch(tok,cand,String(qs[cand].n||'Guest').slice(0,16),name)){found=true;break}}
+    }catch(e){if(e&&(e.status===401||e.status===403)){clearInterval(tick);if(tok===VS.tok)vsFallback('off');return}}
+    await vsSleep(900)}
+  clearInterval(tick);
+  if(found||tok!==VS.tok)return;
+  vsDel('q/'+VID);vsFallback('none')}
+async function vsHostMatch(tok,oppVid,oppName,name){
+  const mid=(VID.slice(0,5)+oppVid.slice(0,5)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,30);
+  try{
+    await vsW('m/'+mid,{a:VID,b:oppVid,an:name,bn:oppName,md:'n',k:'o',c:SV},'PUT');
+    await vsW('q/'+VID,{v:oppVid,m:mid});
+    const dl=Date.now()+4500;
+    while(Date.now()<dl&&tok===VS.tok){
+      const m=await vsR('m/'+mid);
+      if(m&&typeof m.ack==='number'){vsDel('q/'+VID);vsBegin({kind:'online',mid,slot:'a',mode:'n',opp:oppName,start:m.ack+3000});return true}
+      await vsSleep(450)}
+  }catch(e){}
+  vsDel('m/'+mid);try{await vsW('q/'+VID,{v:null,m:null})}catch{}
+  return false}
+async function vsGuestJoin(tok,mid,hostName){
+  try{
+    const m=await vsR('m/'+mid);
+    if(!m||m.b!==VID||m.ack)return false;
+    const r=await vsW('m/'+mid,{ack:SV});
+    if(!r||typeof r.ack!=='number')return false;
+    vsDel('q/'+VID);
+    vsBegin({kind:'online',mid,slot:'b',mode:'n',opp:String(m.an||hostName||'Rival').slice(0,16),start:r.ack+3000});
+    return true}catch(e){return false}}
+
+// ---------- play a friend ----------
+async function vsCreateRoom(){
+  const tok=++VS.tok,mode=VS.fmode,name=vsName(),msg=$('#vsJMsg');msg.textContent='';
+  let code=null;
+  try{for(let i=0;i<5&&!code;i++){const c=vsCode();if(!(await vsR('m/'+c))){await vsW('m/'+c,{a:VID,an:name,md:mode,k:'f',c:SV},'PUT');code=c}}}
+  catch(e){if(tok===VS.tok){$('#vsJMsg').textContent='Rooms are not available right now. Try a bot instead.'}return}
+  if(!code||tok!==VS.tok){if(code)vsDel('m/'+code);return}
+  $('#vsMake').hidden=true;$('#vsJoin').hidden=true;$('#vsRoom').hidden=false;$('#vsCode').textContent=code;$('#vsWait').textContent='Waiting for your friend...';
+  VS.room=code;const until=Date.now()+10*60*1000;
+  while(tok===VS.tok&&Date.now()<until){
+    try{const m=await vsR('m/'+code);
+      if(tok!==VS.tok)return;
+      if(m&&m.b&&typeof m.ack==='number'){vsBegin({kind:'friend',mid:code,slot:'a',mode,opp:String(m.bn||'Friend').slice(0,16),start:m.ack+3000});return}
+    }catch(e){}
+    await vsSleep(1000)}
+  if(tok===VS.tok){vsDel('m/'+code);VS.tok++;$('#vsMake').hidden=false;$('#vsJoin').hidden=false;$('#vsRoom').hidden=true;$('#vsJMsg').textContent='That room expired. Make a new one.'}}
+function vsCancelRoom(){VS.tok++;if(VS.room){vsDel('m/'+VS.room);VS.room=null}$('#vsMake').hidden=false;$('#vsJoin').hidden=false;$('#vsRoom').hidden=true}
+async function vsJoinRoom(raw){
+  const code=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,''),msg=$('#vsJMsg');
+  if(code.length<4){msg.textContent='Enter the room code.';return}
+  const tok=++VS.tok;msg.textContent='Joining...';
+  try{
+    const m=await vsR('m/'+code);
+    if(tok!==VS.tok)return;
+    if(!m||!m.a||m.k!=='f'){msg.textContent='No room with that code. Check it and try again.';return}
+    if(m.a===VID){msg.textContent='That is your own room.';return}
+    if(m.b){msg.textContent='That room is already full.';return}
+    const r=await vsW('m/'+code,{b:VID,bn:vsName(),ack:SV});
+    const chk=await vsR('m/'+code);
+    if(!chk||chk.b!==VID||!r||typeof r.ack!=='number'){msg.textContent='That room is already full.';return}
+    if(tok!==VS.tok)return;
+    vsBegin({kind:'friend',mid:code,slot:'b',mode:(m.md==='h'||m.md==='b')?m.md:'n',opp:String(m.an||'Friend').slice(0,16),start:r.ack+3000});
+  }catch(e){if(tok===VS.tok)msg.textContent='Could not join. Check your connection and try again.'}}
+
+// ---------- the match ----------
+function vsBegin(c){
+  vsStop();VS.tok++;awWords();
+  const mid=c.mid||('bot'+Date.now()),L=lists[5];
+  const word=c.kind==='bot'?L[Math.floor(Math.random()*L.length)]:L[vsHash(mid+':w')%L.length];
+  const M={kind:c.kind,mid,slot:c.slot||'a',mode:c.mode||'n',word,
+    opp:{name:c.opp,rows:[],n:0,d:0,ts:null,hb:0},
+    me:{gs:[],cur:['','','','',''],pos:0,d:0,ts:null,n:0,t:null},
+    startAt:c.kind==='bot'?Date.now()+3000:c.start-VS.off,live:false,ended:false,res:null,fail:0,gone:0,dirty:false,verifying:false,elapsed:0,
+    bot:c.kind==='bot'?{lv:c.lv,hist:[],timer:null}:null};
+  VS.M=M;vsShow('#vsMatch');vsRender();
+  VS.ti=setInterval(()=>vsClock(M),250);vsClock(M);
+  if(M.kind!=='bot')vsNetLoop(M)}
+function vsClock(M){
+  if(VS.M!==M){clearInterval(VS.ti);return}
+  const now=Date.now();
+  if(!M.live&&!M.ended){
+    if(now>=M.startAt){M.live=true;if(M.bot)vsBotSchedule(M);vsRender()}
+    else{$('#vsGo').hidden=false;$('#vsGoN').textContent=Math.max(1,Math.ceil((M.startAt-now)/1000))}}
+  const el=M.ended?M.elapsed:(M.live?now-M.startAt:0);
+  $('#vsClock').textContent=vsFmt(el);
+  if(M.live&&!M.ended&&el>VS_LIM)vsFinish(M,'draw','time')}
+
+// ---------- your guesses ----------
+const vsRows=M=>M.me.gs.map(g=>g.fb.join(''));
+function vsCan(){const M=VS.M;return !!M&&M.live&&!M.ended&&!M.me.d&&!M.verifying&&!$('#vss').hidden}
+function vsSetPos(p){if(!vsCan())return;VS.M.me.pos=Math.max(0,Math.min(5,p));vsRender()}
+function vsType(ch){if(!vsCan())return;const me=VS.M.me;if(me.pos>=5)return;const i=me.pos;me.cur[i]=ch;let n=i+1;while(n<5&&me.cur[n])n++;me.pos=n;SFX.key&&SFX.key();vsRender()}
+function vsDelCh(){if(!vsCan())return;const me=VS.M.me;let i=me.pos;if(!(i<5&&me.cur[i])){i--;if(i<0)return}me.cur[i]='';me.pos=i;SFX.key&&SFX.key();vsRender()}
+function vsBad(msg){SFX.bad&&SFX.bad();toast(msg,2000);navigator.vibrate&&navigator.vibrate(20)}
+async function vsSubmit(){
+  const M=VS.M;if(!vsCan())return;const me=M.me;
+  if(me.cur.some(c=>!c))return vsBad('Not enough letters');
+  const w=me.cur.join('');awWords();
+  if(!awSet.has(w))return vsBad('Not in word list');
+  if(M.mode==='h'){const he=vsHardErr(w,me.gs.map(g=>g.w),M.word);if(he)return vsBad(he)}
+  const fb=evaluate(w,M.word),solved=fb.every(x=>x==='g');
+  me.gs.push({w,fb});me.cur=['','','','',''];me.pos=0;me.n=me.gs.length;me.t=Date.now()-M.startAt;
+  if(solved)me.d=1;else if(me.gs.length>=6)me.d=2;
+  M.dirty=true;vsRender();
+  if(M.kind==='bot'){if(solved)me.ts=Date.now();vsEvalEnd(M);return}
+  if(solved)await vsSolvedOnline(M);
+  else{try{await vsPush(M)}catch{}vsEvalEnd(M)}}
+async function vsPush(M){
+  const me=M.me,body={hb:SV,r:vsRows(M).join(','),n:me.n,d:me.d};
+  if(me.d===1&&!me.ts)body.ts=SV;
+  const j=await vsW('m/'+M.mid+'/p'+M.slot,body);
+  if(j&&typeof j.ts==='number')me.ts=j.ts;
+  M.dirty=false;return j}
+// you solved it: write it, then read the match back to see if your rival got there first
+async function vsSolvedOnline(M){
+  M.verifying=true;vsRender();
+  for(let i=0;i<3&&!M.ended;i++){try{await vsPush(M);vsApplyRemote(M,await vsR('m/'+M.mid));break}catch(e){await vsSleep(500)}}
+  M.verifying=false;if(!M.me.ts)M.me.ts=vsSrv();
+  vsEvalEnd(M)}
+function vsApplyRemote(M,m){
+  const o=m&&m['p'+(M.slot==='a'?'b':'a')];
+  if(!o){if(M.live&&!M.opp.hb&&Date.now()-M.startAt>25000&&M.opp.d===0){M.opp.d=3;vsRender()}return}
+  const rows=o.r?String(o.r).split(',').filter(x=>/^[gya]{5}$/.test(x)).slice(0,6):[];
+  const before=M.opp.rows.length+'|'+M.opp.d;
+  M.opp.rows=rows;M.opp.n=rows.length;M.opp.d=(+o.d>=0&&+o.d<=3)?+o.d:0;M.opp.ts=typeof o.ts==='number'?o.ts:null;M.opp.hb=+o.hb||0;
+  if(M.live&&M.opp.d===0&&M.opp.hb&&vsSrv()-M.opp.hb>20000)M.opp.d=3;
+  if(M.opp.rows.length+'|'+M.opp.d!==before)vsRender()}
+async function vsNetLoop(M){
+  let n=0;
+  while(VS.M===M&&!M.ended){
+    try{
+      if(M.dirty||n%3===0)await vsPush(M);
+      const m=await vsR('m/'+M.mid);M.fail=0;
+      if(VS.M!==M||M.ended)break;
+      if(!m){M.gone++;if(M.gone>=4&&M.opp.d===0){M.opp.d=3;vsRender()}}else{M.gone=0;vsApplyRemote(M,m)}
+      vsEvalEnd(M)
+    }catch(e){M.fail++;if(M.fail>=12&&!M.ended)vsFinish(M,'draw','conn')}
+    n++;await vsSleep(1000)}}
+
+// ---------- who won ----------
+function vsEval(M){
+  const me=M.me,op=M.opp;
+  if(M.kind!=='bot'&&op.d===3&&me.d!==1)return{r:'win',why:'left'};
+  if(me.d===1&&op.d===1){
+    if(me.ts&&op.ts&&me.ts!==op.ts)return{r:me.ts<op.ts?'win':'lose',why:'solved'};
+    return me.n!==op.n?{r:me.n<op.n?'win':'lose',why:'solved'}:{r:'draw',why:'both'}}
+  if(op.d===1&&me.d!==1)return{r:'lose',why:'solved'};
+  if(me.d===1&&!M.verifying)return{r:'win',why:'solved'};
+  if(me.d===2&&op.d===2)return{r:'draw',why:'both'};
+  return null}
+function vsEvalEnd(M){if(VS.M!==M||M.ended)return;const r=vsEval(M);if(r)vsFinish(M,r.r,r.why)}
+function vsFinish(M,r,why){
+  if(M.ended)return;
+  M.ended=true;M.res={r,why};M.elapsed=Math.min(VS_LIM,Math.max(0,Date.now()-M.startAt));
+  if(M.bot)clearTimeout(M.bot.timer);
+  if(M.kind!=='bot'){if(why!=='left')vsPush(M).catch(()=>{});if(M.slot==='a')setTimeout(()=>vsDel('m/'+M.mid),25000)}
+  if(why!=='conn'){const rec=vsRec();rec[r==='win'?'w':r==='lose'?'l':'d']++;LS.set(VS_KEY,rec)}
+  if(r==='win')SFX.win&&SFX.win();else if(r==='lose')SFX.bad&&SFX.bad();
+  vsRender();vsHomeRender()}
+async function vsLeave(){
+  const M=VS.M;
+  if(!M||M.ended){vsReset();return}
+  if(!await askConfirm('Leave the match?','Leaving counts as a loss.','Leave',true))return;
+  if(VS.M!==M||M.ended){return}
+  M.me.d=3;if(M.kind!=='bot')try{await vsPush(M)}catch{}
+  vsFinish(M,'lose','forfeit');vsReset()}
+
+// ---------- the bot ----------
+function vsBotSchedule(M){
+  const L=VS_LV[M.bot.lv];let sec=L.lo+Math.random()*(L.hi-L.lo);if(!M.opp.rows.length)sec*=.7;
+  M.bot.timer=setTimeout(()=>vsBotMove(M),sec*1000)}
+function vsBotMove(M){
+  if(VS.M!==M||M.ended)return;
+  const w=vsBotPick(M),fb=evaluate(w,M.word),s=fb.join('');
+  M.bot.hist.push({w,fb:s});M.opp.rows.push(s);M.opp.n=M.opp.rows.length;
+  if(fb.every(x=>x==='g')){M.opp.d=1;M.opp.ts=Date.now()}else if(M.opp.rows.length>=6)M.opp.d=2;
+  vsRender();vsEvalEnd(M);
+  if(!M.ended&&M.opp.d===0)vsBotSchedule(M)}
+function vsBotPick(M){
+  const L=VS_LV[M.bot.lv],H=M.bot.hist,pool=lists[5],used=new Set(H.map(h=>h.w)),rnd=a=>a[Math.floor(Math.random()*a.length)];
+  const hardOk=w=>M.mode!=='h'||!vsHardErr(w,H.map(h=>h.w),M.word);
+  if(!H.length){const open=['crane','slate','trace','crate','stare','raise','irate','arise','later','snare'].filter(w=>pool.includes(w)||awSet.has(w));
+    return Math.random()<L.smart&&open.length?rnd(open):rnd(pool)}
+  const cons=w=>H.every(h=>evaluate(h.w,w).join('')===h.fb);
+  let cands=pool.filter(w=>!used.has(w)&&cons(w)&&hardOk(w));
+  if(!cands.length)cands=pool.filter(w=>!used.has(w)&&hardOk(w));
+  if(!cands.length)cands=pool.filter(w=>!used.has(w));
+  if(Math.random()<L.acc){
+    if(cands.length>3&&Math.random()<L.smart){
+      const f={};cands.forEach(w=>new Set(w).forEach(c=>f[c]=(f[c]||0)+1));
+      const sc=w=>[...new Set(w)].reduce((a,c)=>a+f[c],0);
+      return rnd(cands.slice().sort((a,b)=>sc(b)-sc(a)).slice(0,3))}
+    return rnd(cands)}
+  const lock=[];H.forEach(h=>{for(let i=0;i<5;i++)if(h.fb[i]==='g')lock[i]=h.w[i]});
+  let slip=pool.filter(w=>!used.has(w)&&lock.every((c,i)=>!c||w[i]===c)&&hardOk(w));
+  if(!slip.length)slip=cands;return rnd(slip)}
+function vsStartBot(mode,lv){VS.mode=mode;VS.lv=lv;vsBegin({kind:'bot',mode,lv,opp:VS_LV[lv].n+' Bot'})}
+
+// ---------- drawing the match ----------
+function vsRender(){
+  const M=VS.M;if(!M)return;
+  $('#vsOppN').textContent=M.opp.name;$('#vsModeL').textContent=VS_MN[M.mode];
+  const rule=VS_RULE[M.mode];$('#vsRule').textContent=rule;$('#vsRule').hidden=!rule||M.ended;
+  $('#vsGo').hidden=M.live||M.ended;
+  const bd=$('#vsbd');bd.classList.toggle('blind',M.mode==='b'&&!M.ended);bd.textContent='';
+  const me=M.me,cur=!M.ended&&!me.d&&M.live;
+  for(let r=0;r<6;r++){
+    const row=document.createElement('div');row.className='vsr';const g=me.gs[r];
+    for(let i=0;i<5;i++){const t=document.createElement('div');
+      if(g){t.className='tile '+g.fb[i];t.textContent=g.w[i]}
+      else if(cur&&r===me.gs.length){t.className='tile ed'+(me.cur[i]?' f':'')+(i===me.pos?' sel':'');t.textContent=me.cur[i]||''}
+      else t.className='tile';
+      row.appendChild(t)}
+    const mm=document.createElement('div');mm.className='vsm';const or=M.opp.rows[r];
+    for(let i=0;i<5;i++){const c=document.createElement('i');if(or)c.className=or[i];mm.appendChild(c)}
+    row.appendChild(mm);bd.appendChild(row)}
+  // keyboard colors (plain in Blind mode)
+  const best={};if(M.mode!=='b'||M.ended)me.gs.forEach(g=>g.w.split('').forEach((c,i)=>{const f=g.fb[i];if(f==='g'||(f==='y'&&best[c]!=='g')||(f==='a'&&!best[c]))best[c]=f}));
+  $('#vskb').querySelectorAll('.k[data-k]').forEach(k=>{k.classList.remove('g','y','a');const f=best[k.dataset.k];if(f)k.classList.add(f)});
+  $('#vskb').hidden=M.ended;$('#vsLeaveW').hidden=M.ended&&false;
+  // rival status
+  const od=M.opp,gr=od.rows.reduce((m,r)=>Math.max(m,[...r].filter(c=>c==='g').length),0);
+  let txt;
+  if(od.d===1)txt='Rival solved it in '+od.n+(od.n===1?' guess':' guesses');
+  else if(od.d===2)txt='Rival is out of guesses';
+  else if(od.d===3)txt='Rival left the match';
+  else if(!M.live)txt='Rival is ready';
+  else txt='Rival is on guess '+Math.min(6,od.rows.length+1)+' of 6';
+  if(me.d===1&&!M.ended)txt='Checking the finish...';else if(me.d===2&&!M.ended&&od.d===0)txt='You are out. Rival is still going';
+  const st=$('#vsSt');st.className='vsst'+(gr>=4&&od.d===0&&!M.ended?' warn':'');
+  st.textContent='';const a=document.createElement('span');a.textContent=(gr>=4&&od.d===0&&!M.ended)?'Rival is close! ':'';const b=document.createElement('b');b.textContent=txt;a.appendChild(b);
+  const d=document.createElement('span');d.className='vsdots';d.textContent='\u25cf'.repeat(gr)+'\u25cb'.repeat(5-gr);d.title='Rival best row: '+gr+' correct';
+  st.appendChild(a);st.appendChild(d);
+  // result
+  const e=$('#vsEnd');e.hidden=!M.ended;$('#vsShare').hidden=!!(M.res&&M.res.why==='conn');$('#vsLeave').textContent=M.ended?'Back to menu':'Leave match';
+  if(M.ended){const r=M.res;
+    $('#vsET').textContent=M.mode==='n'?'Head to Head':'Head to Head \u00b7 '+VS_MN[M.mode];
+    const H=$('#vsEH');H.className='vsbig '+(r.r==='win'?'win':r.r==='lose'?'lose':'');
+    H.textContent=r.r==='win'?'You win':r.r==='lose'?(r.why==='forfeit'?'You left':'You lost'):(r.why==='time'?"Time's up":r.why==='conn'?'Connection lost':'Draw');
+    $('#vsES').textContent=r.why==='left'?'Your rival left the match.':r.why==='forfeit'?'Leaving counts as a loss.':r.why==='time'?'Nobody solved it in time.':r.why==='both'&&r.r==='draw'?(me.d===1?'You both solved it at the same moment.':'Nobody solved it.'):r.why==='conn'?'The match could not be finished. It was not counted.':r.r==='win'?'You got there first.':'Your rival got there first.';
+    $('#vsEMe').textContent=me.d===1?'Solved in '+me.n+(me.n===1?' guess':' guesses')+' \u00b7 '+vsFmt(me.t||0):me.n?me.n+' '+(me.n===1?'guess':'guesses')+', not solved':'No guesses';
+    $('#vsEOppL').textContent=M.opp.name;
+    $('#vsEOpp').textContent=od.d===1?'Solved in '+od.n+(od.n===1?' guess':' guesses'):od.n?od.n+' '+(od.n===1?'guess':'guesses')+', not solved':'No guesses';
+    $('#vsEW').innerHTML=[...M.word].map(c=>'<span class="tile g">'+c+'</span>').join('');
+    const note=r.why==='conn'?'':'';void note;
+    try{e.scrollIntoView({block:'nearest'})}catch{}}}
+
+// ---------- sharing ----------
+const vsShareable=()=>!!VS.M&&VS.M.ended&&VS.M.res&&VS.M.res.why!=='conn';
+function vsShareText(){
+  const M=VS.M,r=M.res,E={g:'\u{1F7E9}',y:'\u{1F7E8}',a:'\u2B1B'},mine=vsRows(M),opp=M.opp.rows,n=Math.max(mine.length,opp.length);
+  const head=r.r==='win'?'Won':r.r==='lose'?'Lost':'Draw';
+  const lines=[];for(let i=0;i<n;i++)lines.push((mine[i]?[...mine[i]].map(c=>E[c]).join(''):'\u2B1C\u2B1C\u2B1C\u2B1C\u2B1C')+'  '+(opp[i]?[...opp[i]].map(c=>E[c]).join(''):'\u2B1C\u2B1C\u2B1C\u2B1C\u2B1C'));
+  return 'wordbox head to head \u00b7 '+VS_MN[M.mode]+'\n'+head+' vs '+M.opp.name+(M.me.d===1?' \u00b7 solved in '+M.me.n+' in '+vsFmt(M.me.t||0):'')+'\n\nYou  Rival\n'+lines.join('\n')+'\n\n'+location.origin+location.pathname+'#headtohead'}
+async function vsDrawCard(){
+  try{await Promise.all([document.fonts.load('700 40px Goldman'),document.fonts.load('700 40px Quantico')])}catch{}
+  const V=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),Al=(h,al)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${al})`};
+  const M=VS.M,r=M.res,W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const RED='#e5484d',col=r.r==='win'?V('--g'):r.r==='lose'?RED:V('--mut');
+  x.fillStyle=V('--bg');x.fillRect(0,0,W,H);drawThemeBg(x,W,H);
+  const gr=x.createRadialGradient(W/2,-80,0,W/2,-80,950);gr.addColorStop(0,Al(col.startsWith('#')?col:'#888888',.22));gr.addColorStop(1,Al(V('--bg'),0));x.fillStyle=gr;x.fillRect(0,0,W,H);
+  x.textAlign='left';x.textBaseline='alphabetic';x.font='700 64px Goldman, system-ui, sans-serif';
+  const tw=x.measureText('wordbox').width,lx=(W-(54+18+tw))/2;
+  rr(x,lx,82,54,54,15,V('--g'));rr(x,lx+16,98,22,22,5,V('--bg'));x.fillStyle=V('--text');x.fillText('wordbox',lx+72,134);
+  x.textAlign='center';x.fillStyle=V('--mut');x.font='700 34px system-ui, sans-serif';x.fillText('HEAD TO HEAD'+(M.mode!=='n'?' \u00b7 '+VS_MN[M.mode].toUpperCase()+' MODE':''),W/2,262);
+  x.fillStyle=col;x.font='700 150px Goldman, system-ui, sans-serif';x.fillText(r.r==='win'?'WIN':r.r==='lose'?'LOSS':'DRAW',W/2,410);
+  x.fillStyle=V('--mut');x.font='500 36px system-ui, sans-serif';x.fillText('vs '+M.opp.name,W/2,470);
+  const mine=M.me.gs,opp=M.opp.rows,R=Math.max(1,Math.max(mine.length,opp.length)),gap=8,t=Math.floor(Math.min(76,(560-(R-1)*gap)/R)),gw=5*t+4*gap,mid=130,gx1=(W-(2*gw+mid))/2,gx2=gx1+gw+mid,gy=560+(560-(R*t+(R-1)*gap))/2;
+  x.fillStyle=V('--mut');x.font='700 26px system-ui, sans-serif';x.fillText('YOU',gx1+gw/2,gy-22);x.fillText(M.opp.name.toUpperCase().slice(0,16),gx2+gw/2,gy-22);
+  mine.forEach((g,rw)=>g.fb.forEach((f,i)=>drawTileFx(x,gx1+i*(t+gap),gy+rw*(t+gap),t,f,g.w[i],V)));
+  opp.forEach((s,rw)=>[...s].forEach((f,i)=>drawTileFx(x,gx2+i*(t+gap),gy+rw*(t+gap),t,f,'',V)));
+  const chips=[['Time',M.me.d===1?vsFmt(M.me.t||0):vsFmt(M.elapsed)],['Guesses',(M.me.n||0)+' v '+(M.opp.n||0)],['Mode',VS_MN[M.mode]]],cw=260,cg=24,cx=(W-(3*cw+2*cg))/2;
+  chips.forEach(([l,v],i)=>{const a=cx+i*(cw+cg),sm=String(v).length>5;rr(x,a,1150,cw,112,22,V('--panel'));x.strokeStyle=V('--line');x.lineWidth=2;x.stroke();
+    x.fillStyle=V('--text');x.font='700 '+(sm?40:54)+'px Goldman, system-ui, sans-serif';x.fillText(String(v),a+cw/2,sm?1204:1208);
+    x.fillStyle=V('--mut');x.font='500 26px system-ui, sans-serif';x.fillText(l,a+cw/2,1245)});
+  x.fillStyle=V('--mut');x.font='500 30px system-ui, sans-serif';
+  x.fillText(((location.host||'wordbox')+location.pathname.replace(/index\.html$/,'')).replace(/\/$/,''),W/2,1316);
+  return c}
+
+// ---------- wiring ----------
+(function(){const kb=$('#vskb');
+  ['qwertyuiop','asdfghjkl','!zxcvbnm?'].forEach(r=>{const d=document.createElement('div');d.className='kr';
+    [...r].forEach(ch=>{const b=document.createElement('button');b.type='button';b.className='k';
+      if(ch==='!'){b.classList.add('w');b.textContent='Enter';b.dataset.a='e'}
+      else if(ch==='?'){b.classList.add('w');b.textContent='\u232b';b.dataset.a='d';b.setAttribute('aria-label','Backspace')}
+      else{b.textContent=ch;b.dataset.k=ch}
+      d.appendChild(b)});
+    kb.appendChild(d)})})();
+$('#vskb').addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(!k)return;e.preventDefault();
+  if(k.dataset.a==='e')vsSubmit();else if(k.dataset.a==='d')vsDelCh();else vsType(k.dataset.k)});
+$('#vsbd').addEventListener('click',e=>{const t=e.target.closest('.tile.ed');if(!t)return;vsSetPos([...t.parentElement.children].indexOf(t))});
+addEventListener('keydown',e=>{
+  if($('#vss').hidden||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||!VS.M||VS.ph!=='match')return;
+  if(document.querySelector(OVL)||['#stm','#spk'].some(ksVis))return;
+  const a=document.activeElement,t=a&&a.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(!vsCan())return;
+  if(e.key==='Enter'){if(t==='BUTTON'||t==='A')return;e.preventDefault();vsSubmit()}
+  else if(e.key==='Backspace'){e.preventDefault();vsDelCh()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();vsSetPos(VS.M.me.pos-1)}
+  else if(e.key==='ArrowRight'){e.preventDefault();vsSetPos(VS.M.me.pos+1)}
+  else if(/^[a-z]$/i.test(e.key))vsType(e.key.toLowerCase())});
+vsLvButtons($('#vsBotLv'),k=>{VS.lv=k;vsMarkLv()});vsMarkLv();
+vsLvButtons($('#vsFallLv'),k=>vsStartBot('n',k));
+$('#vsPlay').onclick=()=>vsShow('#vsChoose');
+$('#vsBack1').onclick=vsHome;
+$('#vsOnline').onclick=vsSearch;
+$('#vsFriendB').onclick=()=>vsFriendScreen();
+$('#vsBotB').onclick=()=>{vsMarkModes();vsMarkLv();vsShow('#vsBot')};
+$('#vsCancelS').onclick=()=>{VS.tok++;vsDel('q/'+VID);vsShow('#vsChoose')};
+$('#vsAgain').onclick=vsSearch;
+$('#vsBack2').onclick=()=>vsShow('#vsChoose');
+$('#vsBack3').onclick=()=>{vsCancelRoom();vsShow('#vsChoose')};
+$('#vsBack4').onclick=()=>vsShow('#vsChoose');
+$('#vsFM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();VS.fmode=b.dataset.m;vsMarkModes()});
+$('#vsBM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();VS.mode=b.dataset.m;vsMarkModes()});
+$('#vsMk').onclick=vsCreateRoom;
+$('#vsCancelR').onclick=vsCancelRoom;
+$('#vsGoJ').onclick=()=>vsJoinRoom($('#vsCodeIn').value);
+$('#vsCodeIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();vsJoinRoom($('#vsCodeIn').value)}});
+$('#vsCopy').onclick=async()=>{const link=location.origin+location.pathname+'#vs='+($('#vsCode').textContent||'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:'Race me on wordbox! Join my room: '+link});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(link);toast('Link copied')}catch{toast('Could not copy')}};
+$('#vsStartBot').onclick=()=>vsStartBot(VS.mode,VS.lv);
+$('#vsLeave').onclick=vsLeave;
+$('#vsMenu').onclick=vsReset;
+$('#vsShare').onclick=()=>{if(vsShareable())openShare({draw:vsDrawCard,text:vsShareText,file:'wordbox-head-to-head.png',alt:'Your Head to Head result'})};
+$('#vsAgain2').onclick=()=>{const M=VS.M;if(!M)return vsReset();
+  if(M.kind==='bot'){vsStartBot(M.mode,M.bot.lv)}else if(M.kind==='online'){vsStop();VS.M=null;vsSearch()}else{vsStop();VS.M=null;vsFriendScreen()}};
+$('#nVs').onclick=()=>{location.hash='headtohead';view('h2h')};
+addEventListener('pagehide',()=>{const M=VS.M;if(M&&!M.ended&&M.kind!=='bot'){try{fetch(DB+'/h2h/m/'+M.mid+'/p'+M.slot+'.json',{method:'PATCH',body:JSON.stringify({d:3}),keepalive:true})}catch{}}
+  if(VS.ph==='search'||VS.ph==='friend'){try{fetch(DB+'/h2h/q/'+VID+'.json',{method:'DELETE',keepalive:true})}catch{}}});
+vsHomeRender();
+
 (function init(){
   P.N=1;if(![4,5,6].includes(+P.L))P.L=5;if(!MODES.includes(P.mode))P.mode='n';
   let lkn=null,lkc=null;
@@ -3934,7 +4525,7 @@ $('#ftS').onclick=()=>{hideFtip();$('#nG').click()};
   else restoreNormal();
   pLen=String(P.L);navLabel();setUi();dotUpd();
   if(P.mig){evalAch(null);delete P.mig;save();stats();if(P.xp>0)setTimeout(()=>toast('Your past games earned '+P.xp+' XP'),700)}
-  if(location.hash=='#leaderboard')view('leaderboard');else if(location.hash=='#profile')view('profile');else if(location.hash=='#custom')view('custom');else if(location.hash=='#speedrun')view('speedrun');else if((location.hash=='#reversdle'||location.hash=='#antiwordle'))view('antiwordle');
+  if(location.hash=='#leaderboard')view('leaderboard');else if(location.hash=='#profile')view('profile');else if(location.hash=='#custom')view('custom');else if(location.hash=='#speedrun')view('speedrun');else if((location.hash=='#reversdle'||location.hash=='#antiwordle'))view('antiwordle');else if(location.hash=='#headtohead'||/^#vs=/.test(location.hash))view('h2h');
   const qc=new URLSearchParams(location.search).get('c');if(qc&&/^[A-Za-z0-9]{5}$/.test(qc))openChallenge(qc.toUpperCase());
   if(lkn)linkRestore(lkn,lkc);else if(P.name)pushScore();
 })();
