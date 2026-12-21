@@ -1261,6 +1261,7 @@ html:not([data-theme]) :is(.vsm i.g),html[data-theme="classic"] :is(.vsm i.g){--
 .vsrow .qh{margin-left:8px}
 .vssc{justify-items:center;text-align:center;padding:22px 16px}
 .vssecs{font:700 40px/1 Goldman,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.vssecs.long{font-size:26px}
 .vstrack{width:100%;height:8px;border-radius:99px;background:var(--a);overflow:hidden}
 .vstrack i{display:block;height:100%;width:0;background:var(--g);border-radius:99px}
 .vssc small,.vswait,.vsmsg{color:var(--mut);font-size:12.5px}
@@ -1285,9 +1286,10 @@ html:not([data-theme]) :is(.vsm i.g),html[data-theme="classic"] :is(.vsm i.g){--
 .vsbar b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vsmid{text-align:center;display:grid;gap:1px}.vsmid b{font:700 22px/1.1 Goldman,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow:visible}
 .vsrule{margin:8px 0 0;text-align:center;color:var(--mut);font-size:12.5px}
-.vsgo{margin-top:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center;display:grid;gap:2px}
-.vsgo small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.vsgo b{font:700 44px/1.1 Goldman,system-ui,sans-serif;color:var(--g)}
+.vsbw{position:relative}
+.vsgo{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:10px;border-radius:18px;background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.vsgo small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.vsgo b{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:3px solid var(--g);box-shadow:0 8px 28px rgba(0,0,0,.35);font:700 40px/1 Goldman,system-ui,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
 .vsbd{--t:clamp(36px,calc((min(100vw - 24px,520px) - 124px)/5),60px);display:grid;gap:5px;justify-content:center;margin:14px auto 0}
 .vsr{display:grid;grid-template-columns:repeat(5,var(--t)) auto;gap:4px;align-items:center}
 .vsbd .tile{animation:none!important;transition:none!important}
@@ -1447,15 +1449,15 @@ html:not([data-theme]) :is(.vsm i.g),html[data-theme="classic"] :is(.vsm i.g){--
     </div>
 
     <div id="vsSearch" hidden>
-      <div class="vsh"><h1>Finding a rival</h1><p class="vssub">Looking for someone who is online right now.</p></div>
-      <div class="vscard vssc"><b class="vssecs" id="vsSecs">10s</b><div class="vstrack"><i id="vsBarFill"></i></div><small>Online matches are 5 letters, Normal mode.</small></div>
-      <div class="vsact"><button class="hbtn" id="vsCancelS" type="button">Cancel</button></div>
+      <div class="vsh"><h1>Finding a rival</h1><p class="vssub" id="vsSS">Looking for someone who is online right now.</p></div>
+      <div class="vscard vssc"><b class="vssecs" id="vsSecs">10s</b><div class="vstrack"><i id="vsBarFill"></i></div><small id="vsSN">Online matches are 5 letters, Normal mode.</small></div>
+      <div class="vsact"><button class="hbtn" id="vsBotInstead" type="button" hidden>Play a bot instead</button><button class="hbtn" id="vsCancelS" type="button">Cancel</button></div>
     </div>
 
     <div id="vsFall" hidden>
       <div class="vsh"><h1 id="vsFallT">Nobody is around</h1><p class="vssub" id="vsFallS">No rival was found. Race a bot instead? Pick how sharp it is.</p></div>
       <div class="vslvs" id="vsFallLv"></div>
-      <div class="vsact"><button class="hbtn" id="vsAgain" type="button">Search again</button><button class="hbtn" id="vsBack2" type="button">Back</button></div>
+      <div class="vsact"><button class="hbtn" id="vsAgain" type="button">Keep searching</button><button class="hbtn" id="vsBack2" type="button">Back</button></div>
     </div>
 
     <div id="vsFriend" hidden>
@@ -1497,8 +1499,7 @@ html:not([data-theme]) :is(.vsm i.g),html[data-theme="classic"] :is(.vsm i.g){--
         <div class="vsopp"><small>Rival</small><b id="vsOppN">Rival</b></div>
       </div>
       <p class="vsrule" id="vsRule" hidden></p>
-      <div class="vsgo" id="vsGo" hidden><small>Get ready</small><b id="vsGoN">3</b></div>
-      <div class="vsbd" id="vsbd"></div>
+      <div class="vsbw"><div class="vsbd" id="vsbd"></div><div class="vsgo" id="vsGo" hidden><small>Get ready</small><b id="vsGoN">3</b></div></div>
       <div class="vsst" id="vsSt"></div>
       <div id="vskb"></div>
       <div class="awend vsend" id="vsEnd" hidden>
@@ -4109,7 +4110,7 @@ function animTip(){
 $('#ftX').onclick=hideFtip;
 $('#ftS').onclick=()=>{hideFtip();$('#nG').click()};
 // ===== Head to Head (1v1): race a rival to the same word. Colors only are shared, never letters. No animation. =====
-const VS_KEY='wb_vs',VS_LIM=300000,VS_SEARCH=10000,SV={'.sv':'timestamp'};
+const VS_KEY='wb_vs',VS_LIM=300000,VS_SEARCH=10000,VS_ENDLESS=600000,SV={'.sv':'timestamp'};
 const VS_MN={n:'Normal',h:'Hard',b:'Blind'};
 const VS_RULE={n:'',h:'Hard mode: every revealed hint must be reused.',b:'Blind mode: past letters are hidden, only the colors stay.'};
 const VS_LV={
@@ -4165,13 +4166,16 @@ function vsFallback(why){VS.tok++;
   vsShow('#vsFall')}
 
 // ---------- online matchmaking: look for 10 seconds, then offer a bot ----------
-async function vsSearch(){
-  const tok=++VS.tok,t0=Date.now(),name=vsName();VS.mode='n';
-  vsShow('#vsSearch');$('#vsBarFill').style.width='0%';$('#vsSecs').textContent=Math.ceil(VS_SEARCH/1000)+'s';
-  const tick=setInterval(()=>{if(tok!==VS.tok){clearInterval(tick);return}const el=Date.now()-t0;$('#vsBarFill').style.width=Math.min(100,el/VS_SEARCH*100)+'%';$('#vsSecs').textContent=Math.max(0,Math.ceil((VS_SEARCH-el)/1000))+'s'},200);
+async function vsSearch(endless){
+  const tok=++VS.tok,t0=Date.now(),name=vsName(),lim=endless?VS_ENDLESS:VS_SEARCH;VS.mode='n';
+  vsShow('#vsSearch');$('#vsBarFill').style.width='0%';
+  $('#vsSecs').classList.toggle('long',!!endless);document.querySelector('#vsSearch .vstrack').hidden=!!endless;$('#vsBotInstead').hidden=!endless;
+  $('#vsSecs').textContent=endless?'Searching':Math.ceil(VS_SEARCH/1000)+'s';
+  $('#vsSS').textContent=endless?'Staying in the queue until a rival joins.':'Looking for someone who is online right now.';
+  const tick=setInterval(()=>{if(tok!==VS.tok||endless){if(tok!==VS.tok)clearInterval(tick);return}const el=Date.now()-t0;$('#vsBarFill').style.width=Math.min(100,el/VS_SEARCH*100)+'%';$('#vsSecs').textContent=Math.max(0,Math.ceil((VS_SEARCH-el)/1000))+'s'},200);
   try{await vsW('q/'+VID,{t:SV,n:name},'PUT')}catch(e){clearInterval(tick);if(tok===VS.tok)vsFallback('off');return}
   let beat=Date.now(),found=false;
-  while(tok===VS.tok&&Date.now()-t0<VS_SEARCH){
+  while(tok===VS.tok&&Date.now()-t0<lim){
     try{
       if(Date.now()-beat>1800){await vsW('q/'+VID,{t:SV});beat=Date.now()}
       const qs=(await vsR('q'))||{};
@@ -4485,11 +4489,12 @@ vsLvButtons($('#vsBotLv'),k=>{VS.lv=k;vsMarkLv()});vsMarkLv();
 vsLvButtons($('#vsFallLv'),k=>vsStartBot('n',k));
 $('#vsPlay').onclick=()=>vsShow('#vsChoose');
 $('#vsBack1').onclick=vsHome;
-$('#vsOnline').onclick=vsSearch;
+$('#vsOnline').onclick=()=>vsSearch(false);
 $('#vsFriendB').onclick=()=>vsFriendScreen();
 $('#vsBotB').onclick=()=>{vsMarkModes();vsMarkLv();vsShow('#vsBot')};
 $('#vsCancelS').onclick=()=>{VS.tok++;vsDel('q/'+VID);vsShow('#vsChoose')};
-$('#vsAgain').onclick=vsSearch;
+$('#vsAgain').onclick=()=>vsSearch(true);
+$('#vsBotInstead').onclick=()=>{VS.tok++;vsDel('q/'+VID);vsFallback('none')};
 $('#vsBack2').onclick=()=>vsShow('#vsChoose');
 $('#vsBack3').onclick=()=>{vsCancelRoom();vsShow('#vsChoose')};
 $('#vsBack4').onclick=()=>vsShow('#vsChoose');
@@ -4507,7 +4512,7 @@ $('#vsLeave').onclick=vsLeave;
 $('#vsMenu').onclick=vsReset;
 $('#vsShare').onclick=()=>{if(vsShareable())openShare({draw:vsDrawCard,text:vsShareText,file:'wordbox-head-to-head.png',alt:'Your Head to Head result'})};
 $('#vsAgain2').onclick=()=>{const M=VS.M;if(!M)return vsReset();
-  if(M.kind==='bot'){vsStartBot(M.mode,M.bot.lv)}else if(M.kind==='online'){vsStop();VS.M=null;vsSearch()}else{vsStop();VS.M=null;vsFriendScreen()}};
+  if(M.kind==='bot'){vsStartBot(M.mode,M.bot.lv)}else if(M.kind==='online'){vsStop();VS.M=null;vsSearch(false)}else{vsStop();VS.M=null;vsFriendScreen()}};
 $('#nVs').onclick=()=>{location.hash='headtohead';view('h2h')};
 addEventListener('pagehide',()=>{const M=VS.M;if(M&&!M.ended&&M.kind!=='bot'){try{fetch(DB+'/h2h/m/'+M.mid+'/p'+M.slot+'.json',{method:'PATCH',body:JSON.stringify({d:3}),keepalive:true})}catch{}}
   if(VS.ph==='search'||VS.ph==='friend'){try{fetch(DB+'/h2h/q/'+VID+'.json',{method:'DELETE',keepalive:true})}catch{}}});
