@@ -1386,6 +1386,31 @@ html.fast #cbg i{animation:none}
 .bgt small{display:block;color:var(--mut);font-size:11px}
 html.pbg #prs,html.pbg .ft{text-shadow:0 1px 3px rgba(0,0,0,.65)}
 @media(max-width:430px){#ptabs button{padding:7px 8px;font-size:12.5px}}
+/* scrollbar at the far right: the page areas span the window, their content stays centred */
+#app{--px:max(12px,calc((100vw - 980px)/2 + 12px));max-width:none;padding-left:var(--px);padding-right:var(--px)}
+@media(min-width:1100px){#app{--px:var(--pad)}#lbs,#cus,#spd,#prs{max-width:none}}
+@media(max-width:620px){#app{--px:8px}}
+#lb,#pf,#cp,#sp,#aw,#vs{margin-left:calc(-1*var(--px));margin-right:calc(-1*var(--px));padding-left:var(--px);padding-right:var(--px)}
+/* interactive charts */
+.achs{touch-action:pan-y;cursor:crosshair;overflow:visible}
+.achs .hl{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3}
+.achs .hd{fill:var(--g);stroke:var(--text);stroke-width:2}
+.achs .br{transition:opacity .12s}.achs.hov .br{opacity:.35}.achs.hov .br.on{opacity:1}
+.achs .ln{stroke-dasharray:1;animation:chdraw .6s ease-out}
+@keyframes chdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.achs .br{transform-box:fill-box;transform-origin:bottom;animation:chgrow .4s ease-out}
+@keyframes chgrow{from{transform:scaleY(0)}}
+.db{cursor:pointer;border-radius:8px;transition:background .12s}
+.db i{transition:filter .12s,transform .12s;transform-origin:left}
+.db:hover,.db.on{background:var(--a)}
+.db:hover i.on,.db.on i.on{filter:brightness(1.15);transform:scaleY(1.12)}
+#cht{position:fixed;z-index:12;pointer-events:none;background:var(--text);color:var(--bg);border-radius:10px;padding:7px 11px;font-size:12px;line-height:1.35;box-shadow:0 8px 22px rgba(0,0,0,.35);white-space:nowrap;transition:left .08s,top .08s;text-shadow:none}
+#cht b{display:block;font-size:16px}
+.shg{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.shg .tabs{justify-content:center;align-self:center}.shg .tabs button{padding:5px 11px;font-size:13px}
+.shg[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.achs .ln,.achs .br{animation:none}#cht{transition:none}}
+#shr.gr .shc img{max-height:44dvh}
 </style>
 </head>
 <body>
@@ -1635,7 +1660,7 @@ html.pbg #prs,html.pbg .ft{text-shadow:0 1px 3px rgba(0,0,0,.65)}
 <h3 class="sh">Good to know</h3>
 <ul><li><b>Best of 3, 5 or 7:</b> win the most games. A drawn game scores no point and is replayed.</li><li>After each game, press <b>Next game</b>. In a room, the next game starts when you are both ready.</li><li><b>Hard:</b> reuse revealed hints. <b>Blind:</b> past letters are hidden, only the colors stay.</li><li>A game ends after 5 minutes with no winner, and leaving counts as a loss.</li><li>Share a game or a whole series as an image or as text. Your record counts finished matches and is kept on this device.</li></ul></div>
 <button class="btn" id="hB" style="width:100%">Got it</button></div></div>
-<div id="shr" hidden><div class="card shc"><img id="shi" alt="Your wordbox result card"><div class="shO" id="shO" hidden><span id="shOl">Include advanced stats</span><button class="qh" id="shOh" type="button" data-h="" aria-label="What is this?" aria-expanded="false">?</button><button class="sw" id="shOc" type="button" role="switch" aria-checked="false" aria-label="Include advanced stats"></button></div><div class="btns"><button class="btn alt" id="shT" type="button">Copy text</button><button class="btn" id="shB" type="button" disabled>Share image</button></div><button class="lnk" id="shX" type="button">Close</button></div></div>
+<div id="shr" hidden><div class="card shc"><img id="shi" alt="Your wordbox result card"><div class="shO" id="shO" hidden><span id="shOl">Include advanced stats</span><button class="qh" id="shOh" type="button" data-h="" aria-label="What is this?" aria-expanded="false">?</button><button class="sw" id="shOc" type="button" role="switch" aria-checked="false" aria-label="Include advanced stats"></button></div><div class="shg" id="shG" hidden><div class="tabs s" role="group" aria-label="Graph shows"><button type="button" data-gm="avg">Avg guesses</button><button type="button" data-gm="win">Win rate</button><button type="button" data-gm="games">Games</button></div><div class="tabs s" role="group" aria-label="Graph period"><button type="button" data-gr="7">7 days</button><button type="button" data-gr="30">30 days</button><button type="button" data-gr="all">All time</button></div></div><div class="btns"><button class="btn alt" id="shT" type="button">Copy text</button><button class="btn" id="shB" type="button" disabled>Share image</button></div><button class="lnk" id="shX" type="button">Close</button></div></div>
 <div id="spn" hidden><div class="card spc"><h2>Daily spin</h2><p id="spS">One free spin every day.</p><canvas id="spc"></canvas><div class="spr" id="spR"></div><div class="btns"><button class="btn" id="spB" type="button">Spin</button></div><button class="lnk" id="spX" type="button">Close</button><p class="spo" id="spO"></p></div></div>
 <div id="set" hidden><div class="card stc"><h2>Settings</h2>
 <div class="srow"><div><b>Sound</b><span>Key clicks, reveals and wins</span></div><button class="sw" id="swS" type="button" role="switch" aria-checked="true" aria-label="Sound"></button></div>
@@ -2768,15 +2793,19 @@ async function drawCard(){
   x.fillStyle=V('--mut');x.font='500 30px system-ui, sans-serif';
   x.fillText(((location.host||'wordbox')+location.pathname.replace(/index\.html$/,'')).replace(/\/$/,''),W/2,1316);
   return c}
+let shGm='avg',shGr='all';
 let shUrl=null,shFile=null,shBlob=null,shSrc=null,shTok=0;
 const shAdv=()=>!!(shSrc&&shSrc.opt&&$('#shOc').getAttribute('aria-checked')=='true');   // the optional "include advanced stats" switch
 async function openShare(src){
   shSrc=src&&src.draw?src:{draw:drawCard,text:shareText,file:'wordbox-result.png',alt:'Your wordbox result card'};
-  $('#shi').alt=shSrc.alt;
+  $('#shi').alt=shSrc.alt;shGm='avg';shGr='all';
   const o=shSrc.opt;$('#shO').hidden=!o;if(o){$('#shOl').textContent=o.label;$('#shOh').dataset.h=o.help||'';$('#shOc').setAttribute('aria-checked',LS.get(o.key,false)?'true':'false')}
   $('#shr').hidden=false;await shRender()}
+function shGUi(){const on=shAdv()&&!!shSrc.graph;$('#shG').hidden=!on;$('#shr').classList.toggle('gr',on);
+  $('#shG').querySelectorAll('button').forEach(b=>{const sel=b.dataset.gm?b.dataset.gm==shGm:b.dataset.gr==shGr;b.classList.toggle('on',sel);b.setAttribute('aria-pressed',sel)})}
+$('#shG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.gm)shGm=b.dataset.gm;else shGr=b.dataset.gr;shRender()});
 async function shRender(){
-  const tok=++shTok;$('#shi').removeAttribute('src');$('#shB').disabled=true;
+  shGUi();const tok=++shTok;$('#shi').removeAttribute('src');$('#shB').disabled=true;
   try{
     const c=await shSrc.draw(shAdv()),blob=await new Promise(r=>c.toBlob(r,'image/png'));
     if(tok!==shTok)return;   // the switch was flipped again while this one was drawing
@@ -3513,16 +3542,22 @@ async function drawProfileCard(s0,adv){
       rr(x,330,y+10,380,26,8,A(V('--mut'),.25));if(q.g)rr(x,330,y+10,Math.max(16,380*r),26,8,V('--g'));
       x.textAlign='right';x.fillStyle=V('--text');x.font='700 26px system-ui, sans-serif';x.fillText(q.g?Math.round(r*100)+'%':'\u2013',792,y+34);
       x.fillStyle=V('--mut');x.font='500 22px system-ui, sans-serif';x.fillText(av?av.toFixed(1)+' avg':'',932,y+34)});
-    // win rate over the last 30 days
-    x.fillStyle=V('--mut');x.font='700 28px system-ui, sans-serif';x.textAlign='left';x.fillText('LAST 30 DAYS \u00b7 WIN RATE',150,otT);
+    // the chosen graph
+    const gm2=shGm,list=ovTrim(ovBuckets(rowsF,shGr).list,gm2),vals=list.map(b=>ovVal(b,gm2)),have=vals.filter(v=>v!=null&&(gm2!='games'||v>0));
+    x.fillStyle=V('--mut');x.font='700 28px system-ui, sans-serif';x.textAlign='left';x.fillText((shGr=='all'?'ALL TIME':'LAST '+shGr+' DAYS')+' \u00b7 '+{win:'WIN RATE',avg:'AVG GUESSES',games:'GAMES'}[gm2],150,otT);
     rr(x,150,pY,780,pH,22,V('--panel'));x.strokeStyle=V('--line');x.lineWidth=2;x.stroke();
-    const list=ovBuckets(rowsF,'30').list,act=list.filter(b=>b.g>0).length;
-    if(act<2){x.textAlign='center';x.fillStyle=V('--mut');x.font='500 26px system-ui, sans-serif';x.fillText('Not enough games in the last 30 days yet',W/2,pY+pH/2+9)}
+    if(!have.length){x.textAlign='center';x.fillStyle=V('--mut');x.font='500 26px system-ui, sans-serif';x.fillText('No games to chart in this period',W/2,pY+pH/2+9)}
     else{const px0=230,px1=900,py0=pY+24,py1=pY+pH-24,n=list.length;
-      [0,50,100].forEach(v=>{const yy=py1-v/100*(py1-py0);x.strokeStyle=A(V('--mut'),.25);x.lineWidth=2;x.beginPath();x.moveTo(px0,yy);x.lineTo(px1,yy);x.stroke();x.fillStyle=V('--mut');x.font='500 20px system-ui, sans-serif';x.textAlign='right';x.fillText(v+'%',px0-12,yy+7)});
-      const pts=list.map((b,i)=>b.g?[px0+i/(n-1)*(px1-px0),py1-(b.w/b.g)*(py1-py0)]:null).filter(Boolean);
-      x.strokeStyle=V('--g');x.lineWidth=4;x.lineJoin='round';x.lineCap='round';x.beginPath();pts.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
-      x.fillStyle=V('--g');pts.forEach(q=>{x.beginPath();x.arc(q[0],q[1],6,0,Math.PI*2);x.fill()})}}
+      let lo=0,hi=100,fm=v=>Math.round(v)+'%';
+      if(gm2=='avg'){lo=1;hi=Math.max(4,Math.ceil(Math.max(...have)));fm=v=>v.toFixed(1)}
+      if(gm2=='games'){hi=Math.max(4,Math.ceil(Math.max(...have)/2)*2);fm=v=>String(Math.round(v))}
+      const Y=v=>py1-(v-lo)/(hi-lo)*(py1-py0),X=i=>gm2=='games'?px0+(i+.5)*(px1-px0)/n:(n==1?(px0+px1)/2:px0+i/(n-1)*(px1-px0));
+      [lo,(lo+hi)/2,hi].forEach(v=>{x.strokeStyle=A(V('--mut'),.25);x.lineWidth=2;x.beginPath();x.moveTo(px0,Y(v));x.lineTo(px1,Y(v));x.stroke();x.fillStyle=V('--mut');x.font='500 20px system-ui, sans-serif';x.textAlign='right';x.fillText(fm(v),px0-12,Y(v)+7)});
+      x.fillStyle=V('--g');
+      if(gm2=='games'){const bw=Math.max(3,Math.min(44,(px1-px0)/n*.7));vals.forEach((v,i)=>{if(v)rr(x,X(i)-bw/2,Y(v),bw,py1-Y(v),Math.min(4,bw/2),V('--g'))})}
+      else{const pts=vals.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);
+        x.strokeStyle=V('--g');x.lineWidth=4;x.lineJoin='round';x.lineCap='round';x.beginPath();pts.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
+        pts.forEach(q=>{x.beginPath();x.arc(q[0],q[1],n>40?3:6,0,Math.PI*2);x.fill()})}}}
   // achievements
   const got=ACH.filter(q=>s0.ach&&s0.ach[q.id]).length;
   rr(x,220,ay,640,66,18,V('--panel'));x.strokeStyle=V('--line');x.lineWidth=2;x.stroke();
@@ -3536,7 +3571,7 @@ function profileText(s0,adv){
 function advLines(s0,a){
   const tmw=timed(glRows(pLen,pMode,s0.gl||[])),ag=avgG(a.d);
   return `\nAvg guesses ${ag?ag.toFixed(1):'–'}`+(tmw.length?` \u00b7 avg time ${fmtM(avgOf(tmw))}`:'')+`\nWin rate by length: `+LENS.map(L=>{const q=aggr(s0.sm,L,pMode);return L+' letters '+(q.g?Math.round(q.w/q.g*100)+'%':'–')}).join(' \u00b7 ')}
-$('#pSh').onclick=()=>{const s0=subj();openShare({draw:adv=>drawProfileCard(s0,adv),text:adv=>profileText(s0,adv),file:'wordbox-stats.png',alt:'Your wordbox stats card',opt:{key:'wb_shadv',label:'Include advanced stats',help:'Adds average guesses, average time, the fastest solve, win rate for each word length and a 30-day win-rate chart to the picture. The picture gets taller. Your choice is remembered.'}})};
+$('#pSh').onclick=()=>{const s0=subj();openShare({draw:adv=>drawProfileCard(s0,adv),text:adv=>profileText(s0,adv),file:'wordbox-stats.png',alt:'Your wordbox stats card',graph:true,opt:{key:'wb_shadv',label:'Include advanced stats',help:'Adds average guesses, average time, the fastest solve, win rate for each word length and a graph you can choose to the picture. The picture gets taller. Your choice is remembered.'}})};
 // ----- speedrun result card -----
 async function drawSpeedCard(c){
   try{await Promise.all([document.fonts.load('700 40px Goldman'),document.fonts.load('700 40px Quantico')])}catch{}
@@ -3809,19 +3844,22 @@ function ovBuckets(rows,range){
   rows.filter(r=>r[0]>=start).forEach(r=>{const b=map.get(bs(r[0]));if(!b)return;b.g++;if(r[3]==1){b.w++;b.gu+=r[4]}});
   return{step,list:keys.map(k=>map.get(k))}}
 const ovVal=(b,m)=>m=='win'?(b.g?b.w/b.g*100:null):m=='avg'?(b.w?b.gu/b.w:null):b.g;
+function ovTrim(list,m){const has=b=>m=='avg'?b.w>0:b.g>0,a=list.findIndex(has);if(a<0)return list;let z=list.length-1;while(!has(list[z]))z--;return list.slice(a,z+1)}
 function ovSvg(list,m){
+  list=ovTrim(list,m);
   const W=340,H=136,L=32,R=8,T=10,B=22,iw=W-L-R,ih=H-T-B,n=list.length,vals=list.map(b=>ovVal(b,m));
   let lo=0,hi=100,fmt=v=>Math.round(v)+'%';
   if(m=='avg'){lo=1;hi=Math.max(4,Math.ceil(Math.max(...vals.filter(v=>v!=null))));fmt=v=>v.toFixed(1)}
   if(m=='games'){hi=Math.max(1,...vals);hi=hi<=4?4:Math.ceil(hi/2)*2;fmt=v=>String(Math.round(v))}
   const y=v=>T+ih-(v-lo)/(hi-lo)*ih,xl=i=>m=='games'?L+(i+.5)*iw/n:(n==1?L+iw/2:L+i/(n-1)*iw);
   const dl=k=>new Date(k).toLocaleDateString(undefined,{month:'short',day:'numeric'});
-  let s=`<svg class="achs" viewBox="0 0 ${W} ${H}" role="img" aria-label="${m=='win'?'Win rate':m=='avg'?'Average guesses':'Games played'} over time">`;
+  let s=`<svg class="achs" data-y="${T},${H-B}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${m=='win'?'Win rate':m=='avg'?'Average guesses':'Games played'} over time">`;
   [lo,(lo+hi)/2,hi].forEach(v=>{s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text x="${L-5}" y="${(y(v)+3).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`});
-  if(m=='games'){const bw=Math.max(2,Math.min(22,iw/n*.7));list.forEach((b,i)=>{if(b.g)s+=`<rect class="br" x="${(xl(i)-bw/2).toFixed(1)}" y="${y(b.g).toFixed(1)}" width="${bw.toFixed(1)}" height="${(T+ih-y(b.g)).toFixed(1)}" rx="2"><title>${dl(b.k)}: ${b.g} game${b.g>1?'s':''}</title></rect>`})}
+  const tip=(b,v,px,py)=>`data-x="${px.toFixed(1)}" data-v="${py.toFixed(1)}" data-t="${fmt(v)}${m=='games'?' game'+(v==1?'':'s'):m=='win'?' won':' guesses'}" data-s="${dl(b.k)} · ${b.w} of ${b.g} won"`;
+  if(m=='games'){const bw=Math.max(2,Math.min(22,iw/n*.7));list.forEach((b,i)=>{if(b.g)s+=`<rect class="br" ${tip(b,b.g,xl(i),y(b.g))} x="${(xl(i)-bw/2).toFixed(1)}" y="${y(b.g).toFixed(1)}" width="${bw.toFixed(1)}" height="${(T+ih-y(b.g)).toFixed(1)}" rx="2"/>`})}
   else{const pts=vals.map((v,i)=>v==null?null:[xl(i),y(v),i]).filter(Boolean);
-    s+=`<polyline class="ln" points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
-    pts.forEach(p=>{const b=list[p[2]];s+=`<circle class="dt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${n>40?2:3}"><title>${dl(b.k)}: ${fmt(vals[p[2]])} (${b.g} game${b.g>1?'s':''})</title></circle>`})}
+    s+=`<polyline class="ln" pathLength="1" points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
+    pts.forEach(p=>{s+=`<circle class="dt" ${tip(list[p[2]],vals[p[2]],p[0],p[1])} cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${n>40?2:3}"/>`})}
   return s+`<text x="${L}" y="${H-5}">${dl(list[0].k)}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${dl(list[n-1].k)}</text></svg>`}
 function overTimeHtml(rows){
   const tabs=(items,cur,attr)=>`<div class="tabs s">${items.map(([v,l])=>`<button type="button" ${attr}="${v}" class="${v==cur?'on':''}">${l}</button>`).join('')}</div>`;
@@ -3880,7 +3918,7 @@ function statsHtml(s0){
   h=h.replace('<h3 class="sh">','<h3 class="sh" style="margin-top:18px">');
   h+='<div class="sg c3">'+cards.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')+'</div>';
   h+=SH('Guesses per win','How many wins took 1, 2, 3 or more guesses. The longest bar is the most common result.');
-  for(let i=1;i<=top;i++){const n=a.d[i]||0,mc=n>0&&n==mx;h+=`<div class="db"><span>${i}</span><i class="${n?'on':''}" style="width:${n?Math.max(10,n/mx*100):6}%${n?';background:'+BC[Math.min(i,7)-1]+';color:'+onCol(BC[Math.min(i,7)-1]):''}">${mc?'<em class="mcl">most common</em>':''}${n||''}</i></div>`}
+  for(let i=1;i<=top;i++){const n=a.d[i]||0,mc=n>0&&n==mx;h+=`<div class="db" data-t="${n} win${n==1?'':'s'}" data-s="In ${i} guess${i>1?'es':''} · ${a.w?Math.round(n/a.w*100):0}% of wins"><span>${i}</span><i class="${n?'on':''}" style="width:${n?Math.max(10,n/mx*100):6}%${n?';background:'+BC[Math.min(i,7)-1]+';color:'+onCol(BC[Math.min(i,7)-1]):''}">${mc?'<em class="mcl">most common</em>':''}${n||''}</i></div>`}
   // by word length (follows the mode filter) and by mode (follows the length filter); every row is a button that sets that filter
   const tbl=(title,help,head,items,cols)=>SH(title,help)+`<div class="at" style="--c:${cols}"><div class="atr ath">${head.map((x,i)=>`<span>${x}</span>`).join('')}</div>${items}</div>`;
   const rowH=(attr,val,sel,label,g,w,d,bt)=>`<button type="button" class="atr${sel?' on':''}${g?'':' z'}" ${attr}="${sel?'all':val}" aria-pressed="${sel}"><span>${label}</span><span>${g||'–'}</span><span>${g?Math.round(w/g*100)+'%':'–'}</span><span>${avgG(d)?avgG(d).toFixed(1):'–'}</span><span>${bt?fmtM(bt):'–'}</span></button>`;
@@ -4098,6 +4136,26 @@ $('#pBg').addEventListener('click',e=>{const t=e.target.closest('[data-bg-pick]'
   if(b&&!bgOk(b)){toast(b.n+': '+bgHow(b));return}
   P.bg=id;save();if(P.name)pushScore();renderProfile()});
 bgNews();
+
+// ---- chart tooltips ----
+function chtHide(){const t=$('#cht');if(t)t.remove();document.querySelectorAll('.achs .hl,.achs .hd').forEach(e=>e.remove());document.querySelectorAll('.achs.hov,.achs .br.on,.db.on').forEach(e=>e.classList.remove(e.classList.contains('achs')?'hov':'on'))}
+function chtShow(d,cx,cy){let t=$('#cht');if(!t){t=document.createElement('div');t.id='cht';t.setAttribute('role','status');document.body.appendChild(t)}
+  t.innerHTML='<b></b><span></span>';t.firstChild.textContent=d.t;t.lastChild.textContent=d.s;
+  const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(6,Math.min(innerWidth-w-6,cx-w/2))+'px';t.style.top=(cy-h-12<6?cy+16:cy-h-12)+'px'}
+function chtMove(e){
+  const row=e.target.closest&&e.target.closest('.db[data-t]'),svg=e.target.closest&&e.target.closest('svg.achs[data-y]');
+  if(row){if(row.classList.contains('on'))return;chtHide();row.classList.add('on');const r=row.getBoundingClientRect();chtShow(row.dataset,r.left+r.width/2,r.top);return}
+  if(!svg){if(e.pointerType=='mouse'||e.type=='pointerdown')chtHide();return}
+  const m=svg.getScreenCTM();if(!m)return;const px=(e.clientX-m.e)/m.a;let p=null;
+  svg.querySelectorAll('[data-x]').forEach(q=>{if(!p||Math.abs(q.dataset.x-px)<Math.abs(p.dataset.x-px))p=q});if(!p)return;
+  chtHide();const x=+p.dataset.x,y=+p.dataset.v,[top,bot]=svg.dataset.y.split(',');
+  const el=(n,a)=>{const q=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)q.setAttribute(k,a[k]);svg.appendChild(q)};
+  if(p.tagName=='rect'){svg.classList.add('hov');p.classList.add('on')}else{el('line',{class:'hl',x1:x,x2:x,y1:top,y2:bot});el('circle',{class:'hd',cx:x,cy:y,r:5})}
+  chtShow(p.dataset,m.e+x*m.a,m.f+y*m.d)}
+document.addEventListener('pointermove',chtMove);document.addEventListener('pointerdown',chtMove);
+document.addEventListener('pointerout',e=>{if(e.pointerType=='mouse'&&e.target.closest&&e.target.closest('.db,svg.achs')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.db,svg.achs')))chtHide()});
+document.addEventListener('scroll',chtHide,true);addEventListener('hashchange',chtHide);
+document.addEventListener('click',e=>{if(e.target.closest('nav,[data-tm],[data-tr],#ptabs'))chtHide()},true);
 
 // ---- start ----
 function restoreNormal(){
