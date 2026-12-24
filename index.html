@@ -5084,5 +5084,11 @@ function rmCheck(){
 new MutationObserver(()=>{if($('#end').hidden)setTimeout(rmCheck,500);else bgNews()}).observe($('#end'),{attributes:true,attributeFilter:['hidden']});
 ['#nP','#nL','#nCu','#nSp','#nAw','#nVs','#nPr','#lg'].forEach(x=>$(x).addEventListener('click',rmHide));
 </script>
+<!-- CHRISTMAS-HAT START (delete down to CHRISTMAS-HAT END after Christmas) -->
+<style>
+.xmas::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:-.7em;transform:translate(-.34em,-.4em) rotate(-28deg);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 24C7 12 13 5 20 5c5 0 8 4 9 11l-5-4c1 4 2 8 2 12z' fill='%23d7262f'/%3E%3Crect x='3' y='22' width='25' height='7' rx='3.5' fill='%23fff'/%3E%3Ccircle cx='28' cy='17' r='3.5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+</style>
+<script>document.getElementById('lg').innerHTML='<span class="xmas">wordbox</span>'</script>
+<!-- CHRISTMAS-HAT END -->
 </body>
 </html>
